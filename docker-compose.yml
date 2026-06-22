@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: trading_bot_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: trading_bot
+    ports:
+      - '5432:5432'
+    volumes:
+      - trading_bot_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  trading_bot_postgres_data:

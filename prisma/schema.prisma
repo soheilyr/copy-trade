@@ -1,0 +1,242 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TelegramAccountStatus {
+  PENDING
+  CONNECTED
+  DISCONNECTED
+  ERROR
+}
+
+enum SignalMessageStatus {
+  RECEIVED
+  PARSED
+  PARSE_FAILED
+  IGNORED
+  EXECUTED
+  EXECUTION_FAILED
+}
+
+enum TradeSide {
+  LONG
+  SHORT
+}
+
+enum OrderType {
+  MARKET
+  LIMIT
+}
+
+enum TradeOrderStatus {
+  PENDING
+  PLACED
+  PARTIALLY_FILLED
+  FILLED
+  CANCELLED
+  REJECTED
+  FAILED
+}
+
+enum ExchangeType {
+  TOOBIT
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  telegramAccounts TelegramAccount[]
+  signalChannels   SignalChannel[]
+  exchangeAccounts ExchangeAccount[]
+  botSettings      BotSetting?
+}
+
+model TelegramAccount {
+  id            String                @id @default(uuid())
+  userId        String
+  phoneNumber   String                @unique
+  sessionString String?
+  status        TelegramAccountStatus @default(PENDING)
+  lastError     String?
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  channels SignalChannel[]
+
+  @@index([userId])
+}
+
+model SignalChannel {
+  id                String @id @default(uuid())
+  userId            String
+  telegramAccountId String
+
+  telegramChannelId String?
+  username          String?
+  title             String?
+
+  isActive         Boolean @default(true)
+  autoTradeEnabled Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  telegramAccount TelegramAccount @relation(fields: [telegramAccountId], references: [id], onDelete: Cascade)
+
+  messages SignalMessage[]
+
+  @@unique([telegramAccountId, telegramChannelId])
+  @@index([userId])
+  @@index([telegramAccountId])
+}
+
+model SignalMessage {
+  id              String @id @default(uuid())
+  signalChannelId String
+
+  telegramMessageId String
+  rawText           String
+  status            SignalMessageStatus @default(RECEIVED)
+
+  receivedAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  channel SignalChannel @relation(fields: [signalChannelId], references: [id], onDelete: Cascade)
+
+  parsedSignal ParsedSignal?
+  tradeOrders  TradeOrder[]
+
+  @@unique([signalChannelId, telegramMessageId])
+  @@index([signalChannelId])
+}
+
+model ParsedSignal {
+  id              String @id @default(uuid())
+  signalMessageId String @unique
+
+  symbol    String
+  side      TradeSide
+  orderType OrderType @default(LIMIT)
+
+  entryPrice Decimal?
+  entryMin   Decimal?
+  entryMax   Decimal?
+
+  stopLoss    Decimal?
+  takeProfits Json?
+
+  leverage   Int?
+  confidence Float?
+
+  parserVersion String?
+  rawParsedData Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  signalMessage SignalMessage @relation(fields: [signalMessageId], references: [id], onDelete: Cascade)
+
+  tradeOrders TradeOrder[]
+
+  @@index([symbol])
+  @@index([side])
+}
+
+model ExchangeAccount {
+  id       String       @id @default(uuid())
+  userId   String
+  exchange ExchangeType @default(TOOBIT)
+
+  label     String?
+  apiKey    String
+  apiSecret String
+
+  isActive  Boolean @default(true)
+  lastError String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  tradeOrders TradeOrder[]
+
+  @@index([userId])
+}
+
+model TradeOrder {
+  id String @id @default(uuid())
+
+  signalMessageId   String?
+  parsedSignalId    String?
+  exchangeAccountId String
+
+  symbol    String
+  side      TradeSide
+  orderType OrderType
+
+  quantity   Decimal?
+  price      Decimal?
+  stopLoss   Decimal?
+  takeProfit Decimal?
+
+  leverage Int?
+
+  clientOrderId   String?
+  exchangeOrderId String?
+
+  status       TradeOrderStatus @default(PENDING)
+  errorMessage String?
+
+  placedAt DateTime?
+  filledAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  signalMessage   SignalMessage?  @relation(fields: [signalMessageId], references: [id], onDelete: SetNull)
+  parsedSignal    ParsedSignal?   @relation(fields: [parsedSignalId], references: [id], onDelete: SetNull)
+  exchangeAccount ExchangeAccount @relation(fields: [exchangeAccountId], references: [id], onDelete: Cascade)
+
+  @@unique([clientOrderId])
+  @@index([symbol])
+  @@index([status])
+  @@index([exchangeAccountId])
+}
+
+model BotSetting {
+  id     String @id @default(uuid())
+  userId String @unique
+
+  tradeEnabled    Boolean @default(false)
+  defaultLeverage Int     @default(5)
+
+  riskPercent   Decimal @default(1.0)
+  maxOpenTrades Int     @default(3)
+
+  useFixedQuantity  Boolean  @default(false)
+  fixedQuantityUsdt Decimal?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
