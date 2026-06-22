@@ -19,13 +19,11 @@ enum TelegramAccountStatus {
   ERROR
 }
 
-enum SignalMessageStatus {
-  RECEIVED
+enum SignalStatus {
   PARSED
-  PARSE_FAILED
-  IGNORED
-  EXECUTED
-  EXECUTION_FAILED
+  ORDER_PLACED
+  ORDER_FAILED
+  CLOSED
 }
 
 enum TradeSide {
@@ -108,29 +106,28 @@ model SignalChannel {
 }
 
 model SignalMessage {
-  id              String @id @default(uuid())
-  signalChannelId String
+  id                Int    @id @default(autoincrement())
+  telegramMessageId Int
+  pair              String
+  position          String
+  entryPrice        Float
+  stopLoss          Float
+  takeProfits       Float?
+  rawMessage        String @db.Text
 
-  telegramMessageId String
-  rawText           String
-  status            SignalMessageStatus @default(RECEIVED)
+  status       SignalStatus @default(PARSED)
+  orderId      String? // order id از Toobit
+  errorMessage String?
 
-  receivedAt DateTime @default(now())
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-
-  channel SignalChannel @relation(fields: [signalChannelId], references: [id], onDelete: Cascade)
-
-  parsedSignal ParsedSignal?
-  tradeOrders  TradeOrder[]
-
-  @@unique([signalChannelId, telegramMessageId])
-  @@index([signalChannelId])
+  createdAt       DateTime       @default(now())
+  signalChannel   SignalChannel? @relation(fields: [signalChannelId], references: [id])
+  signalChannelId String?
+  parsedSignal    ParsedSignal?
+  tradeOrders     TradeOrder[]
 }
 
 model ParsedSignal {
-  id              String @id @default(uuid())
-  signalMessageId String @unique
+  id String @id @default(uuid())
 
   symbol    String
   side      TradeSide
@@ -152,7 +149,8 @@ model ParsedSignal {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  signalMessage SignalMessage @relation(fields: [signalMessageId], references: [id], onDelete: Cascade)
+  signalMessageId Int           @unique
+  signalMessage   SignalMessage @relation(fields: [signalMessageId], references: [id], onDelete: Cascade)
 
   tradeOrders TradeOrder[]
 
@@ -185,8 +183,7 @@ model ExchangeAccount {
 model TradeOrder {
   id String @id @default(uuid())
 
-  signalMessageId   String?
-  parsedSignalId    String?
+  signalMessageId   Int?
   exchangeAccountId String
 
   symbol    String
@@ -213,6 +210,7 @@ model TradeOrder {
   updatedAt DateTime @updatedAt
 
   signalMessage   SignalMessage?  @relation(fields: [signalMessageId], references: [id], onDelete: SetNull)
+  parsedSignalId  String?
   parsedSignal    ParsedSignal?   @relation(fields: [parsedSignalId], references: [id], onDelete: SetNull)
   exchangeAccount ExchangeAccount @relation(fields: [exchangeAccountId], references: [id], onDelete: Cascade)
 

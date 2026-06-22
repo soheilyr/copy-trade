@@ -120,13 +120,18 @@ export type SignalChannelScalarFieldEnum = (typeof SignalChannelScalarFieldEnum)
 
 export const SignalMessageScalarFieldEnum = {
   id: 'id',
-  signalChannelId: 'signalChannelId',
   telegramMessageId: 'telegramMessageId',
-  rawText: 'rawText',
+  pair: 'pair',
+  position: 'position',
+  entryPrice: 'entryPrice',
+  stopLoss: 'stopLoss',
+  takeProfits: 'takeProfits',
+  rawMessage: 'rawMessage',
   status: 'status',
-  receivedAt: 'receivedAt',
+  orderId: 'orderId',
+  errorMessage: 'errorMessage',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  signalChannelId: 'signalChannelId'
 } as const
 
 export type SignalMessageScalarFieldEnum = (typeof SignalMessageScalarFieldEnum)[keyof typeof SignalMessageScalarFieldEnum]
@@ -134,7 +139,6 @@ export type SignalMessageScalarFieldEnum = (typeof SignalMessageScalarFieldEnum)
 
 export const ParsedSignalScalarFieldEnum = {
   id: 'id',
-  signalMessageId: 'signalMessageId',
   symbol: 'symbol',
   side: 'side',
   orderType: 'orderType',
@@ -148,7 +152,8 @@ export const ParsedSignalScalarFieldEnum = {
   parserVersion: 'parserVersion',
   rawParsedData: 'rawParsedData',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  signalMessageId: 'signalMessageId'
 } as const
 
 export type ParsedSignalScalarFieldEnum = (typeof ParsedSignalScalarFieldEnum)[keyof typeof ParsedSignalScalarFieldEnum]
@@ -173,7 +178,6 @@ export type ExchangeAccountScalarFieldEnum = (typeof ExchangeAccountScalarFieldE
 export const TradeOrderScalarFieldEnum = {
   id: 'id',
   signalMessageId: 'signalMessageId',
-  parsedSignalId: 'parsedSignalId',
   exchangeAccountId: 'exchangeAccountId',
   symbol: 'symbol',
   side: 'side',
@@ -190,7 +194,8 @@ export const TradeOrderScalarFieldEnum = {
   placedAt: 'placedAt',
   filledAt: 'filledAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  parsedSignalId: 'parsedSignalId'
 } as const
 
 export type TradeOrderScalarFieldEnum = (typeof TradeOrderScalarFieldEnum)[keyof typeof TradeOrderScalarFieldEnum]

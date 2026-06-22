@@ -1085,13 +1085,18 @@ export type SignalChannelScalarFieldEnum = (typeof SignalChannelScalarFieldEnum)
 
 export const SignalMessageScalarFieldEnum = {
   id: 'id',
-  signalChannelId: 'signalChannelId',
   telegramMessageId: 'telegramMessageId',
-  rawText: 'rawText',
+  pair: 'pair',
+  position: 'position',
+  entryPrice: 'entryPrice',
+  stopLoss: 'stopLoss',
+  takeProfits: 'takeProfits',
+  rawMessage: 'rawMessage',
   status: 'status',
-  receivedAt: 'receivedAt',
+  orderId: 'orderId',
+  errorMessage: 'errorMessage',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  signalChannelId: 'signalChannelId'
 } as const
 
 export type SignalMessageScalarFieldEnum = (typeof SignalMessageScalarFieldEnum)[keyof typeof SignalMessageScalarFieldEnum]
@@ -1099,7 +1104,6 @@ export type SignalMessageScalarFieldEnum = (typeof SignalMessageScalarFieldEnum)
 
 export const ParsedSignalScalarFieldEnum = {
   id: 'id',
-  signalMessageId: 'signalMessageId',
   symbol: 'symbol',
   side: 'side',
   orderType: 'orderType',
@@ -1113,7 +1117,8 @@ export const ParsedSignalScalarFieldEnum = {
   parserVersion: 'parserVersion',
   rawParsedData: 'rawParsedData',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  signalMessageId: 'signalMessageId'
 } as const
 
 export type ParsedSignalScalarFieldEnum = (typeof ParsedSignalScalarFieldEnum)[keyof typeof ParsedSignalScalarFieldEnum]
@@ -1138,7 +1143,6 @@ export type ExchangeAccountScalarFieldEnum = (typeof ExchangeAccountScalarFieldE
 export const TradeOrderScalarFieldEnum = {
   id: 'id',
   signalMessageId: 'signalMessageId',
-  parsedSignalId: 'parsedSignalId',
   exchangeAccountId: 'exchangeAccountId',
   symbol: 'symbol',
   side: 'side',
@@ -1155,7 +1159,8 @@ export const TradeOrderScalarFieldEnum = {
   placedAt: 'placedAt',
   filledAt: 'filledAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  parsedSignalId: 'parsedSignalId'
 } as const
 
 export type TradeOrderScalarFieldEnum = (typeof TradeOrderScalarFieldEnum)[keyof typeof TradeOrderScalarFieldEnum]
@@ -1274,16 +1279,44 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
- * Reference to a field of type 'SignalMessageStatus'
+ * Reference to a field of type 'Int'
  */
-export type EnumSignalMessageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SignalMessageStatus'>
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
     
 
 
 /**
- * Reference to a field of type 'SignalMessageStatus[]'
+ * Reference to a field of type 'Int[]'
  */
-export type ListEnumSignalMessageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SignalMessageStatus[]'>
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Float'
+ */
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
+ * Reference to a field of type 'SignalStatus'
+ */
+export type EnumSignalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SignalStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'SignalStatus[]'
+ */
+export type ListEnumSignalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SignalStatus[]'>
     
 
 
@@ -1340,34 +1373,6 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
-
-
-/**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-/**
- * Reference to a field of type 'Float'
- */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-/**
- * Reference to a field of type 'Float[]'
- */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 

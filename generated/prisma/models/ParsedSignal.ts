@@ -33,6 +33,7 @@ export type ParsedSignalAvgAggregateOutputType = {
   stopLoss: runtime.Decimal | null
   leverage: number | null
   confidence: number | null
+  signalMessageId: number | null
 }
 
 export type ParsedSignalSumAggregateOutputType = {
@@ -42,11 +43,11 @@ export type ParsedSignalSumAggregateOutputType = {
   stopLoss: runtime.Decimal | null
   leverage: number | null
   confidence: number | null
+  signalMessageId: number | null
 }
 
 export type ParsedSignalMinAggregateOutputType = {
   id: string | null
-  signalMessageId: string | null
   symbol: string | null
   side: $Enums.TradeSide | null
   orderType: $Enums.OrderType | null
@@ -59,11 +60,11 @@ export type ParsedSignalMinAggregateOutputType = {
   parserVersion: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  signalMessageId: number | null
 }
 
 export type ParsedSignalMaxAggregateOutputType = {
   id: string | null
-  signalMessageId: string | null
   symbol: string | null
   side: $Enums.TradeSide | null
   orderType: $Enums.OrderType | null
@@ -76,11 +77,11 @@ export type ParsedSignalMaxAggregateOutputType = {
   parserVersion: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  signalMessageId: number | null
 }
 
 export type ParsedSignalCountAggregateOutputType = {
   id: number
-  signalMessageId: number
   symbol: number
   side: number
   orderType: number
@@ -95,6 +96,7 @@ export type ParsedSignalCountAggregateOutputType = {
   rawParsedData: number
   createdAt: number
   updatedAt: number
+  signalMessageId: number
   _all: number
 }
 
@@ -106,6 +108,7 @@ export type ParsedSignalAvgAggregateInputType = {
   stopLoss?: true
   leverage?: true
   confidence?: true
+  signalMessageId?: true
 }
 
 export type ParsedSignalSumAggregateInputType = {
@@ -115,11 +118,11 @@ export type ParsedSignalSumAggregateInputType = {
   stopLoss?: true
   leverage?: true
   confidence?: true
+  signalMessageId?: true
 }
 
 export type ParsedSignalMinAggregateInputType = {
   id?: true
-  signalMessageId?: true
   symbol?: true
   side?: true
   orderType?: true
@@ -132,11 +135,11 @@ export type ParsedSignalMinAggregateInputType = {
   parserVersion?: true
   createdAt?: true
   updatedAt?: true
+  signalMessageId?: true
 }
 
 export type ParsedSignalMaxAggregateInputType = {
   id?: true
-  signalMessageId?: true
   symbol?: true
   side?: true
   orderType?: true
@@ -149,11 +152,11 @@ export type ParsedSignalMaxAggregateInputType = {
   parserVersion?: true
   createdAt?: true
   updatedAt?: true
+  signalMessageId?: true
 }
 
 export type ParsedSignalCountAggregateInputType = {
   id?: true
-  signalMessageId?: true
   symbol?: true
   side?: true
   orderType?: true
@@ -168,6 +171,7 @@ export type ParsedSignalCountAggregateInputType = {
   rawParsedData?: true
   createdAt?: true
   updatedAt?: true
+  signalMessageId?: true
   _all?: true
 }
 
@@ -259,7 +263,6 @@ export type ParsedSignalGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 
 export type ParsedSignalGroupByOutputType = {
   id: string
-  signalMessageId: string
   symbol: string
   side: $Enums.TradeSide
   orderType: $Enums.OrderType
@@ -274,6 +277,7 @@ export type ParsedSignalGroupByOutputType = {
   rawParsedData: runtime.JsonValue | null
   createdAt: Date
   updatedAt: Date
+  signalMessageId: number
   _count: ParsedSignalCountAggregateOutputType | null
   _avg: ParsedSignalAvgAggregateOutputType | null
   _sum: ParsedSignalSumAggregateOutputType | null
@@ -301,7 +305,6 @@ export type ParsedSignalWhereInput = {
   OR?: Prisma.ParsedSignalWhereInput[]
   NOT?: Prisma.ParsedSignalWhereInput | Prisma.ParsedSignalWhereInput[]
   id?: Prisma.StringFilter<"ParsedSignal"> | string
-  signalMessageId?: Prisma.StringFilter<"ParsedSignal"> | string
   symbol?: Prisma.StringFilter<"ParsedSignal"> | string
   side?: Prisma.EnumTradeSideFilter<"ParsedSignal"> | $Enums.TradeSide
   orderType?: Prisma.EnumOrderTypeFilter<"ParsedSignal"> | $Enums.OrderType
@@ -316,13 +319,13 @@ export type ParsedSignalWhereInput = {
   rawParsedData?: Prisma.JsonNullableFilter<"ParsedSignal">
   createdAt?: Prisma.DateTimeFilter<"ParsedSignal"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ParsedSignal"> | Date | string
+  signalMessageId?: Prisma.IntFilter<"ParsedSignal"> | number
   signalMessage?: Prisma.XOR<Prisma.SignalMessageScalarRelationFilter, Prisma.SignalMessageWhereInput>
   tradeOrders?: Prisma.TradeOrderListRelationFilter
 }
 
 export type ParsedSignalOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  signalMessageId?: Prisma.SortOrder
   symbol?: Prisma.SortOrder
   side?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
@@ -337,13 +340,14 @@ export type ParsedSignalOrderByWithRelationInput = {
   rawParsedData?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  signalMessageId?: Prisma.SortOrder
   signalMessage?: Prisma.SignalMessageOrderByWithRelationInput
   tradeOrders?: Prisma.TradeOrderOrderByRelationAggregateInput
 }
 
 export type ParsedSignalWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  signalMessageId?: string
+  signalMessageId?: number
   AND?: Prisma.ParsedSignalWhereInput | Prisma.ParsedSignalWhereInput[]
   OR?: Prisma.ParsedSignalWhereInput[]
   NOT?: Prisma.ParsedSignalWhereInput | Prisma.ParsedSignalWhereInput[]
@@ -367,7 +371,6 @@ export type ParsedSignalWhereUniqueInput = Prisma.AtLeast<{
 
 export type ParsedSignalOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  signalMessageId?: Prisma.SortOrder
   symbol?: Prisma.SortOrder
   side?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
@@ -382,6 +385,7 @@ export type ParsedSignalOrderByWithAggregationInput = {
   rawParsedData?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  signalMessageId?: Prisma.SortOrder
   _count?: Prisma.ParsedSignalCountOrderByAggregateInput
   _avg?: Prisma.ParsedSignalAvgOrderByAggregateInput
   _max?: Prisma.ParsedSignalMaxOrderByAggregateInput
@@ -394,7 +398,6 @@ export type ParsedSignalScalarWhereWithAggregatesInput = {
   OR?: Prisma.ParsedSignalScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ParsedSignalScalarWhereWithAggregatesInput | Prisma.ParsedSignalScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"ParsedSignal"> | string
-  signalMessageId?: Prisma.StringWithAggregatesFilter<"ParsedSignal"> | string
   symbol?: Prisma.StringWithAggregatesFilter<"ParsedSignal"> | string
   side?: Prisma.EnumTradeSideWithAggregatesFilter<"ParsedSignal"> | $Enums.TradeSide
   orderType?: Prisma.EnumOrderTypeWithAggregatesFilter<"ParsedSignal"> | $Enums.OrderType
@@ -409,6 +412,7 @@ export type ParsedSignalScalarWhereWithAggregatesInput = {
   rawParsedData?: Prisma.JsonNullableWithAggregatesFilter<"ParsedSignal">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ParsedSignal"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ParsedSignal"> | Date | string
+  signalMessageId?: Prisma.IntWithAggregatesFilter<"ParsedSignal"> | number
 }
 
 export type ParsedSignalCreateInput = {
@@ -433,7 +437,6 @@ export type ParsedSignalCreateInput = {
 
 export type ParsedSignalUncheckedCreateInput = {
   id?: string
-  signalMessageId: string
   symbol: string
   side: $Enums.TradeSide
   orderType?: $Enums.OrderType
@@ -448,6 +451,7 @@ export type ParsedSignalUncheckedCreateInput = {
   rawParsedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  signalMessageId: number
   tradeOrders?: Prisma.TradeOrderUncheckedCreateNestedManyWithoutParsedSignalInput
 }
 
@@ -473,7 +477,6 @@ export type ParsedSignalUpdateInput = {
 
 export type ParsedSignalUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  signalMessageId?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   side?: Prisma.EnumTradeSideFieldUpdateOperationsInput | $Enums.TradeSide
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
@@ -488,12 +491,12 @@ export type ParsedSignalUncheckedUpdateInput = {
   rawParsedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  signalMessageId?: Prisma.IntFieldUpdateOperationsInput | number
   tradeOrders?: Prisma.TradeOrderUncheckedUpdateManyWithoutParsedSignalNestedInput
 }
 
 export type ParsedSignalCreateManyInput = {
   id?: string
-  signalMessageId: string
   symbol: string
   side: $Enums.TradeSide
   orderType?: $Enums.OrderType
@@ -508,6 +511,7 @@ export type ParsedSignalCreateManyInput = {
   rawParsedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  signalMessageId: number
 }
 
 export type ParsedSignalUpdateManyMutationInput = {
@@ -530,7 +534,6 @@ export type ParsedSignalUpdateManyMutationInput = {
 
 export type ParsedSignalUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  signalMessageId?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   side?: Prisma.EnumTradeSideFieldUpdateOperationsInput | $Enums.TradeSide
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
@@ -545,6 +548,7 @@ export type ParsedSignalUncheckedUpdateManyInput = {
   rawParsedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  signalMessageId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ParsedSignalNullableScalarRelationFilter = {
@@ -554,7 +558,6 @@ export type ParsedSignalNullableScalarRelationFilter = {
 
 export type ParsedSignalCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  signalMessageId?: Prisma.SortOrder
   symbol?: Prisma.SortOrder
   side?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
@@ -569,6 +572,7 @@ export type ParsedSignalCountOrderByAggregateInput = {
   rawParsedData?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  signalMessageId?: Prisma.SortOrder
 }
 
 export type ParsedSignalAvgOrderByAggregateInput = {
@@ -578,11 +582,11 @@ export type ParsedSignalAvgOrderByAggregateInput = {
   stopLoss?: Prisma.SortOrder
   leverage?: Prisma.SortOrder
   confidence?: Prisma.SortOrder
+  signalMessageId?: Prisma.SortOrder
 }
 
 export type ParsedSignalMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  signalMessageId?: Prisma.SortOrder
   symbol?: Prisma.SortOrder
   side?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
@@ -595,11 +599,11 @@ export type ParsedSignalMaxOrderByAggregateInput = {
   parserVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  signalMessageId?: Prisma.SortOrder
 }
 
 export type ParsedSignalMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  signalMessageId?: Prisma.SortOrder
   symbol?: Prisma.SortOrder
   side?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
@@ -612,6 +616,7 @@ export type ParsedSignalMinOrderByAggregateInput = {
   parserVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  signalMessageId?: Prisma.SortOrder
 }
 
 export type ParsedSignalSumOrderByAggregateInput = {
@@ -621,6 +626,7 @@ export type ParsedSignalSumOrderByAggregateInput = {
   stopLoss?: Prisma.SortOrder
   leverage?: Prisma.SortOrder
   confidence?: Prisma.SortOrder
+  signalMessageId?: Prisma.SortOrder
 }
 
 export type ParsedSignalCreateNestedOneWithoutSignalMessageInput = {
@@ -672,14 +678,6 @@ export type NullableDecimalFieldUpdateOperationsInput = {
 }
 
 export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
-export type NullableFloatFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number
   decrement?: number
@@ -816,7 +814,6 @@ export type ParsedSignalCreateWithoutTradeOrdersInput = {
 
 export type ParsedSignalUncheckedCreateWithoutTradeOrdersInput = {
   id?: string
-  signalMessageId: string
   symbol: string
   side: $Enums.TradeSide
   orderType?: $Enums.OrderType
@@ -831,6 +828,7 @@ export type ParsedSignalUncheckedCreateWithoutTradeOrdersInput = {
   rawParsedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  signalMessageId: number
 }
 
 export type ParsedSignalCreateOrConnectWithoutTradeOrdersInput = {
@@ -870,7 +868,6 @@ export type ParsedSignalUpdateWithoutTradeOrdersInput = {
 
 export type ParsedSignalUncheckedUpdateWithoutTradeOrdersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  signalMessageId?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   side?: Prisma.EnumTradeSideFieldUpdateOperationsInput | $Enums.TradeSide
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
@@ -885,6 +882,7 @@ export type ParsedSignalUncheckedUpdateWithoutTradeOrdersInput = {
   rawParsedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  signalMessageId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -920,7 +918,6 @@ export type ParsedSignalCountOutputTypeCountTradeOrdersArgs<ExtArgs extends runt
 
 export type ParsedSignalSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  signalMessageId?: boolean
   symbol?: boolean
   side?: boolean
   orderType?: boolean
@@ -935,6 +932,7 @@ export type ParsedSignalSelect<ExtArgs extends runtime.Types.Extensions.Internal
   rawParsedData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  signalMessageId?: boolean
   signalMessage?: boolean | Prisma.SignalMessageDefaultArgs<ExtArgs>
   tradeOrders?: boolean | Prisma.ParsedSignal$tradeOrdersArgs<ExtArgs>
   _count?: boolean | Prisma.ParsedSignalCountOutputTypeDefaultArgs<ExtArgs>
@@ -942,7 +940,6 @@ export type ParsedSignalSelect<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type ParsedSignalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  signalMessageId?: boolean
   symbol?: boolean
   side?: boolean
   orderType?: boolean
@@ -957,12 +954,12 @@ export type ParsedSignalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   rawParsedData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  signalMessageId?: boolean
   signalMessage?: boolean | Prisma.SignalMessageDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["parsedSignal"]>
 
 export type ParsedSignalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  signalMessageId?: boolean
   symbol?: boolean
   side?: boolean
   orderType?: boolean
@@ -977,12 +974,12 @@ export type ParsedSignalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   rawParsedData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  signalMessageId?: boolean
   signalMessage?: boolean | Prisma.SignalMessageDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["parsedSignal"]>
 
 export type ParsedSignalSelectScalar = {
   id?: boolean
-  signalMessageId?: boolean
   symbol?: boolean
   side?: boolean
   orderType?: boolean
@@ -997,9 +994,10 @@ export type ParsedSignalSelectScalar = {
   rawParsedData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  signalMessageId?: boolean
 }
 
-export type ParsedSignalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "signalMessageId" | "symbol" | "side" | "orderType" | "entryPrice" | "entryMin" | "entryMax" | "stopLoss" | "takeProfits" | "leverage" | "confidence" | "parserVersion" | "rawParsedData" | "createdAt" | "updatedAt", ExtArgs["result"]["parsedSignal"]>
+export type ParsedSignalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "symbol" | "side" | "orderType" | "entryPrice" | "entryMin" | "entryMax" | "stopLoss" | "takeProfits" | "leverage" | "confidence" | "parserVersion" | "rawParsedData" | "createdAt" | "updatedAt" | "signalMessageId", ExtArgs["result"]["parsedSignal"]>
 export type ParsedSignalInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   signalMessage?: boolean | Prisma.SignalMessageDefaultArgs<ExtArgs>
   tradeOrders?: boolean | Prisma.ParsedSignal$tradeOrdersArgs<ExtArgs>
@@ -1020,7 +1018,6 @@ export type $ParsedSignalPayload<ExtArgs extends runtime.Types.Extensions.Intern
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    signalMessageId: string
     symbol: string
     side: $Enums.TradeSide
     orderType: $Enums.OrderType
@@ -1035,6 +1032,7 @@ export type $ParsedSignalPayload<ExtArgs extends runtime.Types.Extensions.Intern
     rawParsedData: runtime.JsonValue | null
     createdAt: Date
     updatedAt: Date
+    signalMessageId: number
   }, ExtArgs["result"]["parsedSignal"]>
   composites: {}
 }
@@ -1461,7 +1459,6 @@ export interface Prisma__ParsedSignalClient<T, Null = never, ExtArgs extends run
  */
 export interface ParsedSignalFieldRefs {
   readonly id: Prisma.FieldRef<"ParsedSignal", 'String'>
-  readonly signalMessageId: Prisma.FieldRef<"ParsedSignal", 'String'>
   readonly symbol: Prisma.FieldRef<"ParsedSignal", 'String'>
   readonly side: Prisma.FieldRef<"ParsedSignal", 'TradeSide'>
   readonly orderType: Prisma.FieldRef<"ParsedSignal", 'OrderType'>
@@ -1476,6 +1473,7 @@ export interface ParsedSignalFieldRefs {
   readonly rawParsedData: Prisma.FieldRef<"ParsedSignal", 'Json'>
   readonly createdAt: Prisma.FieldRef<"ParsedSignal", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ParsedSignal", 'DateTime'>
+  readonly signalMessageId: Prisma.FieldRef<"ParsedSignal", 'Int'>
 }
     
 

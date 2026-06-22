@@ -19,16 +19,14 @@ export const TelegramAccountStatus = {
 export type TelegramAccountStatus = (typeof TelegramAccountStatus)[keyof typeof TelegramAccountStatus]
 
 
-export const SignalMessageStatus = {
-  RECEIVED: 'RECEIVED',
+export const SignalStatus = {
   PARSED: 'PARSED',
-  PARSE_FAILED: 'PARSE_FAILED',
-  IGNORED: 'IGNORED',
-  EXECUTED: 'EXECUTED',
-  EXECUTION_FAILED: 'EXECUTION_FAILED'
+  ORDER_PLACED: 'ORDER_PLACED',
+  ORDER_FAILED: 'ORDER_FAILED',
+  CLOSED: 'CLOSED'
 } as const
 
-export type SignalMessageStatus = (typeof SignalMessageStatus)[keyof typeof SignalMessageStatus]
+export type SignalStatus = (typeof SignalStatus)[keyof typeof SignalStatus]
 
 
 export const TradeSide = {

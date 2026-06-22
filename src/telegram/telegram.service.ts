@@ -38,7 +38,35 @@ export class TelegramService {
     }
     return null;
   }
+  private isPotentialTradingSignal(messageText: string): boolean {
+    if (!messageText) return false;
 
+    // چک کردن وجود هشتگ #Signal
+    // استفاده از i برای حساس نبودن به حروف بزرگ و کوچک (Case-insensitive)
+    const hasSignalTag = /#signal/i.test(messageText);
+
+    // چک کردن اینکه آیا کلمات کلیدی اصلی مثل Pair یا Position هم وجود دارند
+    const hasKeywords =
+      /Pair:/i.test(messageText) && /Position:/i.test(messageText);
+
+    return hasSignalTag && hasKeywords;
+  }
+  async processAndSaveSignal(message: any) {
+    const text = message.text;
+
+    // ۱. استخراج مقادیر با Regex
+    const pair = text.match(/Pair:\s*(\w+)/i)?.[1];
+    const position = text.match(/Position:\s*(\w+)/i)?.[1]; // SELL یا BUY
+    const entry = text.match(/Entry Market :\s*([\d.]+)/i)?.[1];
+    const sl = text.match(/SL:\s*([\d.]+)/i)?.[1];
+
+    // استخراج تمام TPها (چون چند تا هستند)
+    const tpMatches = [...text.matchAll(/TP\d:\s*([\d.]+)/gi)];
+    const tps = tpMatches.map((m) => m[1]);
+    
+
+    console.log(`Saving signal: ${pair} ${position} at ${entry} with sl ${sl} with tp: ${tps.join(' | ')}`);
+  }
   // ۲. این متد رو هم چک کن که حتماً داشته باشی (برای نرمال‌سازی ID)
   private normalizeTelegramChannelId(id: string | number): string {
     let value = String(id).trim();
@@ -137,7 +165,6 @@ export class TelegramService {
       await this.createClientFromStoredSession(telegramAccountId);
 
     // پیدا کردن کانال
-    console.log('client', client);
     const entity = await this.findDialogEntityByChannelId(client, channelId);
 
     if (!entity) {
@@ -149,20 +176,20 @@ export class TelegramService {
     // تعریف هندلر پیام‌های جدید
     client.addEventHandler(
       async (event) => {
-        // این قسمت فقط برای پیام‌های کانال انتخابی اجرا می‌شود
         const message = event.message;
+        const text = message.text || '';
 
         // فیلتر کردن اینکه حتماً پیام متنی باشد (گاهی پیام‌های سیستمی هم می‌آیند)
         if (!message || !message.text) return;
 
-        console.log(
-          `[${new Date().toLocaleTimeString()}] New message:`,
-          message.text,
-        );
+        // ۱. فیلتر کردن اولیه پیام‌های غیرسیگنال
+        if (!this.isPotentialTradingSignal(text)) {
+          console.log('Skipped non-signal message.');
+          return;
+        }
 
-        // اینجا منطق اصلی شما:
-        // const isSignal = await this.isPotentialTradingSignal(message.text);
-        // if (isSignal) { await this.saveToDatabase(message); }
+        console.log('✅ Signal detected!');
+        await this.processAndSaveSignal(message);
       },
       new NewMessage({ chats: [`${channelIdBigInt}`] }), // <--- این خط حیاتی است
     );
@@ -172,42 +199,7 @@ export class TelegramService {
 
     return { message: `Started listening to ${entity.title}` };
   }
-  private isPotentialTradingSignal(text: string): boolean {
-    const normalized = text.toUpperCase().replace(/\s+/g, ' ').trim();
 
-    const hasSymbol =
-      /#?[A-Z]{2,10}\/?USDT\b/.test(normalized) ||
-      /#?[A-Z]{2,10}\s+USDT\b/.test(normalized);
-
-    const hasDirection =
-      /\b(LONG|SHORT|BUY|SELL)\b/.test(normalized) ||
-      /(لانگ|شورت|خرید|فروش)/i.test(text);
-
-    const hasTradeKeywords =
-      /\b(ENTRY|ENTER|TP|TARGET|TARGETS|SL|STOP|STOPLOSS|STOP LOSS|LEVERAGE)\b/.test(
-        normalized,
-      ) || /(ورود|هدف|اهداف|حد ضرر|ضرر|اهرم)/i.test(text);
-
-    /**
-     * حالت 1:
-     * BTCUSDT LONG
-     *
-     * حالت 2:
-     * BTCUSDT
-     * Entry...
-     * TP...
-     * SL...
-     */
-    if (hasSymbol && hasDirection) {
-      return true;
-    }
-
-    if (hasSymbol && hasTradeKeywords) {
-      return true;
-    }
-
-    return false;
-  }
   async getAccountChannels(telegramAccountId: string) {
     const { client } =
       await this.createClientFromStoredSession(telegramAccountId);

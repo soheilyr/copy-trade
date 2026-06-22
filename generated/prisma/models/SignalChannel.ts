@@ -306,7 +306,7 @@ export type SignalChannelCreateInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutSignalChannelsInput
   telegramAccount: Prisma.TelegramAccountCreateNestedOneWithoutChannelsInput
-  messages?: Prisma.SignalMessageCreateNestedManyWithoutChannelInput
+  messages?: Prisma.SignalMessageCreateNestedManyWithoutSignalChannelInput
 }
 
 export type SignalChannelUncheckedCreateInput = {
@@ -320,7 +320,7 @@ export type SignalChannelUncheckedCreateInput = {
   autoTradeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  messages?: Prisma.SignalMessageUncheckedCreateNestedManyWithoutChannelInput
+  messages?: Prisma.SignalMessageUncheckedCreateNestedManyWithoutSignalChannelInput
 }
 
 export type SignalChannelUpdateInput = {
@@ -334,7 +334,7 @@ export type SignalChannelUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutSignalChannelsNestedInput
   telegramAccount?: Prisma.TelegramAccountUpdateOneRequiredWithoutChannelsNestedInput
-  messages?: Prisma.SignalMessageUpdateManyWithoutChannelNestedInput
+  messages?: Prisma.SignalMessageUpdateManyWithoutSignalChannelNestedInput
 }
 
 export type SignalChannelUncheckedUpdateInput = {
@@ -348,7 +348,7 @@ export type SignalChannelUncheckedUpdateInput = {
   autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  messages?: Prisma.SignalMessageUncheckedUpdateManyWithoutChannelNestedInput
+  messages?: Prisma.SignalMessageUncheckedUpdateManyWithoutSignalChannelNestedInput
 }
 
 export type SignalChannelCreateManyInput = {
@@ -442,9 +442,9 @@ export type SignalChannelMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type SignalChannelScalarRelationFilter = {
-  is?: Prisma.SignalChannelWhereInput
-  isNot?: Prisma.SignalChannelWhereInput
+export type SignalChannelNullableScalarRelationFilter = {
+  is?: Prisma.SignalChannelWhereInput | null
+  isNot?: Prisma.SignalChannelWhereInput | null
 }
 
 export type SignalChannelCreateNestedManyWithoutUserInput = {
@@ -541,10 +541,12 @@ export type SignalChannelCreateNestedOneWithoutMessagesInput = {
   connect?: Prisma.SignalChannelWhereUniqueInput
 }
 
-export type SignalChannelUpdateOneRequiredWithoutMessagesNestedInput = {
+export type SignalChannelUpdateOneWithoutMessagesNestedInput = {
   create?: Prisma.XOR<Prisma.SignalChannelCreateWithoutMessagesInput, Prisma.SignalChannelUncheckedCreateWithoutMessagesInput>
   connectOrCreate?: Prisma.SignalChannelCreateOrConnectWithoutMessagesInput
   upsert?: Prisma.SignalChannelUpsertWithoutMessagesInput
+  disconnect?: Prisma.SignalChannelWhereInput | boolean
+  delete?: Prisma.SignalChannelWhereInput | boolean
   connect?: Prisma.SignalChannelWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.SignalChannelUpdateToOneWithWhereWithoutMessagesInput, Prisma.SignalChannelUpdateWithoutMessagesInput>, Prisma.SignalChannelUncheckedUpdateWithoutMessagesInput>
 }
@@ -559,7 +561,7 @@ export type SignalChannelCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   telegramAccount: Prisma.TelegramAccountCreateNestedOneWithoutChannelsInput
-  messages?: Prisma.SignalMessageCreateNestedManyWithoutChannelInput
+  messages?: Prisma.SignalMessageCreateNestedManyWithoutSignalChannelInput
 }
 
 export type SignalChannelUncheckedCreateWithoutUserInput = {
@@ -572,7 +574,7 @@ export type SignalChannelUncheckedCreateWithoutUserInput = {
   autoTradeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  messages?: Prisma.SignalMessageUncheckedCreateNestedManyWithoutChannelInput
+  messages?: Prisma.SignalMessageUncheckedCreateNestedManyWithoutSignalChannelInput
 }
 
 export type SignalChannelCreateOrConnectWithoutUserInput = {
@@ -627,7 +629,7 @@ export type SignalChannelCreateWithoutTelegramAccountInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutSignalChannelsInput
-  messages?: Prisma.SignalMessageCreateNestedManyWithoutChannelInput
+  messages?: Prisma.SignalMessageCreateNestedManyWithoutSignalChannelInput
 }
 
 export type SignalChannelUncheckedCreateWithoutTelegramAccountInput = {
@@ -640,7 +642,7 @@ export type SignalChannelUncheckedCreateWithoutTelegramAccountInput = {
   autoTradeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  messages?: Prisma.SignalMessageUncheckedCreateNestedManyWithoutChannelInput
+  messages?: Prisma.SignalMessageUncheckedCreateNestedManyWithoutSignalChannelInput
 }
 
 export type SignalChannelCreateOrConnectWithoutTelegramAccountInput = {
@@ -759,7 +761,7 @@ export type SignalChannelUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   telegramAccount?: Prisma.TelegramAccountUpdateOneRequiredWithoutChannelsNestedInput
-  messages?: Prisma.SignalMessageUpdateManyWithoutChannelNestedInput
+  messages?: Prisma.SignalMessageUpdateManyWithoutSignalChannelNestedInput
 }
 
 export type SignalChannelUncheckedUpdateWithoutUserInput = {
@@ -772,7 +774,7 @@ export type SignalChannelUncheckedUpdateWithoutUserInput = {
   autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  messages?: Prisma.SignalMessageUncheckedUpdateManyWithoutChannelNestedInput
+  messages?: Prisma.SignalMessageUncheckedUpdateManyWithoutSignalChannelNestedInput
 }
 
 export type SignalChannelUncheckedUpdateManyWithoutUserInput = {
@@ -809,7 +811,7 @@ export type SignalChannelUpdateWithoutTelegramAccountInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutSignalChannelsNestedInput
-  messages?: Prisma.SignalMessageUpdateManyWithoutChannelNestedInput
+  messages?: Prisma.SignalMessageUpdateManyWithoutSignalChannelNestedInput
 }
 
 export type SignalChannelUncheckedUpdateWithoutTelegramAccountInput = {
@@ -822,7 +824,7 @@ export type SignalChannelUncheckedUpdateWithoutTelegramAccountInput = {
   autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  messages?: Prisma.SignalMessageUncheckedUpdateManyWithoutChannelNestedInput
+  messages?: Prisma.SignalMessageUncheckedUpdateManyWithoutSignalChannelNestedInput
 }
 
 export type SignalChannelUncheckedUpdateManyWithoutTelegramAccountInput = {

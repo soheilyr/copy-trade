@@ -20,76 +20,140 @@ export type SignalMessageModel = runtime.Types.Result.DefaultSelection<Prisma.$S
 
 export type AggregateSignalMessage = {
   _count: SignalMessageCountAggregateOutputType | null
+  _avg: SignalMessageAvgAggregateOutputType | null
+  _sum: SignalMessageSumAggregateOutputType | null
   _min: SignalMessageMinAggregateOutputType | null
   _max: SignalMessageMaxAggregateOutputType | null
 }
 
+export type SignalMessageAvgAggregateOutputType = {
+  id: number | null
+  telegramMessageId: number | null
+  entryPrice: number | null
+  stopLoss: number | null
+  takeProfits: number | null
+}
+
+export type SignalMessageSumAggregateOutputType = {
+  id: number | null
+  telegramMessageId: number | null
+  entryPrice: number | null
+  stopLoss: number | null
+  takeProfits: number | null
+}
+
 export type SignalMessageMinAggregateOutputType = {
-  id: string | null
-  signalChannelId: string | null
-  telegramMessageId: string | null
-  rawText: string | null
-  status: $Enums.SignalMessageStatus | null
-  receivedAt: Date | null
+  id: number | null
+  telegramMessageId: number | null
+  pair: string | null
+  position: string | null
+  entryPrice: number | null
+  stopLoss: number | null
+  takeProfits: number | null
+  rawMessage: string | null
+  status: $Enums.SignalStatus | null
+  orderId: string | null
+  errorMessage: string | null
   createdAt: Date | null
-  updatedAt: Date | null
+  signalChannelId: string | null
 }
 
 export type SignalMessageMaxAggregateOutputType = {
-  id: string | null
-  signalChannelId: string | null
-  telegramMessageId: string | null
-  rawText: string | null
-  status: $Enums.SignalMessageStatus | null
-  receivedAt: Date | null
+  id: number | null
+  telegramMessageId: number | null
+  pair: string | null
+  position: string | null
+  entryPrice: number | null
+  stopLoss: number | null
+  takeProfits: number | null
+  rawMessage: string | null
+  status: $Enums.SignalStatus | null
+  orderId: string | null
+  errorMessage: string | null
   createdAt: Date | null
-  updatedAt: Date | null
+  signalChannelId: string | null
 }
 
 export type SignalMessageCountAggregateOutputType = {
   id: number
-  signalChannelId: number
   telegramMessageId: number
-  rawText: number
+  pair: number
+  position: number
+  entryPrice: number
+  stopLoss: number
+  takeProfits: number
+  rawMessage: number
   status: number
-  receivedAt: number
+  orderId: number
+  errorMessage: number
   createdAt: number
-  updatedAt: number
+  signalChannelId: number
   _all: number
 }
 
 
+export type SignalMessageAvgAggregateInputType = {
+  id?: true
+  telegramMessageId?: true
+  entryPrice?: true
+  stopLoss?: true
+  takeProfits?: true
+}
+
+export type SignalMessageSumAggregateInputType = {
+  id?: true
+  telegramMessageId?: true
+  entryPrice?: true
+  stopLoss?: true
+  takeProfits?: true
+}
+
 export type SignalMessageMinAggregateInputType = {
   id?: true
-  signalChannelId?: true
   telegramMessageId?: true
-  rawText?: true
+  pair?: true
+  position?: true
+  entryPrice?: true
+  stopLoss?: true
+  takeProfits?: true
+  rawMessage?: true
   status?: true
-  receivedAt?: true
+  orderId?: true
+  errorMessage?: true
   createdAt?: true
-  updatedAt?: true
+  signalChannelId?: true
 }
 
 export type SignalMessageMaxAggregateInputType = {
   id?: true
-  signalChannelId?: true
   telegramMessageId?: true
-  rawText?: true
+  pair?: true
+  position?: true
+  entryPrice?: true
+  stopLoss?: true
+  takeProfits?: true
+  rawMessage?: true
   status?: true
-  receivedAt?: true
+  orderId?: true
+  errorMessage?: true
   createdAt?: true
-  updatedAt?: true
+  signalChannelId?: true
 }
 
 export type SignalMessageCountAggregateInputType = {
   id?: true
-  signalChannelId?: true
   telegramMessageId?: true
-  rawText?: true
+  pair?: true
+  position?: true
+  entryPrice?: true
+  stopLoss?: true
+  takeProfits?: true
+  rawMessage?: true
   status?: true
-  receivedAt?: true
+  orderId?: true
+  errorMessage?: true
   createdAt?: true
-  updatedAt?: true
+  signalChannelId?: true
   _all?: true
 }
 
@@ -131,6 +195,18 @@ export type SignalMessageAggregateArgs<ExtArgs extends runtime.Types.Extensions.
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: SignalMessageAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: SignalMessageSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: SignalMessageMinAggregateInputType
@@ -161,20 +237,29 @@ export type SignalMessageGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   _count?: SignalMessageCountAggregateInputType | true
+  _avg?: SignalMessageAvgAggregateInputType
+  _sum?: SignalMessageSumAggregateInputType
   _min?: SignalMessageMinAggregateInputType
   _max?: SignalMessageMaxAggregateInputType
 }
 
 export type SignalMessageGroupByOutputType = {
-  id: string
-  signalChannelId: string
-  telegramMessageId: string
-  rawText: string
-  status: $Enums.SignalMessageStatus
-  receivedAt: Date
+  id: number
+  telegramMessageId: number
+  pair: string
+  position: string
+  entryPrice: number
+  stopLoss: number
+  takeProfits: number | null
+  rawMessage: string
+  status: $Enums.SignalStatus
+  orderId: string | null
+  errorMessage: string | null
   createdAt: Date
-  updatedAt: Date
+  signalChannelId: string | null
   _count: SignalMessageCountAggregateOutputType | null
+  _avg: SignalMessageAvgAggregateOutputType | null
+  _sum: SignalMessageSumAggregateOutputType | null
   _min: SignalMessageMinAggregateOutputType | null
   _max: SignalMessageMaxAggregateOutputType | null
 }
@@ -198,161 +283,219 @@ export type SignalMessageWhereInput = {
   AND?: Prisma.SignalMessageWhereInput | Prisma.SignalMessageWhereInput[]
   OR?: Prisma.SignalMessageWhereInput[]
   NOT?: Prisma.SignalMessageWhereInput | Prisma.SignalMessageWhereInput[]
-  id?: Prisma.StringFilter<"SignalMessage"> | string
-  signalChannelId?: Prisma.StringFilter<"SignalMessage"> | string
-  telegramMessageId?: Prisma.StringFilter<"SignalMessage"> | string
-  rawText?: Prisma.StringFilter<"SignalMessage"> | string
-  status?: Prisma.EnumSignalMessageStatusFilter<"SignalMessage"> | $Enums.SignalMessageStatus
-  receivedAt?: Prisma.DateTimeFilter<"SignalMessage"> | Date | string
+  id?: Prisma.IntFilter<"SignalMessage"> | number
+  telegramMessageId?: Prisma.IntFilter<"SignalMessage"> | number
+  pair?: Prisma.StringFilter<"SignalMessage"> | string
+  position?: Prisma.StringFilter<"SignalMessage"> | string
+  entryPrice?: Prisma.FloatFilter<"SignalMessage"> | number
+  stopLoss?: Prisma.FloatFilter<"SignalMessage"> | number
+  takeProfits?: Prisma.FloatNullableFilter<"SignalMessage"> | number | null
+  rawMessage?: Prisma.StringFilter<"SignalMessage"> | string
+  status?: Prisma.EnumSignalStatusFilter<"SignalMessage"> | $Enums.SignalStatus
+  orderId?: Prisma.StringNullableFilter<"SignalMessage"> | string | null
+  errorMessage?: Prisma.StringNullableFilter<"SignalMessage"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SignalMessage"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"SignalMessage"> | Date | string
-  channel?: Prisma.XOR<Prisma.SignalChannelScalarRelationFilter, Prisma.SignalChannelWhereInput>
+  signalChannelId?: Prisma.StringNullableFilter<"SignalMessage"> | string | null
+  signalChannel?: Prisma.XOR<Prisma.SignalChannelNullableScalarRelationFilter, Prisma.SignalChannelWhereInput> | null
   parsedSignal?: Prisma.XOR<Prisma.ParsedSignalNullableScalarRelationFilter, Prisma.ParsedSignalWhereInput> | null
   tradeOrders?: Prisma.TradeOrderListRelationFilter
 }
 
 export type SignalMessageOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  signalChannelId?: Prisma.SortOrder
   telegramMessageId?: Prisma.SortOrder
-  rawText?: Prisma.SortOrder
+  pair?: Prisma.SortOrder
+  position?: Prisma.SortOrder
+  entryPrice?: Prisma.SortOrder
+  stopLoss?: Prisma.SortOrder
+  takeProfits?: Prisma.SortOrderInput | Prisma.SortOrder
+  rawMessage?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  receivedAt?: Prisma.SortOrder
+  orderId?: Prisma.SortOrderInput | Prisma.SortOrder
+  errorMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  channel?: Prisma.SignalChannelOrderByWithRelationInput
+  signalChannelId?: Prisma.SortOrderInput | Prisma.SortOrder
+  signalChannel?: Prisma.SignalChannelOrderByWithRelationInput
   parsedSignal?: Prisma.ParsedSignalOrderByWithRelationInput
   tradeOrders?: Prisma.TradeOrderOrderByRelationAggregateInput
 }
 
 export type SignalMessageWhereUniqueInput = Prisma.AtLeast<{
-  id?: string
-  signalChannelId_telegramMessageId?: Prisma.SignalMessageSignalChannelIdTelegramMessageIdCompoundUniqueInput
+  id?: number
   AND?: Prisma.SignalMessageWhereInput | Prisma.SignalMessageWhereInput[]
   OR?: Prisma.SignalMessageWhereInput[]
   NOT?: Prisma.SignalMessageWhereInput | Prisma.SignalMessageWhereInput[]
-  signalChannelId?: Prisma.StringFilter<"SignalMessage"> | string
-  telegramMessageId?: Prisma.StringFilter<"SignalMessage"> | string
-  rawText?: Prisma.StringFilter<"SignalMessage"> | string
-  status?: Prisma.EnumSignalMessageStatusFilter<"SignalMessage"> | $Enums.SignalMessageStatus
-  receivedAt?: Prisma.DateTimeFilter<"SignalMessage"> | Date | string
+  telegramMessageId?: Prisma.IntFilter<"SignalMessage"> | number
+  pair?: Prisma.StringFilter<"SignalMessage"> | string
+  position?: Prisma.StringFilter<"SignalMessage"> | string
+  entryPrice?: Prisma.FloatFilter<"SignalMessage"> | number
+  stopLoss?: Prisma.FloatFilter<"SignalMessage"> | number
+  takeProfits?: Prisma.FloatNullableFilter<"SignalMessage"> | number | null
+  rawMessage?: Prisma.StringFilter<"SignalMessage"> | string
+  status?: Prisma.EnumSignalStatusFilter<"SignalMessage"> | $Enums.SignalStatus
+  orderId?: Prisma.StringNullableFilter<"SignalMessage"> | string | null
+  errorMessage?: Prisma.StringNullableFilter<"SignalMessage"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SignalMessage"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"SignalMessage"> | Date | string
-  channel?: Prisma.XOR<Prisma.SignalChannelScalarRelationFilter, Prisma.SignalChannelWhereInput>
+  signalChannelId?: Prisma.StringNullableFilter<"SignalMessage"> | string | null
+  signalChannel?: Prisma.XOR<Prisma.SignalChannelNullableScalarRelationFilter, Prisma.SignalChannelWhereInput> | null
   parsedSignal?: Prisma.XOR<Prisma.ParsedSignalNullableScalarRelationFilter, Prisma.ParsedSignalWhereInput> | null
   tradeOrders?: Prisma.TradeOrderListRelationFilter
-}, "id" | "signalChannelId_telegramMessageId">
+}, "id">
 
 export type SignalMessageOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  signalChannelId?: Prisma.SortOrder
   telegramMessageId?: Prisma.SortOrder
-  rawText?: Prisma.SortOrder
+  pair?: Prisma.SortOrder
+  position?: Prisma.SortOrder
+  entryPrice?: Prisma.SortOrder
+  stopLoss?: Prisma.SortOrder
+  takeProfits?: Prisma.SortOrderInput | Prisma.SortOrder
+  rawMessage?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  receivedAt?: Prisma.SortOrder
+  orderId?: Prisma.SortOrderInput | Prisma.SortOrder
+  errorMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+  signalChannelId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.SignalMessageCountOrderByAggregateInput
+  _avg?: Prisma.SignalMessageAvgOrderByAggregateInput
   _max?: Prisma.SignalMessageMaxOrderByAggregateInput
   _min?: Prisma.SignalMessageMinOrderByAggregateInput
+  _sum?: Prisma.SignalMessageSumOrderByAggregateInput
 }
 
 export type SignalMessageScalarWhereWithAggregatesInput = {
   AND?: Prisma.SignalMessageScalarWhereWithAggregatesInput | Prisma.SignalMessageScalarWhereWithAggregatesInput[]
   OR?: Prisma.SignalMessageScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SignalMessageScalarWhereWithAggregatesInput | Prisma.SignalMessageScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"SignalMessage"> | string
-  signalChannelId?: Prisma.StringWithAggregatesFilter<"SignalMessage"> | string
-  telegramMessageId?: Prisma.StringWithAggregatesFilter<"SignalMessage"> | string
-  rawText?: Prisma.StringWithAggregatesFilter<"SignalMessage"> | string
-  status?: Prisma.EnumSignalMessageStatusWithAggregatesFilter<"SignalMessage"> | $Enums.SignalMessageStatus
-  receivedAt?: Prisma.DateTimeWithAggregatesFilter<"SignalMessage"> | Date | string
+  id?: Prisma.IntWithAggregatesFilter<"SignalMessage"> | number
+  telegramMessageId?: Prisma.IntWithAggregatesFilter<"SignalMessage"> | number
+  pair?: Prisma.StringWithAggregatesFilter<"SignalMessage"> | string
+  position?: Prisma.StringWithAggregatesFilter<"SignalMessage"> | string
+  entryPrice?: Prisma.FloatWithAggregatesFilter<"SignalMessage"> | number
+  stopLoss?: Prisma.FloatWithAggregatesFilter<"SignalMessage"> | number
+  takeProfits?: Prisma.FloatNullableWithAggregatesFilter<"SignalMessage"> | number | null
+  rawMessage?: Prisma.StringWithAggregatesFilter<"SignalMessage"> | string
+  status?: Prisma.EnumSignalStatusWithAggregatesFilter<"SignalMessage"> | $Enums.SignalStatus
+  orderId?: Prisma.StringNullableWithAggregatesFilter<"SignalMessage"> | string | null
+  errorMessage?: Prisma.StringNullableWithAggregatesFilter<"SignalMessage"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SignalMessage"> | Date | string
-  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"SignalMessage"> | Date | string
+  signalChannelId?: Prisma.StringNullableWithAggregatesFilter<"SignalMessage"> | string | null
 }
 
 export type SignalMessageCreateInput = {
-  id?: string
-  telegramMessageId: string
-  rawText: string
-  status?: $Enums.SignalMessageStatus
-  receivedAt?: Date | string
+  telegramMessageId: number
+  pair: string
+  position: string
+  entryPrice: number
+  stopLoss: number
+  takeProfits?: number | null
+  rawMessage: string
+  status?: $Enums.SignalStatus
+  orderId?: string | null
+  errorMessage?: string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
-  channel: Prisma.SignalChannelCreateNestedOneWithoutMessagesInput
+  signalChannel?: Prisma.SignalChannelCreateNestedOneWithoutMessagesInput
   parsedSignal?: Prisma.ParsedSignalCreateNestedOneWithoutSignalMessageInput
   tradeOrders?: Prisma.TradeOrderCreateNestedManyWithoutSignalMessageInput
 }
 
 export type SignalMessageUncheckedCreateInput = {
-  id?: string
-  signalChannelId: string
-  telegramMessageId: string
-  rawText: string
-  status?: $Enums.SignalMessageStatus
-  receivedAt?: Date | string
+  id?: number
+  telegramMessageId: number
+  pair: string
+  position: string
+  entryPrice: number
+  stopLoss: number
+  takeProfits?: number | null
+  rawMessage: string
+  status?: $Enums.SignalStatus
+  orderId?: string | null
+  errorMessage?: string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
+  signalChannelId?: string | null
   parsedSignal?: Prisma.ParsedSignalUncheckedCreateNestedOneWithoutSignalMessageInput
   tradeOrders?: Prisma.TradeOrderUncheckedCreateNestedManyWithoutSignalMessageInput
 }
 
 export type SignalMessageUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  telegramMessageId?: Prisma.StringFieldUpdateOperationsInput | string
-  rawText?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSignalMessageStatusFieldUpdateOperationsInput | $Enums.SignalMessageStatus
-  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  telegramMessageId?: Prisma.IntFieldUpdateOperationsInput | number
+  pair?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  entryPrice?: Prisma.FloatFieldUpdateOperationsInput | number
+  stopLoss?: Prisma.FloatFieldUpdateOperationsInput | number
+  takeProfits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rawMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSignalStatusFieldUpdateOperationsInput | $Enums.SignalStatus
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  channel?: Prisma.SignalChannelUpdateOneRequiredWithoutMessagesNestedInput
+  signalChannel?: Prisma.SignalChannelUpdateOneWithoutMessagesNestedInput
   parsedSignal?: Prisma.ParsedSignalUpdateOneWithoutSignalMessageNestedInput
   tradeOrders?: Prisma.TradeOrderUpdateManyWithoutSignalMessageNestedInput
 }
 
 export type SignalMessageUncheckedUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  signalChannelId?: Prisma.StringFieldUpdateOperationsInput | string
-  telegramMessageId?: Prisma.StringFieldUpdateOperationsInput | string
-  rawText?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSignalMessageStatusFieldUpdateOperationsInput | $Enums.SignalMessageStatus
-  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  telegramMessageId?: Prisma.IntFieldUpdateOperationsInput | number
+  pair?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  entryPrice?: Prisma.FloatFieldUpdateOperationsInput | number
+  stopLoss?: Prisma.FloatFieldUpdateOperationsInput | number
+  takeProfits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rawMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSignalStatusFieldUpdateOperationsInput | $Enums.SignalStatus
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  signalChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parsedSignal?: Prisma.ParsedSignalUncheckedUpdateOneWithoutSignalMessageNestedInput
   tradeOrders?: Prisma.TradeOrderUncheckedUpdateManyWithoutSignalMessageNestedInput
 }
 
 export type SignalMessageCreateManyInput = {
-  id?: string
-  signalChannelId: string
-  telegramMessageId: string
-  rawText: string
-  status?: $Enums.SignalMessageStatus
-  receivedAt?: Date | string
+  id?: number
+  telegramMessageId: number
+  pair: string
+  position: string
+  entryPrice: number
+  stopLoss: number
+  takeProfits?: number | null
+  rawMessage: string
+  status?: $Enums.SignalStatus
+  orderId?: string | null
+  errorMessage?: string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
+  signalChannelId?: string | null
 }
 
 export type SignalMessageUpdateManyMutationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  telegramMessageId?: Prisma.StringFieldUpdateOperationsInput | string
-  rawText?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSignalMessageStatusFieldUpdateOperationsInput | $Enums.SignalMessageStatus
-  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  telegramMessageId?: Prisma.IntFieldUpdateOperationsInput | number
+  pair?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  entryPrice?: Prisma.FloatFieldUpdateOperationsInput | number
+  stopLoss?: Prisma.FloatFieldUpdateOperationsInput | number
+  takeProfits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rawMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSignalStatusFieldUpdateOperationsInput | $Enums.SignalStatus
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SignalMessageUncheckedUpdateManyInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  signalChannelId?: Prisma.StringFieldUpdateOperationsInput | string
-  telegramMessageId?: Prisma.StringFieldUpdateOperationsInput | string
-  rawText?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSignalMessageStatusFieldUpdateOperationsInput | $Enums.SignalMessageStatus
-  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  telegramMessageId?: Prisma.IntFieldUpdateOperationsInput | number
+  pair?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  entryPrice?: Prisma.FloatFieldUpdateOperationsInput | number
+  stopLoss?: Prisma.FloatFieldUpdateOperationsInput | number
+  takeProfits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rawMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSignalStatusFieldUpdateOperationsInput | $Enums.SignalStatus
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  signalChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SignalMessageListRelationFilter = {
@@ -365,42 +508,68 @@ export type SignalMessageOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type SignalMessageSignalChannelIdTelegramMessageIdCompoundUniqueInput = {
-  signalChannelId: string
-  telegramMessageId: string
-}
-
 export type SignalMessageCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  signalChannelId?: Prisma.SortOrder
   telegramMessageId?: Prisma.SortOrder
-  rawText?: Prisma.SortOrder
+  pair?: Prisma.SortOrder
+  position?: Prisma.SortOrder
+  entryPrice?: Prisma.SortOrder
+  stopLoss?: Prisma.SortOrder
+  takeProfits?: Prisma.SortOrder
+  rawMessage?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  receivedAt?: Prisma.SortOrder
+  orderId?: Prisma.SortOrder
+  errorMessage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+  signalChannelId?: Prisma.SortOrder
+}
+
+export type SignalMessageAvgOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  telegramMessageId?: Prisma.SortOrder
+  entryPrice?: Prisma.SortOrder
+  stopLoss?: Prisma.SortOrder
+  takeProfits?: Prisma.SortOrder
 }
 
 export type SignalMessageMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  signalChannelId?: Prisma.SortOrder
   telegramMessageId?: Prisma.SortOrder
-  rawText?: Prisma.SortOrder
+  pair?: Prisma.SortOrder
+  position?: Prisma.SortOrder
+  entryPrice?: Prisma.SortOrder
+  stopLoss?: Prisma.SortOrder
+  takeProfits?: Prisma.SortOrder
+  rawMessage?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  receivedAt?: Prisma.SortOrder
+  orderId?: Prisma.SortOrder
+  errorMessage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+  signalChannelId?: Prisma.SortOrder
 }
 
 export type SignalMessageMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  signalChannelId?: Prisma.SortOrder
   telegramMessageId?: Prisma.SortOrder
-  rawText?: Prisma.SortOrder
+  pair?: Prisma.SortOrder
+  position?: Prisma.SortOrder
+  entryPrice?: Prisma.SortOrder
+  stopLoss?: Prisma.SortOrder
+  takeProfits?: Prisma.SortOrder
+  rawMessage?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  receivedAt?: Prisma.SortOrder
+  orderId?: Prisma.SortOrder
+  errorMessage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+  signalChannelId?: Prisma.SortOrder
+}
+
+export type SignalMessageSumOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  telegramMessageId?: Prisma.SortOrder
+  entryPrice?: Prisma.SortOrder
+  stopLoss?: Prisma.SortOrder
+  takeProfits?: Prisma.SortOrder
 }
 
 export type SignalMessageScalarRelationFilter = {
@@ -413,50 +582,74 @@ export type SignalMessageNullableScalarRelationFilter = {
   isNot?: Prisma.SignalMessageWhereInput | null
 }
 
-export type SignalMessageCreateNestedManyWithoutChannelInput = {
-  create?: Prisma.XOR<Prisma.SignalMessageCreateWithoutChannelInput, Prisma.SignalMessageUncheckedCreateWithoutChannelInput> | Prisma.SignalMessageCreateWithoutChannelInput[] | Prisma.SignalMessageUncheckedCreateWithoutChannelInput[]
-  connectOrCreate?: Prisma.SignalMessageCreateOrConnectWithoutChannelInput | Prisma.SignalMessageCreateOrConnectWithoutChannelInput[]
-  createMany?: Prisma.SignalMessageCreateManyChannelInputEnvelope
+export type SignalMessageCreateNestedManyWithoutSignalChannelInput = {
+  create?: Prisma.XOR<Prisma.SignalMessageCreateWithoutSignalChannelInput, Prisma.SignalMessageUncheckedCreateWithoutSignalChannelInput> | Prisma.SignalMessageCreateWithoutSignalChannelInput[] | Prisma.SignalMessageUncheckedCreateWithoutSignalChannelInput[]
+  connectOrCreate?: Prisma.SignalMessageCreateOrConnectWithoutSignalChannelInput | Prisma.SignalMessageCreateOrConnectWithoutSignalChannelInput[]
+  createMany?: Prisma.SignalMessageCreateManySignalChannelInputEnvelope
   connect?: Prisma.SignalMessageWhereUniqueInput | Prisma.SignalMessageWhereUniqueInput[]
 }
 
-export type SignalMessageUncheckedCreateNestedManyWithoutChannelInput = {
-  create?: Prisma.XOR<Prisma.SignalMessageCreateWithoutChannelInput, Prisma.SignalMessageUncheckedCreateWithoutChannelInput> | Prisma.SignalMessageCreateWithoutChannelInput[] | Prisma.SignalMessageUncheckedCreateWithoutChannelInput[]
-  connectOrCreate?: Prisma.SignalMessageCreateOrConnectWithoutChannelInput | Prisma.SignalMessageCreateOrConnectWithoutChannelInput[]
-  createMany?: Prisma.SignalMessageCreateManyChannelInputEnvelope
+export type SignalMessageUncheckedCreateNestedManyWithoutSignalChannelInput = {
+  create?: Prisma.XOR<Prisma.SignalMessageCreateWithoutSignalChannelInput, Prisma.SignalMessageUncheckedCreateWithoutSignalChannelInput> | Prisma.SignalMessageCreateWithoutSignalChannelInput[] | Prisma.SignalMessageUncheckedCreateWithoutSignalChannelInput[]
+  connectOrCreate?: Prisma.SignalMessageCreateOrConnectWithoutSignalChannelInput | Prisma.SignalMessageCreateOrConnectWithoutSignalChannelInput[]
+  createMany?: Prisma.SignalMessageCreateManySignalChannelInputEnvelope
   connect?: Prisma.SignalMessageWhereUniqueInput | Prisma.SignalMessageWhereUniqueInput[]
 }
 
-export type SignalMessageUpdateManyWithoutChannelNestedInput = {
-  create?: Prisma.XOR<Prisma.SignalMessageCreateWithoutChannelInput, Prisma.SignalMessageUncheckedCreateWithoutChannelInput> | Prisma.SignalMessageCreateWithoutChannelInput[] | Prisma.SignalMessageUncheckedCreateWithoutChannelInput[]
-  connectOrCreate?: Prisma.SignalMessageCreateOrConnectWithoutChannelInput | Prisma.SignalMessageCreateOrConnectWithoutChannelInput[]
-  upsert?: Prisma.SignalMessageUpsertWithWhereUniqueWithoutChannelInput | Prisma.SignalMessageUpsertWithWhereUniqueWithoutChannelInput[]
-  createMany?: Prisma.SignalMessageCreateManyChannelInputEnvelope
+export type SignalMessageUpdateManyWithoutSignalChannelNestedInput = {
+  create?: Prisma.XOR<Prisma.SignalMessageCreateWithoutSignalChannelInput, Prisma.SignalMessageUncheckedCreateWithoutSignalChannelInput> | Prisma.SignalMessageCreateWithoutSignalChannelInput[] | Prisma.SignalMessageUncheckedCreateWithoutSignalChannelInput[]
+  connectOrCreate?: Prisma.SignalMessageCreateOrConnectWithoutSignalChannelInput | Prisma.SignalMessageCreateOrConnectWithoutSignalChannelInput[]
+  upsert?: Prisma.SignalMessageUpsertWithWhereUniqueWithoutSignalChannelInput | Prisma.SignalMessageUpsertWithWhereUniqueWithoutSignalChannelInput[]
+  createMany?: Prisma.SignalMessageCreateManySignalChannelInputEnvelope
   set?: Prisma.SignalMessageWhereUniqueInput | Prisma.SignalMessageWhereUniqueInput[]
   disconnect?: Prisma.SignalMessageWhereUniqueInput | Prisma.SignalMessageWhereUniqueInput[]
   delete?: Prisma.SignalMessageWhereUniqueInput | Prisma.SignalMessageWhereUniqueInput[]
   connect?: Prisma.SignalMessageWhereUniqueInput | Prisma.SignalMessageWhereUniqueInput[]
-  update?: Prisma.SignalMessageUpdateWithWhereUniqueWithoutChannelInput | Prisma.SignalMessageUpdateWithWhereUniqueWithoutChannelInput[]
-  updateMany?: Prisma.SignalMessageUpdateManyWithWhereWithoutChannelInput | Prisma.SignalMessageUpdateManyWithWhereWithoutChannelInput[]
+  update?: Prisma.SignalMessageUpdateWithWhereUniqueWithoutSignalChannelInput | Prisma.SignalMessageUpdateWithWhereUniqueWithoutSignalChannelInput[]
+  updateMany?: Prisma.SignalMessageUpdateManyWithWhereWithoutSignalChannelInput | Prisma.SignalMessageUpdateManyWithWhereWithoutSignalChannelInput[]
   deleteMany?: Prisma.SignalMessageScalarWhereInput | Prisma.SignalMessageScalarWhereInput[]
 }
 
-export type SignalMessageUncheckedUpdateManyWithoutChannelNestedInput = {
-  create?: Prisma.XOR<Prisma.SignalMessageCreateWithoutChannelInput, Prisma.SignalMessageUncheckedCreateWithoutChannelInput> | Prisma.SignalMessageCreateWithoutChannelInput[] | Prisma.SignalMessageUncheckedCreateWithoutChannelInput[]
-  connectOrCreate?: Prisma.SignalMessageCreateOrConnectWithoutChannelInput | Prisma.SignalMessageCreateOrConnectWithoutChannelInput[]
-  upsert?: Prisma.SignalMessageUpsertWithWhereUniqueWithoutChannelInput | Prisma.SignalMessageUpsertWithWhereUniqueWithoutChannelInput[]
-  createMany?: Prisma.SignalMessageCreateManyChannelInputEnvelope
+export type SignalMessageUncheckedUpdateManyWithoutSignalChannelNestedInput = {
+  create?: Prisma.XOR<Prisma.SignalMessageCreateWithoutSignalChannelInput, Prisma.SignalMessageUncheckedCreateWithoutSignalChannelInput> | Prisma.SignalMessageCreateWithoutSignalChannelInput[] | Prisma.SignalMessageUncheckedCreateWithoutSignalChannelInput[]
+  connectOrCreate?: Prisma.SignalMessageCreateOrConnectWithoutSignalChannelInput | Prisma.SignalMessageCreateOrConnectWithoutSignalChannelInput[]
+  upsert?: Prisma.SignalMessageUpsertWithWhereUniqueWithoutSignalChannelInput | Prisma.SignalMessageUpsertWithWhereUniqueWithoutSignalChannelInput[]
+  createMany?: Prisma.SignalMessageCreateManySignalChannelInputEnvelope
   set?: Prisma.SignalMessageWhereUniqueInput | Prisma.SignalMessageWhereUniqueInput[]
   disconnect?: Prisma.SignalMessageWhereUniqueInput | Prisma.SignalMessageWhereUniqueInput[]
   delete?: Prisma.SignalMessageWhereUniqueInput | Prisma.SignalMessageWhereUniqueInput[]
   connect?: Prisma.SignalMessageWhereUniqueInput | Prisma.SignalMessageWhereUniqueInput[]
-  update?: Prisma.SignalMessageUpdateWithWhereUniqueWithoutChannelInput | Prisma.SignalMessageUpdateWithWhereUniqueWithoutChannelInput[]
-  updateMany?: Prisma.SignalMessageUpdateManyWithWhereWithoutChannelInput | Prisma.SignalMessageUpdateManyWithWhereWithoutChannelInput[]
+  update?: Prisma.SignalMessageUpdateWithWhereUniqueWithoutSignalChannelInput | Prisma.SignalMessageUpdateWithWhereUniqueWithoutSignalChannelInput[]
+  updateMany?: Prisma.SignalMessageUpdateManyWithWhereWithoutSignalChannelInput | Prisma.SignalMessageUpdateManyWithWhereWithoutSignalChannelInput[]
   deleteMany?: Prisma.SignalMessageScalarWhereInput | Prisma.SignalMessageScalarWhereInput[]
 }
 
-export type EnumSignalMessageStatusFieldUpdateOperationsInput = {
-  set?: $Enums.SignalMessageStatus
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type FloatFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type NullableFloatFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type EnumSignalStatusFieldUpdateOperationsInput = {
+  set?: $Enums.SignalStatus
 }
 
 export type SignalMessageCreateNestedOneWithoutParsedSignalInput = {
@@ -489,91 +682,114 @@ export type SignalMessageUpdateOneWithoutTradeOrdersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SignalMessageUpdateToOneWithWhereWithoutTradeOrdersInput, Prisma.SignalMessageUpdateWithoutTradeOrdersInput>, Prisma.SignalMessageUncheckedUpdateWithoutTradeOrdersInput>
 }
 
-export type SignalMessageCreateWithoutChannelInput = {
-  id?: string
-  telegramMessageId: string
-  rawText: string
-  status?: $Enums.SignalMessageStatus
-  receivedAt?: Date | string
+export type SignalMessageCreateWithoutSignalChannelInput = {
+  telegramMessageId: number
+  pair: string
+  position: string
+  entryPrice: number
+  stopLoss: number
+  takeProfits?: number | null
+  rawMessage: string
+  status?: $Enums.SignalStatus
+  orderId?: string | null
+  errorMessage?: string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
   parsedSignal?: Prisma.ParsedSignalCreateNestedOneWithoutSignalMessageInput
   tradeOrders?: Prisma.TradeOrderCreateNestedManyWithoutSignalMessageInput
 }
 
-export type SignalMessageUncheckedCreateWithoutChannelInput = {
-  id?: string
-  telegramMessageId: string
-  rawText: string
-  status?: $Enums.SignalMessageStatus
-  receivedAt?: Date | string
+export type SignalMessageUncheckedCreateWithoutSignalChannelInput = {
+  id?: number
+  telegramMessageId: number
+  pair: string
+  position: string
+  entryPrice: number
+  stopLoss: number
+  takeProfits?: number | null
+  rawMessage: string
+  status?: $Enums.SignalStatus
+  orderId?: string | null
+  errorMessage?: string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
   parsedSignal?: Prisma.ParsedSignalUncheckedCreateNestedOneWithoutSignalMessageInput
   tradeOrders?: Prisma.TradeOrderUncheckedCreateNestedManyWithoutSignalMessageInput
 }
 
-export type SignalMessageCreateOrConnectWithoutChannelInput = {
+export type SignalMessageCreateOrConnectWithoutSignalChannelInput = {
   where: Prisma.SignalMessageWhereUniqueInput
-  create: Prisma.XOR<Prisma.SignalMessageCreateWithoutChannelInput, Prisma.SignalMessageUncheckedCreateWithoutChannelInput>
+  create: Prisma.XOR<Prisma.SignalMessageCreateWithoutSignalChannelInput, Prisma.SignalMessageUncheckedCreateWithoutSignalChannelInput>
 }
 
-export type SignalMessageCreateManyChannelInputEnvelope = {
-  data: Prisma.SignalMessageCreateManyChannelInput | Prisma.SignalMessageCreateManyChannelInput[]
+export type SignalMessageCreateManySignalChannelInputEnvelope = {
+  data: Prisma.SignalMessageCreateManySignalChannelInput | Prisma.SignalMessageCreateManySignalChannelInput[]
   skipDuplicates?: boolean
 }
 
-export type SignalMessageUpsertWithWhereUniqueWithoutChannelInput = {
+export type SignalMessageUpsertWithWhereUniqueWithoutSignalChannelInput = {
   where: Prisma.SignalMessageWhereUniqueInput
-  update: Prisma.XOR<Prisma.SignalMessageUpdateWithoutChannelInput, Prisma.SignalMessageUncheckedUpdateWithoutChannelInput>
-  create: Prisma.XOR<Prisma.SignalMessageCreateWithoutChannelInput, Prisma.SignalMessageUncheckedCreateWithoutChannelInput>
+  update: Prisma.XOR<Prisma.SignalMessageUpdateWithoutSignalChannelInput, Prisma.SignalMessageUncheckedUpdateWithoutSignalChannelInput>
+  create: Prisma.XOR<Prisma.SignalMessageCreateWithoutSignalChannelInput, Prisma.SignalMessageUncheckedCreateWithoutSignalChannelInput>
 }
 
-export type SignalMessageUpdateWithWhereUniqueWithoutChannelInput = {
+export type SignalMessageUpdateWithWhereUniqueWithoutSignalChannelInput = {
   where: Prisma.SignalMessageWhereUniqueInput
-  data: Prisma.XOR<Prisma.SignalMessageUpdateWithoutChannelInput, Prisma.SignalMessageUncheckedUpdateWithoutChannelInput>
+  data: Prisma.XOR<Prisma.SignalMessageUpdateWithoutSignalChannelInput, Prisma.SignalMessageUncheckedUpdateWithoutSignalChannelInput>
 }
 
-export type SignalMessageUpdateManyWithWhereWithoutChannelInput = {
+export type SignalMessageUpdateManyWithWhereWithoutSignalChannelInput = {
   where: Prisma.SignalMessageScalarWhereInput
-  data: Prisma.XOR<Prisma.SignalMessageUpdateManyMutationInput, Prisma.SignalMessageUncheckedUpdateManyWithoutChannelInput>
+  data: Prisma.XOR<Prisma.SignalMessageUpdateManyMutationInput, Prisma.SignalMessageUncheckedUpdateManyWithoutSignalChannelInput>
 }
 
 export type SignalMessageScalarWhereInput = {
   AND?: Prisma.SignalMessageScalarWhereInput | Prisma.SignalMessageScalarWhereInput[]
   OR?: Prisma.SignalMessageScalarWhereInput[]
   NOT?: Prisma.SignalMessageScalarWhereInput | Prisma.SignalMessageScalarWhereInput[]
-  id?: Prisma.StringFilter<"SignalMessage"> | string
-  signalChannelId?: Prisma.StringFilter<"SignalMessage"> | string
-  telegramMessageId?: Prisma.StringFilter<"SignalMessage"> | string
-  rawText?: Prisma.StringFilter<"SignalMessage"> | string
-  status?: Prisma.EnumSignalMessageStatusFilter<"SignalMessage"> | $Enums.SignalMessageStatus
-  receivedAt?: Prisma.DateTimeFilter<"SignalMessage"> | Date | string
+  id?: Prisma.IntFilter<"SignalMessage"> | number
+  telegramMessageId?: Prisma.IntFilter<"SignalMessage"> | number
+  pair?: Prisma.StringFilter<"SignalMessage"> | string
+  position?: Prisma.StringFilter<"SignalMessage"> | string
+  entryPrice?: Prisma.FloatFilter<"SignalMessage"> | number
+  stopLoss?: Prisma.FloatFilter<"SignalMessage"> | number
+  takeProfits?: Prisma.FloatNullableFilter<"SignalMessage"> | number | null
+  rawMessage?: Prisma.StringFilter<"SignalMessage"> | string
+  status?: Prisma.EnumSignalStatusFilter<"SignalMessage"> | $Enums.SignalStatus
+  orderId?: Prisma.StringNullableFilter<"SignalMessage"> | string | null
+  errorMessage?: Prisma.StringNullableFilter<"SignalMessage"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SignalMessage"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"SignalMessage"> | Date | string
+  signalChannelId?: Prisma.StringNullableFilter<"SignalMessage"> | string | null
 }
 
 export type SignalMessageCreateWithoutParsedSignalInput = {
-  id?: string
-  telegramMessageId: string
-  rawText: string
-  status?: $Enums.SignalMessageStatus
-  receivedAt?: Date | string
+  telegramMessageId: number
+  pair: string
+  position: string
+  entryPrice: number
+  stopLoss: number
+  takeProfits?: number | null
+  rawMessage: string
+  status?: $Enums.SignalStatus
+  orderId?: string | null
+  errorMessage?: string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
-  channel: Prisma.SignalChannelCreateNestedOneWithoutMessagesInput
+  signalChannel?: Prisma.SignalChannelCreateNestedOneWithoutMessagesInput
   tradeOrders?: Prisma.TradeOrderCreateNestedManyWithoutSignalMessageInput
 }
 
 export type SignalMessageUncheckedCreateWithoutParsedSignalInput = {
-  id?: string
-  signalChannelId: string
-  telegramMessageId: string
-  rawText: string
-  status?: $Enums.SignalMessageStatus
-  receivedAt?: Date | string
+  id?: number
+  telegramMessageId: number
+  pair: string
+  position: string
+  entryPrice: number
+  stopLoss: number
+  takeProfits?: number | null
+  rawMessage: string
+  status?: $Enums.SignalStatus
+  orderId?: string | null
+  errorMessage?: string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
+  signalChannelId?: string | null
   tradeOrders?: Prisma.TradeOrderUncheckedCreateNestedManyWithoutSignalMessageInput
 }
 
@@ -594,50 +810,68 @@ export type SignalMessageUpdateToOneWithWhereWithoutParsedSignalInput = {
 }
 
 export type SignalMessageUpdateWithoutParsedSignalInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  telegramMessageId?: Prisma.StringFieldUpdateOperationsInput | string
-  rawText?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSignalMessageStatusFieldUpdateOperationsInput | $Enums.SignalMessageStatus
-  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  telegramMessageId?: Prisma.IntFieldUpdateOperationsInput | number
+  pair?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  entryPrice?: Prisma.FloatFieldUpdateOperationsInput | number
+  stopLoss?: Prisma.FloatFieldUpdateOperationsInput | number
+  takeProfits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rawMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSignalStatusFieldUpdateOperationsInput | $Enums.SignalStatus
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  channel?: Prisma.SignalChannelUpdateOneRequiredWithoutMessagesNestedInput
+  signalChannel?: Prisma.SignalChannelUpdateOneWithoutMessagesNestedInput
   tradeOrders?: Prisma.TradeOrderUpdateManyWithoutSignalMessageNestedInput
 }
 
 export type SignalMessageUncheckedUpdateWithoutParsedSignalInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  signalChannelId?: Prisma.StringFieldUpdateOperationsInput | string
-  telegramMessageId?: Prisma.StringFieldUpdateOperationsInput | string
-  rawText?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSignalMessageStatusFieldUpdateOperationsInput | $Enums.SignalMessageStatus
-  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  telegramMessageId?: Prisma.IntFieldUpdateOperationsInput | number
+  pair?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  entryPrice?: Prisma.FloatFieldUpdateOperationsInput | number
+  stopLoss?: Prisma.FloatFieldUpdateOperationsInput | number
+  takeProfits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rawMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSignalStatusFieldUpdateOperationsInput | $Enums.SignalStatus
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  signalChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tradeOrders?: Prisma.TradeOrderUncheckedUpdateManyWithoutSignalMessageNestedInput
 }
 
 export type SignalMessageCreateWithoutTradeOrdersInput = {
-  id?: string
-  telegramMessageId: string
-  rawText: string
-  status?: $Enums.SignalMessageStatus
-  receivedAt?: Date | string
+  telegramMessageId: number
+  pair: string
+  position: string
+  entryPrice: number
+  stopLoss: number
+  takeProfits?: number | null
+  rawMessage: string
+  status?: $Enums.SignalStatus
+  orderId?: string | null
+  errorMessage?: string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
-  channel: Prisma.SignalChannelCreateNestedOneWithoutMessagesInput
+  signalChannel?: Prisma.SignalChannelCreateNestedOneWithoutMessagesInput
   parsedSignal?: Prisma.ParsedSignalCreateNestedOneWithoutSignalMessageInput
 }
 
 export type SignalMessageUncheckedCreateWithoutTradeOrdersInput = {
-  id?: string
-  signalChannelId: string
-  telegramMessageId: string
-  rawText: string
-  status?: $Enums.SignalMessageStatus
-  receivedAt?: Date | string
+  id?: number
+  telegramMessageId: number
+  pair: string
+  position: string
+  entryPrice: number
+  stopLoss: number
+  takeProfits?: number | null
+  rawMessage: string
+  status?: $Enums.SignalStatus
+  orderId?: string | null
+  errorMessage?: string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
+  signalChannelId?: string | null
   parsedSignal?: Prisma.ParsedSignalUncheckedCreateNestedOneWithoutSignalMessageInput
 }
 
@@ -658,71 +892,99 @@ export type SignalMessageUpdateToOneWithWhereWithoutTradeOrdersInput = {
 }
 
 export type SignalMessageUpdateWithoutTradeOrdersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  telegramMessageId?: Prisma.StringFieldUpdateOperationsInput | string
-  rawText?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSignalMessageStatusFieldUpdateOperationsInput | $Enums.SignalMessageStatus
-  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  telegramMessageId?: Prisma.IntFieldUpdateOperationsInput | number
+  pair?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  entryPrice?: Prisma.FloatFieldUpdateOperationsInput | number
+  stopLoss?: Prisma.FloatFieldUpdateOperationsInput | number
+  takeProfits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rawMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSignalStatusFieldUpdateOperationsInput | $Enums.SignalStatus
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  channel?: Prisma.SignalChannelUpdateOneRequiredWithoutMessagesNestedInput
+  signalChannel?: Prisma.SignalChannelUpdateOneWithoutMessagesNestedInput
   parsedSignal?: Prisma.ParsedSignalUpdateOneWithoutSignalMessageNestedInput
 }
 
 export type SignalMessageUncheckedUpdateWithoutTradeOrdersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  signalChannelId?: Prisma.StringFieldUpdateOperationsInput | string
-  telegramMessageId?: Prisma.StringFieldUpdateOperationsInput | string
-  rawText?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSignalMessageStatusFieldUpdateOperationsInput | $Enums.SignalMessageStatus
-  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  telegramMessageId?: Prisma.IntFieldUpdateOperationsInput | number
+  pair?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  entryPrice?: Prisma.FloatFieldUpdateOperationsInput | number
+  stopLoss?: Prisma.FloatFieldUpdateOperationsInput | number
+  takeProfits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rawMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSignalStatusFieldUpdateOperationsInput | $Enums.SignalStatus
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  signalChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parsedSignal?: Prisma.ParsedSignalUncheckedUpdateOneWithoutSignalMessageNestedInput
 }
 
-export type SignalMessageCreateManyChannelInput = {
-  id?: string
-  telegramMessageId: string
-  rawText: string
-  status?: $Enums.SignalMessageStatus
-  receivedAt?: Date | string
+export type SignalMessageCreateManySignalChannelInput = {
+  id?: number
+  telegramMessageId: number
+  pair: string
+  position: string
+  entryPrice: number
+  stopLoss: number
+  takeProfits?: number | null
+  rawMessage: string
+  status?: $Enums.SignalStatus
+  orderId?: string | null
+  errorMessage?: string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
-export type SignalMessageUpdateWithoutChannelInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  telegramMessageId?: Prisma.StringFieldUpdateOperationsInput | string
-  rawText?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSignalMessageStatusFieldUpdateOperationsInput | $Enums.SignalMessageStatus
-  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type SignalMessageUpdateWithoutSignalChannelInput = {
+  telegramMessageId?: Prisma.IntFieldUpdateOperationsInput | number
+  pair?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  entryPrice?: Prisma.FloatFieldUpdateOperationsInput | number
+  stopLoss?: Prisma.FloatFieldUpdateOperationsInput | number
+  takeProfits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rawMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSignalStatusFieldUpdateOperationsInput | $Enums.SignalStatus
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parsedSignal?: Prisma.ParsedSignalUpdateOneWithoutSignalMessageNestedInput
   tradeOrders?: Prisma.TradeOrderUpdateManyWithoutSignalMessageNestedInput
 }
 
-export type SignalMessageUncheckedUpdateWithoutChannelInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  telegramMessageId?: Prisma.StringFieldUpdateOperationsInput | string
-  rawText?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSignalMessageStatusFieldUpdateOperationsInput | $Enums.SignalMessageStatus
-  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type SignalMessageUncheckedUpdateWithoutSignalChannelInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  telegramMessageId?: Prisma.IntFieldUpdateOperationsInput | number
+  pair?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  entryPrice?: Prisma.FloatFieldUpdateOperationsInput | number
+  stopLoss?: Prisma.FloatFieldUpdateOperationsInput | number
+  takeProfits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rawMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSignalStatusFieldUpdateOperationsInput | $Enums.SignalStatus
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parsedSignal?: Prisma.ParsedSignalUncheckedUpdateOneWithoutSignalMessageNestedInput
   tradeOrders?: Prisma.TradeOrderUncheckedUpdateManyWithoutSignalMessageNestedInput
 }
 
-export type SignalMessageUncheckedUpdateManyWithoutChannelInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  telegramMessageId?: Prisma.StringFieldUpdateOperationsInput | string
-  rawText?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSignalMessageStatusFieldUpdateOperationsInput | $Enums.SignalMessageStatus
-  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type SignalMessageUncheckedUpdateManyWithoutSignalChannelInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  telegramMessageId?: Prisma.IntFieldUpdateOperationsInput | number
+  pair?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  entryPrice?: Prisma.FloatFieldUpdateOperationsInput | number
+  stopLoss?: Prisma.FloatFieldUpdateOperationsInput | number
+  takeProfits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rawMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSignalStatusFieldUpdateOperationsInput | $Enums.SignalStatus
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -758,14 +1020,19 @@ export type SignalMessageCountOutputTypeCountTradeOrdersArgs<ExtArgs extends run
 
 export type SignalMessageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  signalChannelId?: boolean
   telegramMessageId?: boolean
-  rawText?: boolean
+  pair?: boolean
+  position?: boolean
+  entryPrice?: boolean
+  stopLoss?: boolean
+  takeProfits?: boolean
+  rawMessage?: boolean
   status?: boolean
-  receivedAt?: boolean
+  orderId?: boolean
+  errorMessage?: boolean
   createdAt?: boolean
-  updatedAt?: boolean
-  channel?: boolean | Prisma.SignalChannelDefaultArgs<ExtArgs>
+  signalChannelId?: boolean
+  signalChannel?: boolean | Prisma.SignalMessage$signalChannelArgs<ExtArgs>
   parsedSignal?: boolean | Prisma.SignalMessage$parsedSignalArgs<ExtArgs>
   tradeOrders?: boolean | Prisma.SignalMessage$tradeOrdersArgs<ExtArgs>
   _count?: boolean | Prisma.SignalMessageCountOutputTypeDefaultArgs<ExtArgs>
@@ -773,69 +1040,89 @@ export type SignalMessageSelect<ExtArgs extends runtime.Types.Extensions.Interna
 
 export type SignalMessageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  signalChannelId?: boolean
   telegramMessageId?: boolean
-  rawText?: boolean
+  pair?: boolean
+  position?: boolean
+  entryPrice?: boolean
+  stopLoss?: boolean
+  takeProfits?: boolean
+  rawMessage?: boolean
   status?: boolean
-  receivedAt?: boolean
+  orderId?: boolean
+  errorMessage?: boolean
   createdAt?: boolean
-  updatedAt?: boolean
-  channel?: boolean | Prisma.SignalChannelDefaultArgs<ExtArgs>
+  signalChannelId?: boolean
+  signalChannel?: boolean | Prisma.SignalMessage$signalChannelArgs<ExtArgs>
 }, ExtArgs["result"]["signalMessage"]>
 
 export type SignalMessageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  signalChannelId?: boolean
   telegramMessageId?: boolean
-  rawText?: boolean
+  pair?: boolean
+  position?: boolean
+  entryPrice?: boolean
+  stopLoss?: boolean
+  takeProfits?: boolean
+  rawMessage?: boolean
   status?: boolean
-  receivedAt?: boolean
+  orderId?: boolean
+  errorMessage?: boolean
   createdAt?: boolean
-  updatedAt?: boolean
-  channel?: boolean | Prisma.SignalChannelDefaultArgs<ExtArgs>
+  signalChannelId?: boolean
+  signalChannel?: boolean | Prisma.SignalMessage$signalChannelArgs<ExtArgs>
 }, ExtArgs["result"]["signalMessage"]>
 
 export type SignalMessageSelectScalar = {
   id?: boolean
-  signalChannelId?: boolean
   telegramMessageId?: boolean
-  rawText?: boolean
+  pair?: boolean
+  position?: boolean
+  entryPrice?: boolean
+  stopLoss?: boolean
+  takeProfits?: boolean
+  rawMessage?: boolean
   status?: boolean
-  receivedAt?: boolean
+  orderId?: boolean
+  errorMessage?: boolean
   createdAt?: boolean
-  updatedAt?: boolean
+  signalChannelId?: boolean
 }
 
-export type SignalMessageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "signalChannelId" | "telegramMessageId" | "rawText" | "status" | "receivedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["signalMessage"]>
+export type SignalMessageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "telegramMessageId" | "pair" | "position" | "entryPrice" | "stopLoss" | "takeProfits" | "rawMessage" | "status" | "orderId" | "errorMessage" | "createdAt" | "signalChannelId", ExtArgs["result"]["signalMessage"]>
 export type SignalMessageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  channel?: boolean | Prisma.SignalChannelDefaultArgs<ExtArgs>
+  signalChannel?: boolean | Prisma.SignalMessage$signalChannelArgs<ExtArgs>
   parsedSignal?: boolean | Prisma.SignalMessage$parsedSignalArgs<ExtArgs>
   tradeOrders?: boolean | Prisma.SignalMessage$tradeOrdersArgs<ExtArgs>
   _count?: boolean | Prisma.SignalMessageCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SignalMessageIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  channel?: boolean | Prisma.SignalChannelDefaultArgs<ExtArgs>
+  signalChannel?: boolean | Prisma.SignalMessage$signalChannelArgs<ExtArgs>
 }
 export type SignalMessageIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  channel?: boolean | Prisma.SignalChannelDefaultArgs<ExtArgs>
+  signalChannel?: boolean | Prisma.SignalMessage$signalChannelArgs<ExtArgs>
 }
 
 export type $SignalMessagePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SignalMessage"
   objects: {
-    channel: Prisma.$SignalChannelPayload<ExtArgs>
+    signalChannel: Prisma.$SignalChannelPayload<ExtArgs> | null
     parsedSignal: Prisma.$ParsedSignalPayload<ExtArgs> | null
     tradeOrders: Prisma.$TradeOrderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: string
-    signalChannelId: string
-    telegramMessageId: string
-    rawText: string
-    status: $Enums.SignalMessageStatus
-    receivedAt: Date
+    id: number
+    telegramMessageId: number
+    pair: string
+    position: string
+    entryPrice: number
+    stopLoss: number
+    takeProfits: number | null
+    rawMessage: string
+    status: $Enums.SignalStatus
+    orderId: string | null
+    errorMessage: string | null
     createdAt: Date
-    updatedAt: Date
+    signalChannelId: string | null
   }, ExtArgs["result"]["signalMessage"]>
   composites: {}
 }
@@ -1230,7 +1517,7 @@ readonly fields: SignalMessageFieldRefs;
  */
 export interface Prisma__SignalMessageClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  channel<T extends Prisma.SignalChannelDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SignalChannelDefaultArgs<ExtArgs>>): Prisma.Prisma__SignalChannelClient<runtime.Types.Result.GetResult<Prisma.$SignalChannelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  signalChannel<T extends Prisma.SignalMessage$signalChannelArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SignalMessage$signalChannelArgs<ExtArgs>>): Prisma.Prisma__SignalChannelClient<runtime.Types.Result.GetResult<Prisma.$SignalChannelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   parsedSignal<T extends Prisma.SignalMessage$parsedSignalArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SignalMessage$parsedSignalArgs<ExtArgs>>): Prisma.Prisma__ParsedSignalClient<runtime.Types.Result.GetResult<Prisma.$ParsedSignalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   tradeOrders<T extends Prisma.SignalMessage$tradeOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SignalMessage$tradeOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TradeOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1262,14 +1549,19 @@ export interface Prisma__SignalMessageClient<T, Null = never, ExtArgs extends ru
  * Fields of the SignalMessage model
  */
 export interface SignalMessageFieldRefs {
-  readonly id: Prisma.FieldRef<"SignalMessage", 'String'>
-  readonly signalChannelId: Prisma.FieldRef<"SignalMessage", 'String'>
-  readonly telegramMessageId: Prisma.FieldRef<"SignalMessage", 'String'>
-  readonly rawText: Prisma.FieldRef<"SignalMessage", 'String'>
-  readonly status: Prisma.FieldRef<"SignalMessage", 'SignalMessageStatus'>
-  readonly receivedAt: Prisma.FieldRef<"SignalMessage", 'DateTime'>
+  readonly id: Prisma.FieldRef<"SignalMessage", 'Int'>
+  readonly telegramMessageId: Prisma.FieldRef<"SignalMessage", 'Int'>
+  readonly pair: Prisma.FieldRef<"SignalMessage", 'String'>
+  readonly position: Prisma.FieldRef<"SignalMessage", 'String'>
+  readonly entryPrice: Prisma.FieldRef<"SignalMessage", 'Float'>
+  readonly stopLoss: Prisma.FieldRef<"SignalMessage", 'Float'>
+  readonly takeProfits: Prisma.FieldRef<"SignalMessage", 'Float'>
+  readonly rawMessage: Prisma.FieldRef<"SignalMessage", 'String'>
+  readonly status: Prisma.FieldRef<"SignalMessage", 'SignalStatus'>
+  readonly orderId: Prisma.FieldRef<"SignalMessage", 'String'>
+  readonly errorMessage: Prisma.FieldRef<"SignalMessage", 'String'>
   readonly createdAt: Prisma.FieldRef<"SignalMessage", 'DateTime'>
-  readonly updatedAt: Prisma.FieldRef<"SignalMessage", 'DateTime'>
+  readonly signalChannelId: Prisma.FieldRef<"SignalMessage", 'String'>
 }
     
 
@@ -1668,6 +1960,25 @@ export type SignalMessageDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many SignalMessages to delete.
    */
   limit?: number
+}
+
+/**
+ * SignalMessage.signalChannel
+ */
+export type SignalMessage$signalChannelArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SignalChannel
+   */
+  select?: Prisma.SignalChannelSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SignalChannel
+   */
+  omit?: Prisma.SignalChannelOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SignalChannelInclude<ExtArgs> | null
+  where?: Prisma.SignalChannelWhereInput
 }
 
 /**
