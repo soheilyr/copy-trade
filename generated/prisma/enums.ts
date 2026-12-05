@@ -20,8 +20,12 @@ export type TelegramAccountStatus = (typeof TelegramAccountStatus)[keyof typeof 
 
 
 export const SignalStatus = {
+  RECEIVED: 'RECEIVED',
   PARSED: 'PARSED',
+  REJECTED: 'REJECTED',
+  EXECUTING: 'EXECUTING',
   ORDER_PLACED: 'ORDER_PLACED',
+  PROTECTED: 'PROTECTED',
   ORDER_FAILED: 'ORDER_FAILED',
   CLOSED: 'CLOSED'
 } as const
@@ -56,6 +60,23 @@ export const TradeOrderStatus = {
 } as const
 
 export type TradeOrderStatus = (typeof TradeOrderStatus)[keyof typeof TradeOrderStatus]
+
+
+export const TradeEventType = {
+  SIGNAL_RECEIVED: 'SIGNAL_RECEIVED',
+  SIGNAL_PARSED: 'SIGNAL_PARSED',
+  SIGNAL_REJECTED: 'SIGNAL_REJECTED',
+  RISK_APPROVED: 'RISK_APPROVED',
+  RISK_REJECTED: 'RISK_REJECTED',
+  LEVERAGE_SET: 'LEVERAGE_SET',
+  ENTRY_SUBMITTED: 'ENTRY_SUBMITTED',
+  ENTRY_FILLED: 'ENTRY_FILLED',
+  PROTECTION_VERIFIED: 'PROTECTION_VERIFIED',
+  TRADE_FAILED: 'TRADE_FAILED',
+  ADMIN_NOTIFIED: 'ADMIN_NOTIFIED'
+} as const
+
+export type TradeEventType = (typeof TradeEventType)[keyof typeof TradeEventType]
 
 
 export const ExchangeType = {

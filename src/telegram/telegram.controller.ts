@@ -1,11 +1,4 @@
-import {
-  Body,
-  Controller,
-  Get,
-  Param,
-  ParseIntPipe,
-  Post,
-} from '@nestjs/common';
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiBody,
@@ -127,10 +120,11 @@ export class TelegramController {
     return this.telegramService.getChannelMessages(id, channelId);
   }
   @Post('accounts/:id/channels/:channelId/listen/start')
-startListen(
-  @Param('id') id: string,
-  @Param('channelId') channelId: string,
-) {
-  return this.telegramService.startSignalChannelListener(id, channelId);
-}
+  startListen(@Param('id') id: string, @Param('channelId') channelId: string) {
+    return this.telegramService.startSignalChannelListener(id, channelId);
+  }
+  @Post('accounts/:id/channels/listen/stop')
+  stopListen(@Param('id') id: string) {
+    return this.telegramService.stopSignalChannelListener(id);
+  }
 }

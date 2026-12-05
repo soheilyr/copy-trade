@@ -1,0 +1,48 @@
+import { SymbolRules } from '../risk/risk.types';
+
+export interface ToobitCredentials {
+  apiKey: string;
+  apiSecret: string;
+}
+
+export interface ToobitAccountSnapshot {
+  equity: number;
+  availableBalance: number;
+  openTradeCount: number;
+  totalExposure: number;
+  symbolExposure: number;
+}
+
+export interface ToobitOrderRequest {
+  symbol: string;
+  side: 'BUY_OPEN' | 'SELL_OPEN';
+  quantity: number;
+  clientOrderId: string;
+  stopLoss: number;
+  takeProfit: number;
+}
+
+export interface ToobitOrderResult {
+  orderId: string;
+  clientOrderId: string;
+  status: string;
+  raw: Record<string, unknown>;
+}
+
+export interface ToobitFillResult {
+  status: 'FILLED';
+  averagePrice: number;
+  executedQuantity: number;
+  raw: Record<string, unknown>;
+}
+
+export interface ToobitProtectionResult {
+  stopLossPresent: boolean;
+  takeProfitPresent: boolean;
+  raw: unknown;
+}
+
+export interface ToobitMarketSnapshot {
+  price: number;
+  rules: SymbolRules;
+}

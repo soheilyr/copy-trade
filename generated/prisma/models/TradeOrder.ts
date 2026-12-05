@@ -30,8 +30,11 @@ export type TradeOrderAvgAggregateOutputType = {
   signalMessageId: number | null
   quantity: runtime.Decimal | null
   price: runtime.Decimal | null
+  averageFillPrice: runtime.Decimal | null
   stopLoss: runtime.Decimal | null
   takeProfit: runtime.Decimal | null
+  riskAmount: runtime.Decimal | null
+  notionalValue: runtime.Decimal | null
   leverage: number | null
 }
 
@@ -39,8 +42,11 @@ export type TradeOrderSumAggregateOutputType = {
   signalMessageId: number | null
   quantity: runtime.Decimal | null
   price: runtime.Decimal | null
+  averageFillPrice: runtime.Decimal | null
   stopLoss: runtime.Decimal | null
   takeProfit: runtime.Decimal | null
+  riskAmount: runtime.Decimal | null
+  notionalValue: runtime.Decimal | null
   leverage: number | null
 }
 
@@ -53,8 +59,11 @@ export type TradeOrderMinAggregateOutputType = {
   orderType: $Enums.OrderType | null
   quantity: runtime.Decimal | null
   price: runtime.Decimal | null
+  averageFillPrice: runtime.Decimal | null
   stopLoss: runtime.Decimal | null
   takeProfit: runtime.Decimal | null
+  riskAmount: runtime.Decimal | null
+  notionalValue: runtime.Decimal | null
   leverage: number | null
   clientOrderId: string | null
   exchangeOrderId: string | null
@@ -62,6 +71,7 @@ export type TradeOrderMinAggregateOutputType = {
   errorMessage: string | null
   placedAt: Date | null
   filledAt: Date | null
+  protectedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
   parsedSignalId: string | null
@@ -76,8 +86,11 @@ export type TradeOrderMaxAggregateOutputType = {
   orderType: $Enums.OrderType | null
   quantity: runtime.Decimal | null
   price: runtime.Decimal | null
+  averageFillPrice: runtime.Decimal | null
   stopLoss: runtime.Decimal | null
   takeProfit: runtime.Decimal | null
+  riskAmount: runtime.Decimal | null
+  notionalValue: runtime.Decimal | null
   leverage: number | null
   clientOrderId: string | null
   exchangeOrderId: string | null
@@ -85,6 +98,7 @@ export type TradeOrderMaxAggregateOutputType = {
   errorMessage: string | null
   placedAt: Date | null
   filledAt: Date | null
+  protectedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
   parsedSignalId: string | null
@@ -99,8 +113,11 @@ export type TradeOrderCountAggregateOutputType = {
   orderType: number
   quantity: number
   price: number
+  averageFillPrice: number
   stopLoss: number
   takeProfit: number
+  riskAmount: number
+  notionalValue: number
   leverage: number
   clientOrderId: number
   exchangeOrderId: number
@@ -108,6 +125,7 @@ export type TradeOrderCountAggregateOutputType = {
   errorMessage: number
   placedAt: number
   filledAt: number
+  protectedAt: number
   createdAt: number
   updatedAt: number
   parsedSignalId: number
@@ -119,8 +137,11 @@ export type TradeOrderAvgAggregateInputType = {
   signalMessageId?: true
   quantity?: true
   price?: true
+  averageFillPrice?: true
   stopLoss?: true
   takeProfit?: true
+  riskAmount?: true
+  notionalValue?: true
   leverage?: true
 }
 
@@ -128,8 +149,11 @@ export type TradeOrderSumAggregateInputType = {
   signalMessageId?: true
   quantity?: true
   price?: true
+  averageFillPrice?: true
   stopLoss?: true
   takeProfit?: true
+  riskAmount?: true
+  notionalValue?: true
   leverage?: true
 }
 
@@ -142,8 +166,11 @@ export type TradeOrderMinAggregateInputType = {
   orderType?: true
   quantity?: true
   price?: true
+  averageFillPrice?: true
   stopLoss?: true
   takeProfit?: true
+  riskAmount?: true
+  notionalValue?: true
   leverage?: true
   clientOrderId?: true
   exchangeOrderId?: true
@@ -151,6 +178,7 @@ export type TradeOrderMinAggregateInputType = {
   errorMessage?: true
   placedAt?: true
   filledAt?: true
+  protectedAt?: true
   createdAt?: true
   updatedAt?: true
   parsedSignalId?: true
@@ -165,8 +193,11 @@ export type TradeOrderMaxAggregateInputType = {
   orderType?: true
   quantity?: true
   price?: true
+  averageFillPrice?: true
   stopLoss?: true
   takeProfit?: true
+  riskAmount?: true
+  notionalValue?: true
   leverage?: true
   clientOrderId?: true
   exchangeOrderId?: true
@@ -174,6 +205,7 @@ export type TradeOrderMaxAggregateInputType = {
   errorMessage?: true
   placedAt?: true
   filledAt?: true
+  protectedAt?: true
   createdAt?: true
   updatedAt?: true
   parsedSignalId?: true
@@ -188,8 +220,11 @@ export type TradeOrderCountAggregateInputType = {
   orderType?: true
   quantity?: true
   price?: true
+  averageFillPrice?: true
   stopLoss?: true
   takeProfit?: true
+  riskAmount?: true
+  notionalValue?: true
   leverage?: true
   clientOrderId?: true
   exchangeOrderId?: true
@@ -197,6 +232,7 @@ export type TradeOrderCountAggregateInputType = {
   errorMessage?: true
   placedAt?: true
   filledAt?: true
+  protectedAt?: true
   createdAt?: true
   updatedAt?: true
   parsedSignalId?: true
@@ -298,8 +334,11 @@ export type TradeOrderGroupByOutputType = {
   orderType: $Enums.OrderType
   quantity: runtime.Decimal | null
   price: runtime.Decimal | null
+  averageFillPrice: runtime.Decimal | null
   stopLoss: runtime.Decimal | null
   takeProfit: runtime.Decimal | null
+  riskAmount: runtime.Decimal | null
+  notionalValue: runtime.Decimal | null
   leverage: number | null
   clientOrderId: string | null
   exchangeOrderId: string | null
@@ -307,6 +346,7 @@ export type TradeOrderGroupByOutputType = {
   errorMessage: string | null
   placedAt: Date | null
   filledAt: Date | null
+  protectedAt: Date | null
   createdAt: Date
   updatedAt: Date
   parsedSignalId: string | null
@@ -344,8 +384,11 @@ export type TradeOrderWhereInput = {
   orderType?: Prisma.EnumOrderTypeFilter<"TradeOrder"> | $Enums.OrderType
   quantity?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.IntNullableFilter<"TradeOrder"> | number | null
   clientOrderId?: Prisma.StringNullableFilter<"TradeOrder"> | string | null
   exchangeOrderId?: Prisma.StringNullableFilter<"TradeOrder"> | string | null
@@ -353,12 +396,14 @@ export type TradeOrderWhereInput = {
   errorMessage?: Prisma.StringNullableFilter<"TradeOrder"> | string | null
   placedAt?: Prisma.DateTimeNullableFilter<"TradeOrder"> | Date | string | null
   filledAt?: Prisma.DateTimeNullableFilter<"TradeOrder"> | Date | string | null
+  protectedAt?: Prisma.DateTimeNullableFilter<"TradeOrder"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"TradeOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TradeOrder"> | Date | string
   parsedSignalId?: Prisma.StringNullableFilter<"TradeOrder"> | string | null
   signalMessage?: Prisma.XOR<Prisma.SignalMessageNullableScalarRelationFilter, Prisma.SignalMessageWhereInput> | null
   parsedSignal?: Prisma.XOR<Prisma.ParsedSignalNullableScalarRelationFilter, Prisma.ParsedSignalWhereInput> | null
   exchangeAccount?: Prisma.XOR<Prisma.ExchangeAccountScalarRelationFilter, Prisma.ExchangeAccountWhereInput>
+  events?: Prisma.TradeEventListRelationFilter
 }
 
 export type TradeOrderOrderByWithRelationInput = {
@@ -370,8 +415,11 @@ export type TradeOrderOrderByWithRelationInput = {
   orderType?: Prisma.SortOrder
   quantity?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrderInput | Prisma.SortOrder
+  averageFillPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   stopLoss?: Prisma.SortOrderInput | Prisma.SortOrder
   takeProfit?: Prisma.SortOrderInput | Prisma.SortOrder
+  riskAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  notionalValue?: Prisma.SortOrderInput | Prisma.SortOrder
   leverage?: Prisma.SortOrderInput | Prisma.SortOrder
   clientOrderId?: Prisma.SortOrderInput | Prisma.SortOrder
   exchangeOrderId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -379,12 +427,14 @@ export type TradeOrderOrderByWithRelationInput = {
   errorMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   placedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   filledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  protectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   parsedSignalId?: Prisma.SortOrderInput | Prisma.SortOrder
   signalMessage?: Prisma.SignalMessageOrderByWithRelationInput
   parsedSignal?: Prisma.ParsedSignalOrderByWithRelationInput
   exchangeAccount?: Prisma.ExchangeAccountOrderByWithRelationInput
+  events?: Prisma.TradeEventOrderByRelationAggregateInput
 }
 
 export type TradeOrderWhereUniqueInput = Prisma.AtLeast<{
@@ -400,20 +450,25 @@ export type TradeOrderWhereUniqueInput = Prisma.AtLeast<{
   orderType?: Prisma.EnumOrderTypeFilter<"TradeOrder"> | $Enums.OrderType
   quantity?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.IntNullableFilter<"TradeOrder"> | number | null
   exchangeOrderId?: Prisma.StringNullableFilter<"TradeOrder"> | string | null
   status?: Prisma.EnumTradeOrderStatusFilter<"TradeOrder"> | $Enums.TradeOrderStatus
   errorMessage?: Prisma.StringNullableFilter<"TradeOrder"> | string | null
   placedAt?: Prisma.DateTimeNullableFilter<"TradeOrder"> | Date | string | null
   filledAt?: Prisma.DateTimeNullableFilter<"TradeOrder"> | Date | string | null
+  protectedAt?: Prisma.DateTimeNullableFilter<"TradeOrder"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"TradeOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TradeOrder"> | Date | string
   parsedSignalId?: Prisma.StringNullableFilter<"TradeOrder"> | string | null
   signalMessage?: Prisma.XOR<Prisma.SignalMessageNullableScalarRelationFilter, Prisma.SignalMessageWhereInput> | null
   parsedSignal?: Prisma.XOR<Prisma.ParsedSignalNullableScalarRelationFilter, Prisma.ParsedSignalWhereInput> | null
   exchangeAccount?: Prisma.XOR<Prisma.ExchangeAccountScalarRelationFilter, Prisma.ExchangeAccountWhereInput>
+  events?: Prisma.TradeEventListRelationFilter
 }, "id" | "clientOrderId">
 
 export type TradeOrderOrderByWithAggregationInput = {
@@ -425,8 +480,11 @@ export type TradeOrderOrderByWithAggregationInput = {
   orderType?: Prisma.SortOrder
   quantity?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrderInput | Prisma.SortOrder
+  averageFillPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   stopLoss?: Prisma.SortOrderInput | Prisma.SortOrder
   takeProfit?: Prisma.SortOrderInput | Prisma.SortOrder
+  riskAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  notionalValue?: Prisma.SortOrderInput | Prisma.SortOrder
   leverage?: Prisma.SortOrderInput | Prisma.SortOrder
   clientOrderId?: Prisma.SortOrderInput | Prisma.SortOrder
   exchangeOrderId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -434,6 +492,7 @@ export type TradeOrderOrderByWithAggregationInput = {
   errorMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   placedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   filledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  protectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   parsedSignalId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -456,8 +515,11 @@ export type TradeOrderScalarWhereWithAggregatesInput = {
   orderType?: Prisma.EnumOrderTypeWithAggregatesFilter<"TradeOrder"> | $Enums.OrderType
   quantity?: Prisma.DecimalNullableWithAggregatesFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.DecimalNullableWithAggregatesFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.DecimalNullableWithAggregatesFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.DecimalNullableWithAggregatesFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.DecimalNullableWithAggregatesFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.DecimalNullableWithAggregatesFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.DecimalNullableWithAggregatesFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.IntNullableWithAggregatesFilter<"TradeOrder"> | number | null
   clientOrderId?: Prisma.StringNullableWithAggregatesFilter<"TradeOrder"> | string | null
   exchangeOrderId?: Prisma.StringNullableWithAggregatesFilter<"TradeOrder"> | string | null
@@ -465,6 +527,7 @@ export type TradeOrderScalarWhereWithAggregatesInput = {
   errorMessage?: Prisma.StringNullableWithAggregatesFilter<"TradeOrder"> | string | null
   placedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TradeOrder"> | Date | string | null
   filledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TradeOrder"> | Date | string | null
+  protectedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TradeOrder"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TradeOrder"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"TradeOrder"> | Date | string
   parsedSignalId?: Prisma.StringNullableWithAggregatesFilter<"TradeOrder"> | string | null
@@ -477,8 +540,11 @@ export type TradeOrderCreateInput = {
   orderType: $Enums.OrderType
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: number | null
   clientOrderId?: string | null
   exchangeOrderId?: string | null
@@ -486,11 +552,13 @@ export type TradeOrderCreateInput = {
   errorMessage?: string | null
   placedAt?: Date | string | null
   filledAt?: Date | string | null
+  protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   signalMessage?: Prisma.SignalMessageCreateNestedOneWithoutTradeOrdersInput
   parsedSignal?: Prisma.ParsedSignalCreateNestedOneWithoutTradeOrdersInput
   exchangeAccount: Prisma.ExchangeAccountCreateNestedOneWithoutTradeOrdersInput
+  events?: Prisma.TradeEventCreateNestedManyWithoutTradeOrderInput
 }
 
 export type TradeOrderUncheckedCreateInput = {
@@ -502,8 +570,11 @@ export type TradeOrderUncheckedCreateInput = {
   orderType: $Enums.OrderType
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: number | null
   clientOrderId?: string | null
   exchangeOrderId?: string | null
@@ -511,9 +582,11 @@ export type TradeOrderUncheckedCreateInput = {
   errorMessage?: string | null
   placedAt?: Date | string | null
   filledAt?: Date | string | null
+  protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parsedSignalId?: string | null
+  events?: Prisma.TradeEventUncheckedCreateNestedManyWithoutTradeOrderInput
 }
 
 export type TradeOrderUpdateInput = {
@@ -523,8 +596,11 @@ export type TradeOrderUpdateInput = {
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   clientOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exchangeOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -532,11 +608,13 @@ export type TradeOrderUpdateInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   placedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   filledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   signalMessage?: Prisma.SignalMessageUpdateOneWithoutTradeOrdersNestedInput
   parsedSignal?: Prisma.ParsedSignalUpdateOneWithoutTradeOrdersNestedInput
   exchangeAccount?: Prisma.ExchangeAccountUpdateOneRequiredWithoutTradeOrdersNestedInput
+  events?: Prisma.TradeEventUpdateManyWithoutTradeOrderNestedInput
 }
 
 export type TradeOrderUncheckedUpdateInput = {
@@ -548,8 +626,11 @@ export type TradeOrderUncheckedUpdateInput = {
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   clientOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exchangeOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -557,9 +638,11 @@ export type TradeOrderUncheckedUpdateInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   placedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   filledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parsedSignalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  events?: Prisma.TradeEventUncheckedUpdateManyWithoutTradeOrderNestedInput
 }
 
 export type TradeOrderCreateManyInput = {
@@ -571,8 +654,11 @@ export type TradeOrderCreateManyInput = {
   orderType: $Enums.OrderType
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: number | null
   clientOrderId?: string | null
   exchangeOrderId?: string | null
@@ -580,6 +666,7 @@ export type TradeOrderCreateManyInput = {
   errorMessage?: string | null
   placedAt?: Date | string | null
   filledAt?: Date | string | null
+  protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parsedSignalId?: string | null
@@ -592,8 +679,11 @@ export type TradeOrderUpdateManyMutationInput = {
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   clientOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exchangeOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -601,6 +691,7 @@ export type TradeOrderUpdateManyMutationInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   placedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   filledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -614,8 +705,11 @@ export type TradeOrderUncheckedUpdateManyInput = {
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   clientOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exchangeOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -623,6 +717,7 @@ export type TradeOrderUncheckedUpdateManyInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   placedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   filledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parsedSignalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -647,8 +742,11 @@ export type TradeOrderCountOrderByAggregateInput = {
   orderType?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  averageFillPrice?: Prisma.SortOrder
   stopLoss?: Prisma.SortOrder
   takeProfit?: Prisma.SortOrder
+  riskAmount?: Prisma.SortOrder
+  notionalValue?: Prisma.SortOrder
   leverage?: Prisma.SortOrder
   clientOrderId?: Prisma.SortOrder
   exchangeOrderId?: Prisma.SortOrder
@@ -656,6 +754,7 @@ export type TradeOrderCountOrderByAggregateInput = {
   errorMessage?: Prisma.SortOrder
   placedAt?: Prisma.SortOrder
   filledAt?: Prisma.SortOrder
+  protectedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   parsedSignalId?: Prisma.SortOrder
@@ -665,8 +764,11 @@ export type TradeOrderAvgOrderByAggregateInput = {
   signalMessageId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  averageFillPrice?: Prisma.SortOrder
   stopLoss?: Prisma.SortOrder
   takeProfit?: Prisma.SortOrder
+  riskAmount?: Prisma.SortOrder
+  notionalValue?: Prisma.SortOrder
   leverage?: Prisma.SortOrder
 }
 
@@ -679,8 +781,11 @@ export type TradeOrderMaxOrderByAggregateInput = {
   orderType?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  averageFillPrice?: Prisma.SortOrder
   stopLoss?: Prisma.SortOrder
   takeProfit?: Prisma.SortOrder
+  riskAmount?: Prisma.SortOrder
+  notionalValue?: Prisma.SortOrder
   leverage?: Prisma.SortOrder
   clientOrderId?: Prisma.SortOrder
   exchangeOrderId?: Prisma.SortOrder
@@ -688,6 +793,7 @@ export type TradeOrderMaxOrderByAggregateInput = {
   errorMessage?: Prisma.SortOrder
   placedAt?: Prisma.SortOrder
   filledAt?: Prisma.SortOrder
+  protectedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   parsedSignalId?: Prisma.SortOrder
@@ -702,8 +808,11 @@ export type TradeOrderMinOrderByAggregateInput = {
   orderType?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  averageFillPrice?: Prisma.SortOrder
   stopLoss?: Prisma.SortOrder
   takeProfit?: Prisma.SortOrder
+  riskAmount?: Prisma.SortOrder
+  notionalValue?: Prisma.SortOrder
   leverage?: Prisma.SortOrder
   clientOrderId?: Prisma.SortOrder
   exchangeOrderId?: Prisma.SortOrder
@@ -711,6 +820,7 @@ export type TradeOrderMinOrderByAggregateInput = {
   errorMessage?: Prisma.SortOrder
   placedAt?: Prisma.SortOrder
   filledAt?: Prisma.SortOrder
+  protectedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   parsedSignalId?: Prisma.SortOrder
@@ -720,9 +830,17 @@ export type TradeOrderSumOrderByAggregateInput = {
   signalMessageId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  averageFillPrice?: Prisma.SortOrder
   stopLoss?: Prisma.SortOrder
   takeProfit?: Prisma.SortOrder
+  riskAmount?: Prisma.SortOrder
+  notionalValue?: Prisma.SortOrder
   leverage?: Prisma.SortOrder
+}
+
+export type TradeOrderNullableScalarRelationFilter = {
+  is?: Prisma.TradeOrderWhereInput | null
+  isNot?: Prisma.TradeOrderWhereInput | null
 }
 
 export type TradeOrderCreateNestedManyWithoutSignalMessageInput = {
@@ -859,6 +977,22 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
+export type TradeOrderCreateNestedOneWithoutEventsInput = {
+  create?: Prisma.XOR<Prisma.TradeOrderCreateWithoutEventsInput, Prisma.TradeOrderUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.TradeOrderCreateOrConnectWithoutEventsInput
+  connect?: Prisma.TradeOrderWhereUniqueInput
+}
+
+export type TradeOrderUpdateOneWithoutEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.TradeOrderCreateWithoutEventsInput, Prisma.TradeOrderUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.TradeOrderCreateOrConnectWithoutEventsInput
+  upsert?: Prisma.TradeOrderUpsertWithoutEventsInput
+  disconnect?: Prisma.TradeOrderWhereInput | boolean
+  delete?: Prisma.TradeOrderWhereInput | boolean
+  connect?: Prisma.TradeOrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TradeOrderUpdateToOneWithWhereWithoutEventsInput, Prisma.TradeOrderUpdateWithoutEventsInput>, Prisma.TradeOrderUncheckedUpdateWithoutEventsInput>
+}
+
 export type TradeOrderCreateWithoutSignalMessageInput = {
   id?: string
   symbol: string
@@ -866,8 +1000,11 @@ export type TradeOrderCreateWithoutSignalMessageInput = {
   orderType: $Enums.OrderType
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: number | null
   clientOrderId?: string | null
   exchangeOrderId?: string | null
@@ -875,10 +1012,12 @@ export type TradeOrderCreateWithoutSignalMessageInput = {
   errorMessage?: string | null
   placedAt?: Date | string | null
   filledAt?: Date | string | null
+  protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parsedSignal?: Prisma.ParsedSignalCreateNestedOneWithoutTradeOrdersInput
   exchangeAccount: Prisma.ExchangeAccountCreateNestedOneWithoutTradeOrdersInput
+  events?: Prisma.TradeEventCreateNestedManyWithoutTradeOrderInput
 }
 
 export type TradeOrderUncheckedCreateWithoutSignalMessageInput = {
@@ -889,8 +1028,11 @@ export type TradeOrderUncheckedCreateWithoutSignalMessageInput = {
   orderType: $Enums.OrderType
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: number | null
   clientOrderId?: string | null
   exchangeOrderId?: string | null
@@ -898,9 +1040,11 @@ export type TradeOrderUncheckedCreateWithoutSignalMessageInput = {
   errorMessage?: string | null
   placedAt?: Date | string | null
   filledAt?: Date | string | null
+  protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parsedSignalId?: string | null
+  events?: Prisma.TradeEventUncheckedCreateNestedManyWithoutTradeOrderInput
 }
 
 export type TradeOrderCreateOrConnectWithoutSignalMessageInput = {
@@ -941,8 +1085,11 @@ export type TradeOrderScalarWhereInput = {
   orderType?: Prisma.EnumOrderTypeFilter<"TradeOrder"> | $Enums.OrderType
   quantity?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.DecimalNullableFilter<"TradeOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.IntNullableFilter<"TradeOrder"> | number | null
   clientOrderId?: Prisma.StringNullableFilter<"TradeOrder"> | string | null
   exchangeOrderId?: Prisma.StringNullableFilter<"TradeOrder"> | string | null
@@ -950,6 +1097,7 @@ export type TradeOrderScalarWhereInput = {
   errorMessage?: Prisma.StringNullableFilter<"TradeOrder"> | string | null
   placedAt?: Prisma.DateTimeNullableFilter<"TradeOrder"> | Date | string | null
   filledAt?: Prisma.DateTimeNullableFilter<"TradeOrder"> | Date | string | null
+  protectedAt?: Prisma.DateTimeNullableFilter<"TradeOrder"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"TradeOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TradeOrder"> | Date | string
   parsedSignalId?: Prisma.StringNullableFilter<"TradeOrder"> | string | null
@@ -962,8 +1110,11 @@ export type TradeOrderCreateWithoutParsedSignalInput = {
   orderType: $Enums.OrderType
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: number | null
   clientOrderId?: string | null
   exchangeOrderId?: string | null
@@ -971,10 +1122,12 @@ export type TradeOrderCreateWithoutParsedSignalInput = {
   errorMessage?: string | null
   placedAt?: Date | string | null
   filledAt?: Date | string | null
+  protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   signalMessage?: Prisma.SignalMessageCreateNestedOneWithoutTradeOrdersInput
   exchangeAccount: Prisma.ExchangeAccountCreateNestedOneWithoutTradeOrdersInput
+  events?: Prisma.TradeEventCreateNestedManyWithoutTradeOrderInput
 }
 
 export type TradeOrderUncheckedCreateWithoutParsedSignalInput = {
@@ -986,8 +1139,11 @@ export type TradeOrderUncheckedCreateWithoutParsedSignalInput = {
   orderType: $Enums.OrderType
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: number | null
   clientOrderId?: string | null
   exchangeOrderId?: string | null
@@ -995,8 +1151,10 @@ export type TradeOrderUncheckedCreateWithoutParsedSignalInput = {
   errorMessage?: string | null
   placedAt?: Date | string | null
   filledAt?: Date | string | null
+  protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  events?: Prisma.TradeEventUncheckedCreateNestedManyWithoutTradeOrderInput
 }
 
 export type TradeOrderCreateOrConnectWithoutParsedSignalInput = {
@@ -1032,8 +1190,11 @@ export type TradeOrderCreateWithoutExchangeAccountInput = {
   orderType: $Enums.OrderType
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: number | null
   clientOrderId?: string | null
   exchangeOrderId?: string | null
@@ -1041,10 +1202,12 @@ export type TradeOrderCreateWithoutExchangeAccountInput = {
   errorMessage?: string | null
   placedAt?: Date | string | null
   filledAt?: Date | string | null
+  protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   signalMessage?: Prisma.SignalMessageCreateNestedOneWithoutTradeOrdersInput
   parsedSignal?: Prisma.ParsedSignalCreateNestedOneWithoutTradeOrdersInput
+  events?: Prisma.TradeEventCreateNestedManyWithoutTradeOrderInput
 }
 
 export type TradeOrderUncheckedCreateWithoutExchangeAccountInput = {
@@ -1055,8 +1218,11 @@ export type TradeOrderUncheckedCreateWithoutExchangeAccountInput = {
   orderType: $Enums.OrderType
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: number | null
   clientOrderId?: string | null
   exchangeOrderId?: string | null
@@ -1064,9 +1230,11 @@ export type TradeOrderUncheckedCreateWithoutExchangeAccountInput = {
   errorMessage?: string | null
   placedAt?: Date | string | null
   filledAt?: Date | string | null
+  protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parsedSignalId?: string | null
+  events?: Prisma.TradeEventUncheckedCreateNestedManyWithoutTradeOrderInput
 }
 
 export type TradeOrderCreateOrConnectWithoutExchangeAccountInput = {
@@ -1095,6 +1263,130 @@ export type TradeOrderUpdateManyWithWhereWithoutExchangeAccountInput = {
   data: Prisma.XOR<Prisma.TradeOrderUpdateManyMutationInput, Prisma.TradeOrderUncheckedUpdateManyWithoutExchangeAccountInput>
 }
 
+export type TradeOrderCreateWithoutEventsInput = {
+  id?: string
+  symbol: string
+  side: $Enums.TradeSide
+  orderType: $Enums.OrderType
+  quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  leverage?: number | null
+  clientOrderId?: string | null
+  exchangeOrderId?: string | null
+  status?: $Enums.TradeOrderStatus
+  errorMessage?: string | null
+  placedAt?: Date | string | null
+  filledAt?: Date | string | null
+  protectedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  signalMessage?: Prisma.SignalMessageCreateNestedOneWithoutTradeOrdersInput
+  parsedSignal?: Prisma.ParsedSignalCreateNestedOneWithoutTradeOrdersInput
+  exchangeAccount: Prisma.ExchangeAccountCreateNestedOneWithoutTradeOrdersInput
+}
+
+export type TradeOrderUncheckedCreateWithoutEventsInput = {
+  id?: string
+  signalMessageId?: number | null
+  exchangeAccountId: string
+  symbol: string
+  side: $Enums.TradeSide
+  orderType: $Enums.OrderType
+  quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  leverage?: number | null
+  clientOrderId?: string | null
+  exchangeOrderId?: string | null
+  status?: $Enums.TradeOrderStatus
+  errorMessage?: string | null
+  placedAt?: Date | string | null
+  filledAt?: Date | string | null
+  protectedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parsedSignalId?: string | null
+}
+
+export type TradeOrderCreateOrConnectWithoutEventsInput = {
+  where: Prisma.TradeOrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.TradeOrderCreateWithoutEventsInput, Prisma.TradeOrderUncheckedCreateWithoutEventsInput>
+}
+
+export type TradeOrderUpsertWithoutEventsInput = {
+  update: Prisma.XOR<Prisma.TradeOrderUpdateWithoutEventsInput, Prisma.TradeOrderUncheckedUpdateWithoutEventsInput>
+  create: Prisma.XOR<Prisma.TradeOrderCreateWithoutEventsInput, Prisma.TradeOrderUncheckedCreateWithoutEventsInput>
+  where?: Prisma.TradeOrderWhereInput
+}
+
+export type TradeOrderUpdateToOneWithWhereWithoutEventsInput = {
+  where?: Prisma.TradeOrderWhereInput
+  data: Prisma.XOR<Prisma.TradeOrderUpdateWithoutEventsInput, Prisma.TradeOrderUncheckedUpdateWithoutEventsInput>
+}
+
+export type TradeOrderUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  symbol?: Prisma.StringFieldUpdateOperationsInput | string
+  side?: Prisma.EnumTradeSideFieldUpdateOperationsInput | $Enums.TradeSide
+  orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
+  quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  leverage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  clientOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  exchangeOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTradeOrderStatusFieldUpdateOperationsInput | $Enums.TradeOrderStatus
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  filledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  signalMessage?: Prisma.SignalMessageUpdateOneWithoutTradeOrdersNestedInput
+  parsedSignal?: Prisma.ParsedSignalUpdateOneWithoutTradeOrdersNestedInput
+  exchangeAccount?: Prisma.ExchangeAccountUpdateOneRequiredWithoutTradeOrdersNestedInput
+}
+
+export type TradeOrderUncheckedUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  signalMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  exchangeAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  symbol?: Prisma.StringFieldUpdateOperationsInput | string
+  side?: Prisma.EnumTradeSideFieldUpdateOperationsInput | $Enums.TradeSide
+  orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
+  quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  leverage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  clientOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  exchangeOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTradeOrderStatusFieldUpdateOperationsInput | $Enums.TradeOrderStatus
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  filledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parsedSignalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
 export type TradeOrderCreateManySignalMessageInput = {
   id?: string
   exchangeAccountId: string
@@ -1103,8 +1395,11 @@ export type TradeOrderCreateManySignalMessageInput = {
   orderType: $Enums.OrderType
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: number | null
   clientOrderId?: string | null
   exchangeOrderId?: string | null
@@ -1112,6 +1407,7 @@ export type TradeOrderCreateManySignalMessageInput = {
   errorMessage?: string | null
   placedAt?: Date | string | null
   filledAt?: Date | string | null
+  protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parsedSignalId?: string | null
@@ -1124,8 +1420,11 @@ export type TradeOrderUpdateWithoutSignalMessageInput = {
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   clientOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exchangeOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1133,10 +1432,12 @@ export type TradeOrderUpdateWithoutSignalMessageInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   placedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   filledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parsedSignal?: Prisma.ParsedSignalUpdateOneWithoutTradeOrdersNestedInput
   exchangeAccount?: Prisma.ExchangeAccountUpdateOneRequiredWithoutTradeOrdersNestedInput
+  events?: Prisma.TradeEventUpdateManyWithoutTradeOrderNestedInput
 }
 
 export type TradeOrderUncheckedUpdateWithoutSignalMessageInput = {
@@ -1147,8 +1448,11 @@ export type TradeOrderUncheckedUpdateWithoutSignalMessageInput = {
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   clientOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exchangeOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1156,9 +1460,11 @@ export type TradeOrderUncheckedUpdateWithoutSignalMessageInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   placedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   filledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parsedSignalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  events?: Prisma.TradeEventUncheckedUpdateManyWithoutTradeOrderNestedInput
 }
 
 export type TradeOrderUncheckedUpdateManyWithoutSignalMessageInput = {
@@ -1169,8 +1475,11 @@ export type TradeOrderUncheckedUpdateManyWithoutSignalMessageInput = {
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   clientOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exchangeOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1178,6 +1487,7 @@ export type TradeOrderUncheckedUpdateManyWithoutSignalMessageInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   placedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   filledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parsedSignalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1192,8 +1502,11 @@ export type TradeOrderCreateManyParsedSignalInput = {
   orderType: $Enums.OrderType
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: number | null
   clientOrderId?: string | null
   exchangeOrderId?: string | null
@@ -1201,6 +1514,7 @@ export type TradeOrderCreateManyParsedSignalInput = {
   errorMessage?: string | null
   placedAt?: Date | string | null
   filledAt?: Date | string | null
+  protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1212,8 +1526,11 @@ export type TradeOrderUpdateWithoutParsedSignalInput = {
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   clientOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exchangeOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1221,10 +1538,12 @@ export type TradeOrderUpdateWithoutParsedSignalInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   placedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   filledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   signalMessage?: Prisma.SignalMessageUpdateOneWithoutTradeOrdersNestedInput
   exchangeAccount?: Prisma.ExchangeAccountUpdateOneRequiredWithoutTradeOrdersNestedInput
+  events?: Prisma.TradeEventUpdateManyWithoutTradeOrderNestedInput
 }
 
 export type TradeOrderUncheckedUpdateWithoutParsedSignalInput = {
@@ -1236,8 +1555,11 @@ export type TradeOrderUncheckedUpdateWithoutParsedSignalInput = {
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   clientOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exchangeOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1245,8 +1567,10 @@ export type TradeOrderUncheckedUpdateWithoutParsedSignalInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   placedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   filledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  events?: Prisma.TradeEventUncheckedUpdateManyWithoutTradeOrderNestedInput
 }
 
 export type TradeOrderUncheckedUpdateManyWithoutParsedSignalInput = {
@@ -1258,8 +1582,11 @@ export type TradeOrderUncheckedUpdateManyWithoutParsedSignalInput = {
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   clientOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exchangeOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1267,6 +1594,7 @@ export type TradeOrderUncheckedUpdateManyWithoutParsedSignalInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   placedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   filledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1279,8 +1607,11 @@ export type TradeOrderCreateManyExchangeAccountInput = {
   orderType: $Enums.OrderType
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: number | null
   clientOrderId?: string | null
   exchangeOrderId?: string | null
@@ -1288,6 +1619,7 @@ export type TradeOrderCreateManyExchangeAccountInput = {
   errorMessage?: string | null
   placedAt?: Date | string | null
   filledAt?: Date | string | null
+  protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parsedSignalId?: string | null
@@ -1300,8 +1632,11 @@ export type TradeOrderUpdateWithoutExchangeAccountInput = {
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   clientOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exchangeOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1309,10 +1644,12 @@ export type TradeOrderUpdateWithoutExchangeAccountInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   placedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   filledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   signalMessage?: Prisma.SignalMessageUpdateOneWithoutTradeOrdersNestedInput
   parsedSignal?: Prisma.ParsedSignalUpdateOneWithoutTradeOrdersNestedInput
+  events?: Prisma.TradeEventUpdateManyWithoutTradeOrderNestedInput
 }
 
 export type TradeOrderUncheckedUpdateWithoutExchangeAccountInput = {
@@ -1323,8 +1660,11 @@ export type TradeOrderUncheckedUpdateWithoutExchangeAccountInput = {
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   clientOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exchangeOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1332,9 +1672,11 @@ export type TradeOrderUncheckedUpdateWithoutExchangeAccountInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   placedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   filledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parsedSignalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  events?: Prisma.TradeEventUncheckedUpdateManyWithoutTradeOrderNestedInput
 }
 
 export type TradeOrderUncheckedUpdateManyWithoutExchangeAccountInput = {
@@ -1345,8 +1687,11 @@ export type TradeOrderUncheckedUpdateManyWithoutExchangeAccountInput = {
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   quantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  averageFillPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stopLoss?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   takeProfit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  riskAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notionalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   leverage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   clientOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exchangeOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1354,11 +1699,41 @@ export type TradeOrderUncheckedUpdateManyWithoutExchangeAccountInput = {
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   placedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   filledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parsedSignalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
+
+/**
+ * Count Type TradeOrderCountOutputType
+ */
+
+export type TradeOrderCountOutputType = {
+  events: number
+}
+
+export type TradeOrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  events?: boolean | TradeOrderCountOutputTypeCountEventsArgs
+}
+
+/**
+ * TradeOrderCountOutputType without action
+ */
+export type TradeOrderCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TradeOrderCountOutputType
+   */
+  select?: Prisma.TradeOrderCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * TradeOrderCountOutputType without action
+ */
+export type TradeOrderCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TradeEventWhereInput
+}
 
 
 export type TradeOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1370,8 +1745,11 @@ export type TradeOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   orderType?: boolean
   quantity?: boolean
   price?: boolean
+  averageFillPrice?: boolean
   stopLoss?: boolean
   takeProfit?: boolean
+  riskAmount?: boolean
+  notionalValue?: boolean
   leverage?: boolean
   clientOrderId?: boolean
   exchangeOrderId?: boolean
@@ -1379,12 +1757,15 @@ export type TradeOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   errorMessage?: boolean
   placedAt?: boolean
   filledAt?: boolean
+  protectedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   parsedSignalId?: boolean
   signalMessage?: boolean | Prisma.TradeOrder$signalMessageArgs<ExtArgs>
   parsedSignal?: boolean | Prisma.TradeOrder$parsedSignalArgs<ExtArgs>
   exchangeAccount?: boolean | Prisma.ExchangeAccountDefaultArgs<ExtArgs>
+  events?: boolean | Prisma.TradeOrder$eventsArgs<ExtArgs>
+  _count?: boolean | Prisma.TradeOrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tradeOrder"]>
 
 export type TradeOrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1396,8 +1777,11 @@ export type TradeOrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   orderType?: boolean
   quantity?: boolean
   price?: boolean
+  averageFillPrice?: boolean
   stopLoss?: boolean
   takeProfit?: boolean
+  riskAmount?: boolean
+  notionalValue?: boolean
   leverage?: boolean
   clientOrderId?: boolean
   exchangeOrderId?: boolean
@@ -1405,6 +1789,7 @@ export type TradeOrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   errorMessage?: boolean
   placedAt?: boolean
   filledAt?: boolean
+  protectedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   parsedSignalId?: boolean
@@ -1422,8 +1807,11 @@ export type TradeOrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   orderType?: boolean
   quantity?: boolean
   price?: boolean
+  averageFillPrice?: boolean
   stopLoss?: boolean
   takeProfit?: boolean
+  riskAmount?: boolean
+  notionalValue?: boolean
   leverage?: boolean
   clientOrderId?: boolean
   exchangeOrderId?: boolean
@@ -1431,6 +1819,7 @@ export type TradeOrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   errorMessage?: boolean
   placedAt?: boolean
   filledAt?: boolean
+  protectedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   parsedSignalId?: boolean
@@ -1448,8 +1837,11 @@ export type TradeOrderSelectScalar = {
   orderType?: boolean
   quantity?: boolean
   price?: boolean
+  averageFillPrice?: boolean
   stopLoss?: boolean
   takeProfit?: boolean
+  riskAmount?: boolean
+  notionalValue?: boolean
   leverage?: boolean
   clientOrderId?: boolean
   exchangeOrderId?: boolean
@@ -1457,16 +1849,19 @@ export type TradeOrderSelectScalar = {
   errorMessage?: boolean
   placedAt?: boolean
   filledAt?: boolean
+  protectedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   parsedSignalId?: boolean
 }
 
-export type TradeOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "signalMessageId" | "exchangeAccountId" | "symbol" | "side" | "orderType" | "quantity" | "price" | "stopLoss" | "takeProfit" | "leverage" | "clientOrderId" | "exchangeOrderId" | "status" | "errorMessage" | "placedAt" | "filledAt" | "createdAt" | "updatedAt" | "parsedSignalId", ExtArgs["result"]["tradeOrder"]>
+export type TradeOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "signalMessageId" | "exchangeAccountId" | "symbol" | "side" | "orderType" | "quantity" | "price" | "averageFillPrice" | "stopLoss" | "takeProfit" | "riskAmount" | "notionalValue" | "leverage" | "clientOrderId" | "exchangeOrderId" | "status" | "errorMessage" | "placedAt" | "filledAt" | "protectedAt" | "createdAt" | "updatedAt" | "parsedSignalId", ExtArgs["result"]["tradeOrder"]>
 export type TradeOrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   signalMessage?: boolean | Prisma.TradeOrder$signalMessageArgs<ExtArgs>
   parsedSignal?: boolean | Prisma.TradeOrder$parsedSignalArgs<ExtArgs>
   exchangeAccount?: boolean | Prisma.ExchangeAccountDefaultArgs<ExtArgs>
+  events?: boolean | Prisma.TradeOrder$eventsArgs<ExtArgs>
+  _count?: boolean | Prisma.TradeOrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TradeOrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   signalMessage?: boolean | Prisma.TradeOrder$signalMessageArgs<ExtArgs>
@@ -1485,6 +1880,7 @@ export type $TradeOrderPayload<ExtArgs extends runtime.Types.Extensions.Internal
     signalMessage: Prisma.$SignalMessagePayload<ExtArgs> | null
     parsedSignal: Prisma.$ParsedSignalPayload<ExtArgs> | null
     exchangeAccount: Prisma.$ExchangeAccountPayload<ExtArgs>
+    events: Prisma.$TradeEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1495,8 +1891,11 @@ export type $TradeOrderPayload<ExtArgs extends runtime.Types.Extensions.Internal
     orderType: $Enums.OrderType
     quantity: runtime.Decimal | null
     price: runtime.Decimal | null
+    averageFillPrice: runtime.Decimal | null
     stopLoss: runtime.Decimal | null
     takeProfit: runtime.Decimal | null
+    riskAmount: runtime.Decimal | null
+    notionalValue: runtime.Decimal | null
     leverage: number | null
     clientOrderId: string | null
     exchangeOrderId: string | null
@@ -1504,6 +1903,7 @@ export type $TradeOrderPayload<ExtArgs extends runtime.Types.Extensions.Internal
     errorMessage: string | null
     placedAt: Date | null
     filledAt: Date | null
+    protectedAt: Date | null
     createdAt: Date
     updatedAt: Date
     parsedSignalId: string | null
@@ -1904,6 +2304,7 @@ export interface Prisma__TradeOrderClient<T, Null = never, ExtArgs extends runti
   signalMessage<T extends Prisma.TradeOrder$signalMessageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TradeOrder$signalMessageArgs<ExtArgs>>): Prisma.Prisma__SignalMessageClient<runtime.Types.Result.GetResult<Prisma.$SignalMessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   parsedSignal<T extends Prisma.TradeOrder$parsedSignalArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TradeOrder$parsedSignalArgs<ExtArgs>>): Prisma.Prisma__ParsedSignalClient<runtime.Types.Result.GetResult<Prisma.$ParsedSignalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   exchangeAccount<T extends Prisma.ExchangeAccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExchangeAccountDefaultArgs<ExtArgs>>): Prisma.Prisma__ExchangeAccountClient<runtime.Types.Result.GetResult<Prisma.$ExchangeAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  events<T extends Prisma.TradeOrder$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TradeOrder$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TradeEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1941,8 +2342,11 @@ export interface TradeOrderFieldRefs {
   readonly orderType: Prisma.FieldRef<"TradeOrder", 'OrderType'>
   readonly quantity: Prisma.FieldRef<"TradeOrder", 'Decimal'>
   readonly price: Prisma.FieldRef<"TradeOrder", 'Decimal'>
+  readonly averageFillPrice: Prisma.FieldRef<"TradeOrder", 'Decimal'>
   readonly stopLoss: Prisma.FieldRef<"TradeOrder", 'Decimal'>
   readonly takeProfit: Prisma.FieldRef<"TradeOrder", 'Decimal'>
+  readonly riskAmount: Prisma.FieldRef<"TradeOrder", 'Decimal'>
+  readonly notionalValue: Prisma.FieldRef<"TradeOrder", 'Decimal'>
   readonly leverage: Prisma.FieldRef<"TradeOrder", 'Int'>
   readonly clientOrderId: Prisma.FieldRef<"TradeOrder", 'String'>
   readonly exchangeOrderId: Prisma.FieldRef<"TradeOrder", 'String'>
@@ -1950,6 +2354,7 @@ export interface TradeOrderFieldRefs {
   readonly errorMessage: Prisma.FieldRef<"TradeOrder", 'String'>
   readonly placedAt: Prisma.FieldRef<"TradeOrder", 'DateTime'>
   readonly filledAt: Prisma.FieldRef<"TradeOrder", 'DateTime'>
+  readonly protectedAt: Prisma.FieldRef<"TradeOrder", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"TradeOrder", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"TradeOrder", 'DateTime'>
   readonly parsedSignalId: Prisma.FieldRef<"TradeOrder", 'String'>
@@ -2389,6 +2794,30 @@ export type TradeOrder$parsedSignalArgs<ExtArgs extends runtime.Types.Extensions
    */
   include?: Prisma.ParsedSignalInclude<ExtArgs> | null
   where?: Prisma.ParsedSignalWhereInput
+}
+
+/**
+ * TradeOrder.events
+ */
+export type TradeOrder$eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TradeEvent
+   */
+  select?: Prisma.TradeEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TradeEvent
+   */
+  omit?: Prisma.TradeEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TradeEventInclude<ExtArgs> | null
+  where?: Prisma.TradeEventWhereInput
+  orderBy?: Prisma.TradeEventOrderByWithRelationInput | Prisma.TradeEventOrderByWithRelationInput[]
+  cursor?: Prisma.TradeEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TradeEventScalarFieldEnum | Prisma.TradeEventScalarFieldEnum[]
 }
 
 /**

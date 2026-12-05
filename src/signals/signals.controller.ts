@@ -1,4 +1,14 @@
-import { Controller } from '@nestjs/common';
+import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
+import { SignalsService } from './signals.service';
 
+@ApiTags('Signals')
 @Controller('signals')
-export class SignalsController {}
+export class SignalsController {
+  constructor(private readonly signals: SignalsService) {}
+
+  @Get(':id')
+  getSignal(@Param('id', ParseIntPipe) id: number) {
+    return this.signals.getSignal(id);
+  }
+}

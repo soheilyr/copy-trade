@@ -1,0 +1,27 @@
+import { Injectable, Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import axios from 'axios';
+
+@Injectable()
+export class AdminNotifierService {
+  private readonly logger = new Logger(AdminNotifierService.name);
+
+  constructor(private readonly config: ConfigService) {}
+
+  async notify(message: string): Promise<boolean> {
+    const token = this.config.get<string>('TELEGRAM_ADMIN_BOT_TOKEN');
+    const chatId = this.config.get<string>('TELEGRAM_ADMIN_CHAT_ID');
+
+    if (!token || !chatId) {
+      this.logger.warn(`Admin notification not configured: ${message}`);
+      return false;
+    }
+
+    await axios.post(
+      `https://api.telegram.org/bot${token}/sendMessage`,
+      { chat_id: chatId, text: message },
+      { timeout: 10_000 },
+    );
+    return true;
+  }
+}

@@ -75,6 +75,11 @@ export type ExchangeAccount = Prisma.ExchangeAccountModel
  */
 export type TradeOrder = Prisma.TradeOrderModel
 /**
+ * Model TradeEvent
+ * 
+ */
+export type TradeEvent = Prisma.TradeEventModel
+/**
  * Model BotSetting
  * 
  */

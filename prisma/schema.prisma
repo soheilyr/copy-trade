@@ -20,8 +20,12 @@ enum TelegramAccountStatus {
 }
 
 enum SignalStatus {
+  RECEIVED
   PARSED
+  REJECTED
+  EXECUTING
   ORDER_PLACED
+  PROTECTED
   ORDER_FAILED
   CLOSED
 }
@@ -44,6 +48,20 @@ enum TradeOrderStatus {
   CANCELLED
   REJECTED
   FAILED
+}
+
+enum TradeEventType {
+  SIGNAL_RECEIVED
+  SIGNAL_PARSED
+  SIGNAL_REJECTED
+  RISK_APPROVED
+  RISK_REJECTED
+  LEVERAGE_SET
+  ENTRY_SUBMITTED
+  ENTRY_FILLED
+  PROTECTION_VERIFIED
+  TRADE_FAILED
+  ADMIN_NOTIFIED
 }
 
 enum ExchangeType {
@@ -106,24 +124,29 @@ model SignalChannel {
 }
 
 model SignalMessage {
-  id                Int    @id @default(autoincrement())
+  id                Int      @id @default(autoincrement())
   telegramMessageId Int
-  pair              String
-  position          String
-  entryPrice        Float
-  stopLoss          Float
-  takeProfits       Float?
-  rawMessage        String @db.Text
+  pair              String?
+  position          String?
+  entryPrice        Decimal?
+  stopLoss          Decimal?
+  takeProfits       Json?
+  rawMessage        String   @db.Text
 
-  status       SignalStatus @default(PARSED)
+  status       SignalStatus @default(RECEIVED)
   orderId      String? // order id از Toobit
   errorMessage String?
 
   createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
   signalChannel   SignalChannel? @relation(fields: [signalChannelId], references: [id])
   signalChannelId String?
   parsedSignal    ParsedSignal?
   tradeOrders     TradeOrder[]
+  events          TradeEvent[]
+
+  @@unique([signalChannelId, telegramMessageId])
+  @@index([status])
 }
 
 model ParsedSignal {
@@ -190,10 +213,13 @@ model TradeOrder {
   side      TradeSide
   orderType OrderType
 
-  quantity   Decimal?
-  price      Decimal?
-  stopLoss   Decimal?
-  takeProfit Decimal?
+  quantity         Decimal?
+  price            Decimal?
+  averageFillPrice Decimal?
+  stopLoss         Decimal?
+  takeProfit       Decimal?
+  riskAmount       Decimal?
+  notionalValue    Decimal?
 
   leverage Int?
 
@@ -203,8 +229,9 @@ model TradeOrder {
   status       TradeOrderStatus @default(PENDING)
   errorMessage String?
 
-  placedAt DateTime?
-  filledAt DateTime?
+  placedAt    DateTime?
+  filledAt    DateTime?
+  protectedAt DateTime?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -213,11 +240,31 @@ model TradeOrder {
   parsedSignalId  String?
   parsedSignal    ParsedSignal?   @relation(fields: [parsedSignalId], references: [id], onDelete: SetNull)
   exchangeAccount ExchangeAccount @relation(fields: [exchangeAccountId], references: [id], onDelete: Cascade)
+  events          TradeEvent[]
 
   @@unique([clientOrderId])
   @@index([symbol])
   @@index([status])
   @@index([exchangeAccountId])
+}
+
+model TradeEvent {
+  id String @id @default(uuid())
+
+  signalMessageId Int?
+  tradeOrderId    String?
+  type            TradeEventType
+  message         String?
+  payload         Json?
+  createdAt       DateTime       @default(now())
+
+  signalMessage SignalMessage? @relation(fields: [signalMessageId], references: [id], onDelete: Cascade)
+  tradeOrder    TradeOrder?    @relation(fields: [tradeOrderId], references: [id], onDelete: Cascade)
+
+  @@index([signalMessageId])
+  @@index([tradeOrderId])
+  @@index([type])
+  @@index([createdAt])
 }
 
 model BotSetting {
@@ -227,8 +274,14 @@ model BotSetting {
   tradeEnabled    Boolean @default(false)
   defaultLeverage Int     @default(5)
 
-  riskPercent   Decimal @default(1.0)
-  maxOpenTrades Int     @default(3)
+  riskPercent              Decimal @default(1.0)
+  maxOpenTrades            Int     @default(3)
+  maxTotalExposurePercent  Decimal @default(50)
+  maxSymbolExposurePercent Decimal @default(20)
+  maxEntryDeviationPercent Decimal @default(1)
+  minRewardRiskRatio       Decimal @default(1.5)
+  fillTimeoutSeconds       Int     @default(30)
+  marginType               String  @default("ISOLATED")
 
   useFixedQuantity  Boolean  @default(false)
   fixedQuantityUsdt Decimal?

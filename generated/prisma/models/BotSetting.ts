@@ -30,6 +30,11 @@ export type BotSettingAvgAggregateOutputType = {
   defaultLeverage: number | null
   riskPercent: runtime.Decimal | null
   maxOpenTrades: number | null
+  maxTotalExposurePercent: runtime.Decimal | null
+  maxSymbolExposurePercent: runtime.Decimal | null
+  maxEntryDeviationPercent: runtime.Decimal | null
+  minRewardRiskRatio: runtime.Decimal | null
+  fillTimeoutSeconds: number | null
   fixedQuantityUsdt: runtime.Decimal | null
 }
 
@@ -37,6 +42,11 @@ export type BotSettingSumAggregateOutputType = {
   defaultLeverage: number | null
   riskPercent: runtime.Decimal | null
   maxOpenTrades: number | null
+  maxTotalExposurePercent: runtime.Decimal | null
+  maxSymbolExposurePercent: runtime.Decimal | null
+  maxEntryDeviationPercent: runtime.Decimal | null
+  minRewardRiskRatio: runtime.Decimal | null
+  fillTimeoutSeconds: number | null
   fixedQuantityUsdt: runtime.Decimal | null
 }
 
@@ -47,6 +57,12 @@ export type BotSettingMinAggregateOutputType = {
   defaultLeverage: number | null
   riskPercent: runtime.Decimal | null
   maxOpenTrades: number | null
+  maxTotalExposurePercent: runtime.Decimal | null
+  maxSymbolExposurePercent: runtime.Decimal | null
+  maxEntryDeviationPercent: runtime.Decimal | null
+  minRewardRiskRatio: runtime.Decimal | null
+  fillTimeoutSeconds: number | null
+  marginType: string | null
   useFixedQuantity: boolean | null
   fixedQuantityUsdt: runtime.Decimal | null
   createdAt: Date | null
@@ -60,6 +76,12 @@ export type BotSettingMaxAggregateOutputType = {
   defaultLeverage: number | null
   riskPercent: runtime.Decimal | null
   maxOpenTrades: number | null
+  maxTotalExposurePercent: runtime.Decimal | null
+  maxSymbolExposurePercent: runtime.Decimal | null
+  maxEntryDeviationPercent: runtime.Decimal | null
+  minRewardRiskRatio: runtime.Decimal | null
+  fillTimeoutSeconds: number | null
+  marginType: string | null
   useFixedQuantity: boolean | null
   fixedQuantityUsdt: runtime.Decimal | null
   createdAt: Date | null
@@ -73,6 +95,12 @@ export type BotSettingCountAggregateOutputType = {
   defaultLeverage: number
   riskPercent: number
   maxOpenTrades: number
+  maxTotalExposurePercent: number
+  maxSymbolExposurePercent: number
+  maxEntryDeviationPercent: number
+  minRewardRiskRatio: number
+  fillTimeoutSeconds: number
+  marginType: number
   useFixedQuantity: number
   fixedQuantityUsdt: number
   createdAt: number
@@ -85,6 +113,11 @@ export type BotSettingAvgAggregateInputType = {
   defaultLeverage?: true
   riskPercent?: true
   maxOpenTrades?: true
+  maxTotalExposurePercent?: true
+  maxSymbolExposurePercent?: true
+  maxEntryDeviationPercent?: true
+  minRewardRiskRatio?: true
+  fillTimeoutSeconds?: true
   fixedQuantityUsdt?: true
 }
 
@@ -92,6 +125,11 @@ export type BotSettingSumAggregateInputType = {
   defaultLeverage?: true
   riskPercent?: true
   maxOpenTrades?: true
+  maxTotalExposurePercent?: true
+  maxSymbolExposurePercent?: true
+  maxEntryDeviationPercent?: true
+  minRewardRiskRatio?: true
+  fillTimeoutSeconds?: true
   fixedQuantityUsdt?: true
 }
 
@@ -102,6 +140,12 @@ export type BotSettingMinAggregateInputType = {
   defaultLeverage?: true
   riskPercent?: true
   maxOpenTrades?: true
+  maxTotalExposurePercent?: true
+  maxSymbolExposurePercent?: true
+  maxEntryDeviationPercent?: true
+  minRewardRiskRatio?: true
+  fillTimeoutSeconds?: true
+  marginType?: true
   useFixedQuantity?: true
   fixedQuantityUsdt?: true
   createdAt?: true
@@ -115,6 +159,12 @@ export type BotSettingMaxAggregateInputType = {
   defaultLeverage?: true
   riskPercent?: true
   maxOpenTrades?: true
+  maxTotalExposurePercent?: true
+  maxSymbolExposurePercent?: true
+  maxEntryDeviationPercent?: true
+  minRewardRiskRatio?: true
+  fillTimeoutSeconds?: true
+  marginType?: true
   useFixedQuantity?: true
   fixedQuantityUsdt?: true
   createdAt?: true
@@ -128,6 +178,12 @@ export type BotSettingCountAggregateInputType = {
   defaultLeverage?: true
   riskPercent?: true
   maxOpenTrades?: true
+  maxTotalExposurePercent?: true
+  maxSymbolExposurePercent?: true
+  maxEntryDeviationPercent?: true
+  minRewardRiskRatio?: true
+  fillTimeoutSeconds?: true
+  marginType?: true
   useFixedQuantity?: true
   fixedQuantityUsdt?: true
   createdAt?: true
@@ -228,6 +284,12 @@ export type BotSettingGroupByOutputType = {
   defaultLeverage: number
   riskPercent: runtime.Decimal
   maxOpenTrades: number
+  maxTotalExposurePercent: runtime.Decimal
+  maxSymbolExposurePercent: runtime.Decimal
+  maxEntryDeviationPercent: runtime.Decimal
+  minRewardRiskRatio: runtime.Decimal
+  fillTimeoutSeconds: number
+  marginType: string
   useFixedQuantity: boolean
   fixedQuantityUsdt: runtime.Decimal | null
   createdAt: Date
@@ -264,6 +326,12 @@ export type BotSettingWhereInput = {
   defaultLeverage?: Prisma.IntFilter<"BotSetting"> | number
   riskPercent?: Prisma.DecimalFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   maxOpenTrades?: Prisma.IntFilter<"BotSetting"> | number
+  maxTotalExposurePercent?: Prisma.DecimalFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxSymbolExposurePercent?: Prisma.DecimalFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxEntryDeviationPercent?: Prisma.DecimalFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minRewardRiskRatio?: Prisma.DecimalFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fillTimeoutSeconds?: Prisma.IntFilter<"BotSetting"> | number
+  marginType?: Prisma.StringFilter<"BotSetting"> | string
   useFixedQuantity?: Prisma.BoolFilter<"BotSetting"> | boolean
   fixedQuantityUsdt?: Prisma.DecimalNullableFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFilter<"BotSetting"> | Date | string
@@ -278,6 +346,12 @@ export type BotSettingOrderByWithRelationInput = {
   defaultLeverage?: Prisma.SortOrder
   riskPercent?: Prisma.SortOrder
   maxOpenTrades?: Prisma.SortOrder
+  maxTotalExposurePercent?: Prisma.SortOrder
+  maxSymbolExposurePercent?: Prisma.SortOrder
+  maxEntryDeviationPercent?: Prisma.SortOrder
+  minRewardRiskRatio?: Prisma.SortOrder
+  fillTimeoutSeconds?: Prisma.SortOrder
+  marginType?: Prisma.SortOrder
   useFixedQuantity?: Prisma.SortOrder
   fixedQuantityUsdt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -295,6 +369,12 @@ export type BotSettingWhereUniqueInput = Prisma.AtLeast<{
   defaultLeverage?: Prisma.IntFilter<"BotSetting"> | number
   riskPercent?: Prisma.DecimalFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   maxOpenTrades?: Prisma.IntFilter<"BotSetting"> | number
+  maxTotalExposurePercent?: Prisma.DecimalFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxSymbolExposurePercent?: Prisma.DecimalFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxEntryDeviationPercent?: Prisma.DecimalFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minRewardRiskRatio?: Prisma.DecimalFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fillTimeoutSeconds?: Prisma.IntFilter<"BotSetting"> | number
+  marginType?: Prisma.StringFilter<"BotSetting"> | string
   useFixedQuantity?: Prisma.BoolFilter<"BotSetting"> | boolean
   fixedQuantityUsdt?: Prisma.DecimalNullableFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFilter<"BotSetting"> | Date | string
@@ -309,6 +389,12 @@ export type BotSettingOrderByWithAggregationInput = {
   defaultLeverage?: Prisma.SortOrder
   riskPercent?: Prisma.SortOrder
   maxOpenTrades?: Prisma.SortOrder
+  maxTotalExposurePercent?: Prisma.SortOrder
+  maxSymbolExposurePercent?: Prisma.SortOrder
+  maxEntryDeviationPercent?: Prisma.SortOrder
+  minRewardRiskRatio?: Prisma.SortOrder
+  fillTimeoutSeconds?: Prisma.SortOrder
+  marginType?: Prisma.SortOrder
   useFixedQuantity?: Prisma.SortOrder
   fixedQuantityUsdt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -330,6 +416,12 @@ export type BotSettingScalarWhereWithAggregatesInput = {
   defaultLeverage?: Prisma.IntWithAggregatesFilter<"BotSetting"> | number
   riskPercent?: Prisma.DecimalWithAggregatesFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   maxOpenTrades?: Prisma.IntWithAggregatesFilter<"BotSetting"> | number
+  maxTotalExposurePercent?: Prisma.DecimalWithAggregatesFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxSymbolExposurePercent?: Prisma.DecimalWithAggregatesFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxEntryDeviationPercent?: Prisma.DecimalWithAggregatesFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minRewardRiskRatio?: Prisma.DecimalWithAggregatesFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fillTimeoutSeconds?: Prisma.IntWithAggregatesFilter<"BotSetting"> | number
+  marginType?: Prisma.StringWithAggregatesFilter<"BotSetting"> | string
   useFixedQuantity?: Prisma.BoolWithAggregatesFilter<"BotSetting"> | boolean
   fixedQuantityUsdt?: Prisma.DecimalNullableWithAggregatesFilter<"BotSetting"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BotSetting"> | Date | string
@@ -342,6 +434,12 @@ export type BotSettingCreateInput = {
   defaultLeverage?: number
   riskPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
   maxOpenTrades?: number
+  maxTotalExposurePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxSymbolExposurePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxEntryDeviationPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minRewardRiskRatio?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fillTimeoutSeconds?: number
+  marginType?: string
   useFixedQuantity?: boolean
   fixedQuantityUsdt?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
@@ -356,6 +454,12 @@ export type BotSettingUncheckedCreateInput = {
   defaultLeverage?: number
   riskPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
   maxOpenTrades?: number
+  maxTotalExposurePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxSymbolExposurePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxEntryDeviationPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minRewardRiskRatio?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fillTimeoutSeconds?: number
+  marginType?: string
   useFixedQuantity?: boolean
   fixedQuantityUsdt?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
@@ -368,6 +472,12 @@ export type BotSettingUpdateInput = {
   defaultLeverage?: Prisma.IntFieldUpdateOperationsInput | number
   riskPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   maxOpenTrades?: Prisma.IntFieldUpdateOperationsInput | number
+  maxTotalExposurePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxSymbolExposurePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxEntryDeviationPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minRewardRiskRatio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fillTimeoutSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  marginType?: Prisma.StringFieldUpdateOperationsInput | string
   useFixedQuantity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fixedQuantityUsdt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -382,6 +492,12 @@ export type BotSettingUncheckedUpdateInput = {
   defaultLeverage?: Prisma.IntFieldUpdateOperationsInput | number
   riskPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   maxOpenTrades?: Prisma.IntFieldUpdateOperationsInput | number
+  maxTotalExposurePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxSymbolExposurePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxEntryDeviationPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minRewardRiskRatio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fillTimeoutSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  marginType?: Prisma.StringFieldUpdateOperationsInput | string
   useFixedQuantity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fixedQuantityUsdt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -395,6 +511,12 @@ export type BotSettingCreateManyInput = {
   defaultLeverage?: number
   riskPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
   maxOpenTrades?: number
+  maxTotalExposurePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxSymbolExposurePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxEntryDeviationPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minRewardRiskRatio?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fillTimeoutSeconds?: number
+  marginType?: string
   useFixedQuantity?: boolean
   fixedQuantityUsdt?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
@@ -407,6 +529,12 @@ export type BotSettingUpdateManyMutationInput = {
   defaultLeverage?: Prisma.IntFieldUpdateOperationsInput | number
   riskPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   maxOpenTrades?: Prisma.IntFieldUpdateOperationsInput | number
+  maxTotalExposurePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxSymbolExposurePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxEntryDeviationPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minRewardRiskRatio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fillTimeoutSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  marginType?: Prisma.StringFieldUpdateOperationsInput | string
   useFixedQuantity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fixedQuantityUsdt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -420,6 +548,12 @@ export type BotSettingUncheckedUpdateManyInput = {
   defaultLeverage?: Prisma.IntFieldUpdateOperationsInput | number
   riskPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   maxOpenTrades?: Prisma.IntFieldUpdateOperationsInput | number
+  maxTotalExposurePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxSymbolExposurePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxEntryDeviationPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minRewardRiskRatio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fillTimeoutSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  marginType?: Prisma.StringFieldUpdateOperationsInput | string
   useFixedQuantity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fixedQuantityUsdt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -438,6 +572,12 @@ export type BotSettingCountOrderByAggregateInput = {
   defaultLeverage?: Prisma.SortOrder
   riskPercent?: Prisma.SortOrder
   maxOpenTrades?: Prisma.SortOrder
+  maxTotalExposurePercent?: Prisma.SortOrder
+  maxSymbolExposurePercent?: Prisma.SortOrder
+  maxEntryDeviationPercent?: Prisma.SortOrder
+  minRewardRiskRatio?: Prisma.SortOrder
+  fillTimeoutSeconds?: Prisma.SortOrder
+  marginType?: Prisma.SortOrder
   useFixedQuantity?: Prisma.SortOrder
   fixedQuantityUsdt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -448,6 +588,11 @@ export type BotSettingAvgOrderByAggregateInput = {
   defaultLeverage?: Prisma.SortOrder
   riskPercent?: Prisma.SortOrder
   maxOpenTrades?: Prisma.SortOrder
+  maxTotalExposurePercent?: Prisma.SortOrder
+  maxSymbolExposurePercent?: Prisma.SortOrder
+  maxEntryDeviationPercent?: Prisma.SortOrder
+  minRewardRiskRatio?: Prisma.SortOrder
+  fillTimeoutSeconds?: Prisma.SortOrder
   fixedQuantityUsdt?: Prisma.SortOrder
 }
 
@@ -458,6 +603,12 @@ export type BotSettingMaxOrderByAggregateInput = {
   defaultLeverage?: Prisma.SortOrder
   riskPercent?: Prisma.SortOrder
   maxOpenTrades?: Prisma.SortOrder
+  maxTotalExposurePercent?: Prisma.SortOrder
+  maxSymbolExposurePercent?: Prisma.SortOrder
+  maxEntryDeviationPercent?: Prisma.SortOrder
+  minRewardRiskRatio?: Prisma.SortOrder
+  fillTimeoutSeconds?: Prisma.SortOrder
+  marginType?: Prisma.SortOrder
   useFixedQuantity?: Prisma.SortOrder
   fixedQuantityUsdt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -471,6 +622,12 @@ export type BotSettingMinOrderByAggregateInput = {
   defaultLeverage?: Prisma.SortOrder
   riskPercent?: Prisma.SortOrder
   maxOpenTrades?: Prisma.SortOrder
+  maxTotalExposurePercent?: Prisma.SortOrder
+  maxSymbolExposurePercent?: Prisma.SortOrder
+  maxEntryDeviationPercent?: Prisma.SortOrder
+  minRewardRiskRatio?: Prisma.SortOrder
+  fillTimeoutSeconds?: Prisma.SortOrder
+  marginType?: Prisma.SortOrder
   useFixedQuantity?: Prisma.SortOrder
   fixedQuantityUsdt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -481,6 +638,11 @@ export type BotSettingSumOrderByAggregateInput = {
   defaultLeverage?: Prisma.SortOrder
   riskPercent?: Prisma.SortOrder
   maxOpenTrades?: Prisma.SortOrder
+  maxTotalExposurePercent?: Prisma.SortOrder
+  maxSymbolExposurePercent?: Prisma.SortOrder
+  maxEntryDeviationPercent?: Prisma.SortOrder
+  minRewardRiskRatio?: Prisma.SortOrder
+  fillTimeoutSeconds?: Prisma.SortOrder
   fixedQuantityUsdt?: Prisma.SortOrder
 }
 
@@ -530,6 +692,12 @@ export type BotSettingCreateWithoutUserInput = {
   defaultLeverage?: number
   riskPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
   maxOpenTrades?: number
+  maxTotalExposurePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxSymbolExposurePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxEntryDeviationPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minRewardRiskRatio?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fillTimeoutSeconds?: number
+  marginType?: string
   useFixedQuantity?: boolean
   fixedQuantityUsdt?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
@@ -542,6 +710,12 @@ export type BotSettingUncheckedCreateWithoutUserInput = {
   defaultLeverage?: number
   riskPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
   maxOpenTrades?: number
+  maxTotalExposurePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxSymbolExposurePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxEntryDeviationPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minRewardRiskRatio?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fillTimeoutSeconds?: number
+  marginType?: string
   useFixedQuantity?: boolean
   fixedQuantityUsdt?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
@@ -570,6 +744,12 @@ export type BotSettingUpdateWithoutUserInput = {
   defaultLeverage?: Prisma.IntFieldUpdateOperationsInput | number
   riskPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   maxOpenTrades?: Prisma.IntFieldUpdateOperationsInput | number
+  maxTotalExposurePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxSymbolExposurePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxEntryDeviationPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minRewardRiskRatio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fillTimeoutSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  marginType?: Prisma.StringFieldUpdateOperationsInput | string
   useFixedQuantity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fixedQuantityUsdt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -582,6 +762,12 @@ export type BotSettingUncheckedUpdateWithoutUserInput = {
   defaultLeverage?: Prisma.IntFieldUpdateOperationsInput | number
   riskPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   maxOpenTrades?: Prisma.IntFieldUpdateOperationsInput | number
+  maxTotalExposurePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxSymbolExposurePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  maxEntryDeviationPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minRewardRiskRatio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fillTimeoutSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  marginType?: Prisma.StringFieldUpdateOperationsInput | string
   useFixedQuantity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fixedQuantityUsdt?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -597,6 +783,12 @@ export type BotSettingSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   defaultLeverage?: boolean
   riskPercent?: boolean
   maxOpenTrades?: boolean
+  maxTotalExposurePercent?: boolean
+  maxSymbolExposurePercent?: boolean
+  maxEntryDeviationPercent?: boolean
+  minRewardRiskRatio?: boolean
+  fillTimeoutSeconds?: boolean
+  marginType?: boolean
   useFixedQuantity?: boolean
   fixedQuantityUsdt?: boolean
   createdAt?: boolean
@@ -611,6 +803,12 @@ export type BotSettingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   defaultLeverage?: boolean
   riskPercent?: boolean
   maxOpenTrades?: boolean
+  maxTotalExposurePercent?: boolean
+  maxSymbolExposurePercent?: boolean
+  maxEntryDeviationPercent?: boolean
+  minRewardRiskRatio?: boolean
+  fillTimeoutSeconds?: boolean
+  marginType?: boolean
   useFixedQuantity?: boolean
   fixedQuantityUsdt?: boolean
   createdAt?: boolean
@@ -625,6 +823,12 @@ export type BotSettingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   defaultLeverage?: boolean
   riskPercent?: boolean
   maxOpenTrades?: boolean
+  maxTotalExposurePercent?: boolean
+  maxSymbolExposurePercent?: boolean
+  maxEntryDeviationPercent?: boolean
+  minRewardRiskRatio?: boolean
+  fillTimeoutSeconds?: boolean
+  marginType?: boolean
   useFixedQuantity?: boolean
   fixedQuantityUsdt?: boolean
   createdAt?: boolean
@@ -639,13 +843,19 @@ export type BotSettingSelectScalar = {
   defaultLeverage?: boolean
   riskPercent?: boolean
   maxOpenTrades?: boolean
+  maxTotalExposurePercent?: boolean
+  maxSymbolExposurePercent?: boolean
+  maxEntryDeviationPercent?: boolean
+  minRewardRiskRatio?: boolean
+  fillTimeoutSeconds?: boolean
+  marginType?: boolean
   useFixedQuantity?: boolean
   fixedQuantityUsdt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BotSettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "tradeEnabled" | "defaultLeverage" | "riskPercent" | "maxOpenTrades" | "useFixedQuantity" | "fixedQuantityUsdt" | "createdAt" | "updatedAt", ExtArgs["result"]["botSetting"]>
+export type BotSettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "tradeEnabled" | "defaultLeverage" | "riskPercent" | "maxOpenTrades" | "maxTotalExposurePercent" | "maxSymbolExposurePercent" | "maxEntryDeviationPercent" | "minRewardRiskRatio" | "fillTimeoutSeconds" | "marginType" | "useFixedQuantity" | "fixedQuantityUsdt" | "createdAt" | "updatedAt", ExtArgs["result"]["botSetting"]>
 export type BotSettingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -668,6 +878,12 @@ export type $BotSettingPayload<ExtArgs extends runtime.Types.Extensions.Internal
     defaultLeverage: number
     riskPercent: runtime.Decimal
     maxOpenTrades: number
+    maxTotalExposurePercent: runtime.Decimal
+    maxSymbolExposurePercent: runtime.Decimal
+    maxEntryDeviationPercent: runtime.Decimal
+    minRewardRiskRatio: runtime.Decimal
+    fillTimeoutSeconds: number
+    marginType: string
     useFixedQuantity: boolean
     fixedQuantityUsdt: runtime.Decimal | null
     createdAt: Date
@@ -1102,6 +1318,12 @@ export interface BotSettingFieldRefs {
   readonly defaultLeverage: Prisma.FieldRef<"BotSetting", 'Int'>
   readonly riskPercent: Prisma.FieldRef<"BotSetting", 'Decimal'>
   readonly maxOpenTrades: Prisma.FieldRef<"BotSetting", 'Int'>
+  readonly maxTotalExposurePercent: Prisma.FieldRef<"BotSetting", 'Decimal'>
+  readonly maxSymbolExposurePercent: Prisma.FieldRef<"BotSetting", 'Decimal'>
+  readonly maxEntryDeviationPercent: Prisma.FieldRef<"BotSetting", 'Decimal'>
+  readonly minRewardRiskRatio: Prisma.FieldRef<"BotSetting", 'Decimal'>
+  readonly fillTimeoutSeconds: Prisma.FieldRef<"BotSetting", 'Int'>
+  readonly marginType: Prisma.FieldRef<"BotSetting", 'String'>
   readonly useFixedQuantity: Prisma.FieldRef<"BotSetting", 'Boolean'>
   readonly fixedQuantityUsdt: Prisma.FieldRef<"BotSetting", 'Decimal'>
   readonly createdAt: Prisma.FieldRef<"BotSetting", 'DateTime'>

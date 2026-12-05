@@ -1,98 +1,102 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Copy Trade Telegram Service
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+NestJS service that monitors Telegram signal channels, parses normalized futures
+signals, applies account-level risk controls, and submits protected Toobit
+USDT-M futures orders.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Safety Flow
 
-## Description
+1. GramJS receives a new channel message.
+2. The message is deduplicated and persisted before parsing.
+3. The parser requires symbol, side, stop loss, and at least one take profit.
+4. Live Toobit market, account, position, and exchange-rule data are fetched.
+5. Quantity is calculated from equity risk and stop distance, then rounded down
+   to the exchange quantity step.
+6. Open-trade, margin, total-exposure, symbol-exposure, entry-deviation, and
+   reward/risk limits are checked.
+7. Leverage is set and a market entry is submitted with attached market TP/SL.
+8. Fill is confirmed from the Toobit user WebSocket; REST query reconciles a
+   missed or timed-out event.
+9. TP/SL are verified after fill. If either is absent, the position is
+   immediately market-closed with `reduceOnly`.
+10. Every lifecycle transition is stored in `TradeEvent`, and the admin is
+    notified through a Telegram bot.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-
-## Project setup
+## Setup
 
 ```bash
-$ npm install
+cp .env.example .env
+npm install
+docker compose up -d
+npx prisma migrate deploy
+npx prisma generate
+npm run start:dev
 ```
 
-## Compile and run the project
+Swagger is available at `http://localhost:3000/docs`.
+
+## Required Database Configuration
+
+Create an active `ExchangeAccount` with Toobit futures API credentials, enable
+`BotSetting.tradeEnabled`, and set `SignalChannel.autoTradeEnabled` only after
+validating the account on a low-risk environment. API keys must have futures
+trading permission and must not have withdrawal permission.
+
+Important `BotSetting` controls:
+
+- `riskPercent`: maximum equity loss at the stop for one trade.
+- `maxOpenTrades`: maximum number of simultaneous exchange positions.
+- `maxTotalExposurePercent`: maximum total notional relative to equity.
+- `maxSymbolExposurePercent`: maximum notional for one symbol.
+- `maxEntryDeviationPercent`: rejects stale limit/zone signals.
+- `minRewardRiskRatio`: minimum first-target reward/risk.
+- `fillTimeoutSeconds`: WebSocket fill wait before REST reconciliation.
+
+New channels are registered when
+`POST /telegram/accounts/:id/channels/:channelId/listen/start` is called.
+Auto-trading defaults to disabled.
+
+## Signal Format
+
+```text
+#Signal
+Pair: BTC/USDT
+Position: BUY
+Entry: 60000
+SL: 59000
+TP1: 62000
+TP2: 63000
+Leverage: 5x
+```
+
+`LONG`, `SHORT`, `BUY`, `SELL`, entry ranges, and market entries are supported.
+
+## Validation
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+npm run build
+npm test -- --runInBand
 ```
 
-## Run tests
+Do not enable live trading until Toobit test orders confirm the account's
+position mode and attached TP/SL behavior.
 
-```bash
-# unit tests
-$ npm run test
+• Implemented
 
-# e2e tests
-$ npm run test:e2e
+  - Added durable Telegram ingestion, deduplication, parsing, and lifecycle persistence in src/signals/signals.service.ts:23.
+  - Added strict position sizing and exposure controls in src/risk/risk-engine.service.ts:7.
+  - Added protected Toobit futures execution, WebSocket fill confirmation, REST reconciliation, TP/SL verification, and emergency close in src/toobit/toobit.service.ts:156. The request formats follow Toobit’s
+    current USDT-M documentation.
 
-# test coverage
-$ npm run test:cov
-```
+  - Added full trade orchestration and admin notifications in src/trading/trade-execution.service.ts:9.
+  - Added lifecycle event storage and risk settings in prisma/schema.prisma:251 with migration prisma/migrations/20260809000000_add_protected_trade_flow/migration.sql:1.
+  - Added setup and safety documentation in README.md:7 and .env.example:1.
 
-## Deployment
+  Validation
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+  - npm run build passes.
+  - All 7 Jest tests pass.
+  - Prisma schema validates.
+  - ESLint passes with 12 existing/non-blocking any warnings.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+  Live migrations and real Toobit orders were not executed; validate with minimal-risk credentials before enabling autoTradeEnabled.

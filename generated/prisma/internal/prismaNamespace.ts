@@ -391,6 +391,7 @@ export const ModelName = {
   ParsedSignal: 'ParsedSignal',
   ExchangeAccount: 'ExchangeAccount',
   TradeOrder: 'TradeOrder',
+  TradeEvent: 'TradeEvent',
   BotSetting: 'BotSetting'
 } as const
 
@@ -407,7 +408,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "telegramAccount" | "signalChannel" | "signalMessage" | "parsedSignal" | "exchangeAccount" | "tradeOrder" | "botSetting"
+    modelProps: "user" | "telegramAccount" | "signalChannel" | "signalMessage" | "parsedSignal" | "exchangeAccount" | "tradeOrder" | "tradeEvent" | "botSetting"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -929,6 +930,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TradeEvent: {
+      payload: Prisma.$TradeEventPayload<ExtArgs>
+      fields: Prisma.TradeEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TradeEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TradeEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TradeEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TradeEventPayload>
+        }
+        findFirst: {
+          args: Prisma.TradeEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TradeEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TradeEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TradeEventPayload>
+        }
+        findMany: {
+          args: Prisma.TradeEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TradeEventPayload>[]
+        }
+        create: {
+          args: Prisma.TradeEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TradeEventPayload>
+        }
+        createMany: {
+          args: Prisma.TradeEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TradeEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TradeEventPayload>[]
+        }
+        delete: {
+          args: Prisma.TradeEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TradeEventPayload>
+        }
+        update: {
+          args: Prisma.TradeEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TradeEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.TradeEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TradeEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TradeEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TradeEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.TradeEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TradeEventPayload>
+        }
+        aggregate: {
+          args: Prisma.TradeEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTradeEvent>
+        }
+        groupBy: {
+          args: Prisma.TradeEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TradeEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TradeEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TradeEventCountAggregateOutputType> | number
+        }
+      }
+    }
     BotSetting: {
       payload: Prisma.$BotSettingPayload<ExtArgs>
       fields: Prisma.BotSettingFieldRefs
@@ -1096,6 +1171,7 @@ export const SignalMessageScalarFieldEnum = {
   orderId: 'orderId',
   errorMessage: 'errorMessage',
   createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
   signalChannelId: 'signalChannelId'
 } as const
 
@@ -1149,8 +1225,11 @@ export const TradeOrderScalarFieldEnum = {
   orderType: 'orderType',
   quantity: 'quantity',
   price: 'price',
+  averageFillPrice: 'averageFillPrice',
   stopLoss: 'stopLoss',
   takeProfit: 'takeProfit',
+  riskAmount: 'riskAmount',
+  notionalValue: 'notionalValue',
   leverage: 'leverage',
   clientOrderId: 'clientOrderId',
   exchangeOrderId: 'exchangeOrderId',
@@ -1158,12 +1237,26 @@ export const TradeOrderScalarFieldEnum = {
   errorMessage: 'errorMessage',
   placedAt: 'placedAt',
   filledAt: 'filledAt',
+  protectedAt: 'protectedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   parsedSignalId: 'parsedSignalId'
 } as const
 
 export type TradeOrderScalarFieldEnum = (typeof TradeOrderScalarFieldEnum)[keyof typeof TradeOrderScalarFieldEnum]
+
+
+export const TradeEventScalarFieldEnum = {
+  id: 'id',
+  signalMessageId: 'signalMessageId',
+  tradeOrderId: 'tradeOrderId',
+  type: 'type',
+  message: 'message',
+  payload: 'payload',
+  createdAt: 'createdAt'
+} as const
+
+export type TradeEventScalarFieldEnum = (typeof TradeEventScalarFieldEnum)[keyof typeof TradeEventScalarFieldEnum]
 
 
 export const BotSettingScalarFieldEnum = {
@@ -1173,6 +1266,12 @@ export const BotSettingScalarFieldEnum = {
   defaultLeverage: 'defaultLeverage',
   riskPercent: 'riskPercent',
   maxOpenTrades: 'maxOpenTrades',
+  maxTotalExposurePercent: 'maxTotalExposurePercent',
+  maxSymbolExposurePercent: 'maxSymbolExposurePercent',
+  maxEntryDeviationPercent: 'maxEntryDeviationPercent',
+  minRewardRiskRatio: 'minRewardRiskRatio',
+  fillTimeoutSeconds: 'fillTimeoutSeconds',
+  marginType: 'marginType',
   useFixedQuantity: 'useFixedQuantity',
   fixedQuantityUsdt: 'fixedQuantityUsdt',
   createdAt: 'createdAt',
@@ -1293,16 +1392,30 @@ export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
- * Reference to a field of type 'Float'
+ * Reference to a field of type 'Decimal'
  */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
     
 
 
 /**
- * Reference to a field of type 'Float[]'
+ * Reference to a field of type 'Decimal[]'
  */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -1349,30 +1462,16 @@ export type ListEnumOrderTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
 
 
 /**
- * Reference to a field of type 'Decimal'
+ * Reference to a field of type 'Float'
  */
-export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
     
 
 
 /**
- * Reference to a field of type 'Decimal[]'
+ * Reference to a field of type 'Float[]'
  */
-export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 
@@ -1401,6 +1500,20 @@ export type EnumTradeOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
  * Reference to a field of type 'TradeOrderStatus[]'
  */
 export type ListEnumTradeOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TradeOrderStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TradeEventType'
+ */
+export type EnumTradeEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TradeEventType'>
+    
+
+
+/**
+ * Reference to a field of type 'TradeEventType[]'
+ */
+export type ListEnumTradeEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TradeEventType[]'>
     
 
 /**
@@ -1520,6 +1633,7 @@ export type GlobalOmitConfig = {
   parsedSignal?: Prisma.ParsedSignalOmit
   exchangeAccount?: Prisma.ExchangeAccountOmit
   tradeOrder?: Prisma.TradeOrderOmit
+  tradeEvent?: Prisma.TradeEventOmit
   botSetting?: Prisma.BotSettingOmit
 }
 

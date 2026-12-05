@@ -58,6 +58,7 @@ export const ModelName = {
   ParsedSignal: 'ParsedSignal',
   ExchangeAccount: 'ExchangeAccount',
   TradeOrder: 'TradeOrder',
+  TradeEvent: 'TradeEvent',
   BotSetting: 'BotSetting'
 } as const
 
@@ -131,6 +132,7 @@ export const SignalMessageScalarFieldEnum = {
   orderId: 'orderId',
   errorMessage: 'errorMessage',
   createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
   signalChannelId: 'signalChannelId'
 } as const
 
@@ -184,8 +186,11 @@ export const TradeOrderScalarFieldEnum = {
   orderType: 'orderType',
   quantity: 'quantity',
   price: 'price',
+  averageFillPrice: 'averageFillPrice',
   stopLoss: 'stopLoss',
   takeProfit: 'takeProfit',
+  riskAmount: 'riskAmount',
+  notionalValue: 'notionalValue',
   leverage: 'leverage',
   clientOrderId: 'clientOrderId',
   exchangeOrderId: 'exchangeOrderId',
@@ -193,12 +198,26 @@ export const TradeOrderScalarFieldEnum = {
   errorMessage: 'errorMessage',
   placedAt: 'placedAt',
   filledAt: 'filledAt',
+  protectedAt: 'protectedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   parsedSignalId: 'parsedSignalId'
 } as const
 
 export type TradeOrderScalarFieldEnum = (typeof TradeOrderScalarFieldEnum)[keyof typeof TradeOrderScalarFieldEnum]
+
+
+export const TradeEventScalarFieldEnum = {
+  id: 'id',
+  signalMessageId: 'signalMessageId',
+  tradeOrderId: 'tradeOrderId',
+  type: 'type',
+  message: 'message',
+  payload: 'payload',
+  createdAt: 'createdAt'
+} as const
+
+export type TradeEventScalarFieldEnum = (typeof TradeEventScalarFieldEnum)[keyof typeof TradeEventScalarFieldEnum]
 
 
 export const BotSettingScalarFieldEnum = {
@@ -208,6 +227,12 @@ export const BotSettingScalarFieldEnum = {
   defaultLeverage: 'defaultLeverage',
   riskPercent: 'riskPercent',
   maxOpenTrades: 'maxOpenTrades',
+  maxTotalExposurePercent: 'maxTotalExposurePercent',
+  maxSymbolExposurePercent: 'maxSymbolExposurePercent',
+  maxEntryDeviationPercent: 'maxEntryDeviationPercent',
+  minRewardRiskRatio: 'minRewardRiskRatio',
+  fillTimeoutSeconds: 'fillTimeoutSeconds',
+  marginType: 'marginType',
   useFixedQuantity: 'useFixedQuantity',
   fixedQuantityUsdt: 'fixedQuantityUsdt',
   createdAt: 'createdAt',

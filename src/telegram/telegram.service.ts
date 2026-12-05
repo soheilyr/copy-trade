@@ -12,6 +12,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { StartLoginDto } from './dto/start-login.dto';
 import { Dialog } from 'telegram/tl/custom/dialog';
 import { NewMessage } from 'telegram/events';
+import { SignalsService } from '../signals/signals.service';
 
 @Injectable()
 export class TelegramService {
@@ -38,36 +39,6 @@ export class TelegramService {
     }
     return null;
   }
-  private isPotentialTradingSignal(messageText: string): boolean {
-    if (!messageText) return false;
-
-    // چک کردن وجود هشتگ #Signal
-    // استفاده از i برای حساس نبودن به حروف بزرگ و کوچک (Case-insensitive)
-    const hasSignalTag = /#signal/i.test(messageText);
-
-    // چک کردن اینکه آیا کلمات کلیدی اصلی مثل Pair یا Position هم وجود دارند
-    const hasKeywords =
-      /Pair:/i.test(messageText) && /Position:/i.test(messageText);
-
-    return hasSignalTag && hasKeywords;
-  }
-  async processAndSaveSignal(message: any) {
-    const text = message.text;
-
-    // ۱. استخراج مقادیر با Regex
-    const pair = text.match(/Pair:\s*(\w+)/i)?.[1];
-    const position = text.match(/Position:\s*(\w+)/i)?.[1]; // SELL یا BUY
-    const entry = text.match(/Entry Market :\s*([\d.]+)/i)?.[1];
-    const sl = text.match(/SL:\s*([\d.]+)/i)?.[1];
-
-    // استخراج تمام TPها (چون چند تا هستند)
-    const tpMatches = [...text.matchAll(/TP\d:\s*([\d.]+)/gi)];
-    const tps = tpMatches.map((m) => m[1]);
-    
-
-    console.log(`Saving signal: ${pair} ${position} at ${entry} with sl ${sl} with tp: ${tps.join(' | ')}`);
-  }
-  // ۲. این متد رو هم چک کن که حتماً داشته باشی (برای نرمال‌سازی ID)
   private normalizeTelegramChannelId(id: string | number): string {
     let value = String(id).trim();
     if (value.startsWith('-100')) value = value.slice(4);
@@ -77,13 +48,10 @@ export class TelegramService {
   constructor(
     private readonly configService: ConfigService,
     private readonly prisma: PrismaService,
+    private readonly signalsService: SignalsService,
   ) {
     const apiId = this.configService.get<string>('TELEGRAM_API_ID');
     const apiHash = this.configService.get<string>('TELEGRAM_API_HASH');
-    const signalChannel = this.configService.get<string>(
-      'TELEGRAM_SIGNAL_CHANNEL',
-    );
-
     if (!apiId || !apiHash) {
       throw new Error('TELEGRAM_API_ID and TELEGRAM_API_HASH are required');
     }
@@ -172,7 +140,34 @@ export class TelegramService {
       throw new NotFoundException('Channel not found');
     }
 
-    const channelIdBigInt = BigInt(channelId);
+    const normalizedChannelId = this.normalizeTelegramChannelId(channelId);
+    const channelIdBigInt = BigInt(normalizedChannelId);
+    const telegramAccount = await this.prisma.telegramAccount.findUniqueOrThrow(
+      {
+        where: { id: telegramAccountId },
+        select: { userId: true },
+      },
+    );
+    const signalChannel = await this.prisma.signalChannel.upsert({
+      where: {
+        telegramAccountId_telegramChannelId: {
+          telegramAccountId,
+          telegramChannelId: normalizedChannelId,
+        },
+      },
+      update: {
+        title: entity.title ?? null,
+        username: entity.username ?? null,
+        isActive: true,
+      },
+      create: {
+        userId: telegramAccount.userId,
+        telegramAccountId,
+        telegramChannelId: normalizedChannelId,
+        title: entity.title ?? null,
+        username: entity.username ?? null,
+      },
+    });
     // تعریف هندلر پیام‌های جدید
     client.addEventHandler(
       async (event) => {
@@ -183,13 +178,24 @@ export class TelegramService {
         if (!message || !message.text) return;
 
         // ۱. فیلتر کردن اولیه پیام‌های غیرسیگنال
-        if (!this.isPotentialTradingSignal(text)) {
+        if (!this.signalsService.isPotentialSignal(text)) {
           console.log('Skipped non-signal message.');
           return;
         }
 
         console.log('✅ Signal detected!');
-        await this.processAndSaveSignal(message);
+        try {
+          await this.signalsService.processTelegramMessage({
+            channelId: signalChannel.id,
+            messageId: message.id,
+            text: message.message ?? text,
+            receivedAt: message.date
+              ? new Date(message.date * 1000)
+              : new Date(),
+          });
+        } catch (error) {
+          console.error('Signal processing failed', error);
+        }
       },
       new NewMessage({ chats: [`${channelIdBigInt}`] }), // <--- این خط حیاتی است
     );
@@ -199,6 +205,30 @@ export class TelegramService {
 
     return { message: `Started listening to ${entity.title}` };
   }
+  async stopSignalChannelListener(telegramAccountId: string) {
+  const client = this.listenerClients.get(telegramAccountId);
+  if (!client) return false;
+
+  // remove the map entry first so a concurrent start can't reuse a dying client
+  this.listenerClients.delete(telegramAccountId);
+
+  try {
+    // remove all event handlers registered on this client
+    for (const [event, callback] of client.listEventHandlers()) {
+      client.removeEventHandler(callback, event);
+    }
+  } catch (error) {
+    console.error('Failed to remove event handlers', error);
+  }
+
+  try {
+    await client.disconnect();
+  } catch (error) {
+    console.error('Failed to disconnect client', error);
+  }
+
+  return true;
+}
 
   async getAccountChannels(telegramAccountId: string) {
     const { client } =
