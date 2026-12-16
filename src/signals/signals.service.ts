@@ -35,7 +35,6 @@ export class SignalsService {
         },
       },
     });
-    console.log(existing);
     if (existing) return { duplicate: true, signalMessageId: existing.id };
 
     const message = await this.prisma.signalMessage.create({
@@ -54,8 +53,13 @@ export class SignalsService {
     });
 
     try {
-      console.log(envelope);
       const signal = this.parser.parse(envelope.text);
+      
+      console.log(
+        'step 2: singal parsed in signal service the parsed signal is: \n',
+        signal,
+      );
+
       await this.prisma.signalMessage.update({
         where: { id: message.id },
         data: {
@@ -89,21 +93,13 @@ export class SignalsService {
           },
         },
       });
-      console.log('signal', signal, 'channel', channel);
-
-      // if (!channel.autoTradeEnabled) {
-      //   return {
-      //     signalMessageId: message.id,
-      //     parsed: signal,
-      //     autoTrade: false,
-      //   };
-      // }
 
       const trade = await this.execution.execute(
         message.id,
         channel.userId,
         signal,
       );
+      
       return {
         signalMessageId: message.id,
         parsed: signal,

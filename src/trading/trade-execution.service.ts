@@ -21,55 +21,39 @@ export class TradeExecutionService {
     userId: string,
     signal: NormalizedSignal,
   ) {
-    // const settings = await this.prisma.botSetting.findUnique({
-    //   where: { userId },
-    // });
-    // if (!settings?.tradeEnabled) {
-    //   throw new Error('Automated trading is disabled');
-    // }
-    const settings = {
-      tradeEnabled: true, // master switch (default is false)
-      defaultLeverage: 5, // used when the signal has no leverage
+    console.log('step 3: Execute Trade service:');
+    const settings = await this.prisma.botSetting.findUnique({
+      where: { userId },
+    });
+    console.log('Get bot setting from DB: \n', settings);
+    if (!settings?.tradeEnabled) {
+      throw new Error('Automated trading is disabled');
+    }
 
-      riskPercent: 1, // risk 1% of equity per trade
-      maxOpenTrades: 3,
-      maxTotalExposurePercent: 50, // total position value <= 50% of equity
-      maxSymbolExposurePercent: 20, // one symbol <= 20% of equity
-      maxEntryDeviationPercent: 0.2, // skip if price is >0.2% from signal entry
-      minRewardRiskRatio: 1.5, // skip if TP1 / SL distance is below 1.5
-      fillTimeoutSeconds: 30,
-      marginType: 'ISOLATED',
-
-      useFixedQuantity: false, // true = ignore risk sizing
-      fixedQuantityUsdt: null, // e.g. 20 when useFixedQuantity is true
-    };
     // const exchangeAccount = await this.prisma.exchangeAccount.findFirst({
     //   where: { userId, exchange: 'TOOBIT', isActive: true },
     //   orderBy: { createdAt: 'asc' },
     // });
-    const exchangeAccount = {
-      id: 'a',
-      apiKey:
-        'IySx70kp6yz08RXySxQmDdy7a4byPq6BoM8WVKCE9Brmr8UmAUR7x2fdsyIfF3XD',
-      apiSecret:
-        '8Uv3VmgB13rArOCiBdBCR2gjlYwSyvIX2IRJMRuUSlV7Tjv0OPqMBy3YHLu0buzM',
-    };
-    if (!exchangeAccount)
-      throw new Error('No active Toobit account is configured');
+
+    // if (!exchangeAccount)
+    //   throw new Error('No active Toobit account is configured');
 
     const credentials = {
-      apiKey: exchangeAccount.apiKey,
-      apiSecret: exchangeAccount.apiSecret,
+      apiKey: process.env.TOOBIT_API_KEY ?? '',
+      apiSecret: process.env.TOOBIT_SECRET ?? '',
     };
     const [market, account] = await Promise.all([
       this.toobit.getMarketSnapshot(signal.symbol),
-      this.toobit.getAccountSnapshot(credentials, signal.symbol),
+      this.toobit.getAccountSnapshot(),
     ]);
-    const leverage = signal.leverage ?? settings.defaultLeverage;
-    if (!Number.isInteger(leverage) || leverage < 1 || leverage > 125) {
-      throw new Error('Leverage must be an integer between 1 and 125');
-    }
-    console.log('heeeey', account.availableBalance, market.price);
+    console.log(
+      'Get market information: ',
+      market,
+      '\n Get account details:\n',
+      account,
+    );
+
+    console.log('Step 4: Calling RiskEngine Func...')
     const decision = this.riskEngine.evaluate({
       signal,
       marketPrice: market.price,
@@ -86,7 +70,7 @@ export class TradeExecutionService {
         maxSymbolExposurePercent: Number(settings.maxSymbolExposurePercent),
         maxEntryDeviationPercent: Number(settings.maxEntryDeviationPercent),
         minRewardRiskRatio: Number(settings.minRewardRiskRatio),
-        defaultLeverage: leverage,
+        defaultLeverage: 1,
         useFixedQuantity: settings.useFixedQuantity,
         fixedQuantityUsdt: settings.fixedQuantityUsdt
           ? Number(settings.fixedQuantityUsdt)
@@ -99,7 +83,6 @@ export class TradeExecutionService {
       data: {
         signalMessage: { connect: { id: signalMessageId } },
         parsedSignal: { connect: { signalMessageId } },
-        exchangeAccount: { connect: { id: exchangeAccount.id } },
         symbol: signal.symbol,
         side: signal.side,
         orderType: 'MARKET',
@@ -247,6 +230,7 @@ export class TradeExecutionService {
         decision,
       };
     } catch (error) {
+      console.log('catch in  execution', decision);
       const message = this.errorMessage(error);
       await this.prisma.$transaction([
         this.prisma.tradeOrder.update({

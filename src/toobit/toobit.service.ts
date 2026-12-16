@@ -16,17 +16,20 @@ import {
 export class ToobitService {
   private readonly http: AxiosInstance;
   private readonly websocketBaseUrl: string;
-
-  constructor(config: ConfigService) {
+  constructor(private readonly configService: ConfigService) {
     this.http = axios.create({
       baseURL:
-        config.get<string>('TOOBIT_API_BASE_URL') ?? 'https://api.toobit.com',
+        this.configService.get<string>('TOOBIT_API_BASE_URL') ??
+        'https://api.toobit.com',
+
       timeout: Number(
-        config.get<string>('TOOBIT_REQUEST_TIMEOUT_MS') ?? 10_000,
+        this.configService.get<string>('TOOBIT_REQUEST_TIMEOUT_MS') ?? 10_000,
       ),
     });
+
     this.websocketBaseUrl =
-      config.get<string>('TOOBIT_USER_WS_URL') ?? 'wss://stream.toobit.com';
+      this.configService.get<string>('TOOBIT_USER_WS_URL') ??
+      'wss://stream.toobit.com';
   }
 
   async getMarketSnapshot(symbol: string): Promise<ToobitMarketSnapshot> {
@@ -36,7 +39,7 @@ export class ToobitService {
       }),
       this.http.get('/api/v1/exchangeInfo'),
     ]);
-    console.log('fffffffff', tickerResponse, exchangeInfoResponse);
+
     const tickerData = this.unwrap(tickerResponse.data);
     const ticker = Array.isArray(tickerData) ? tickerData[0] : tickerData;
     const exchangeInfo = this.unwrap(exchangeInfoResponse.data);
@@ -88,15 +91,18 @@ export class ToobitService {
     };
   }
 
-  async getAccountSnapshot(
-    credentials: ToobitCredentials,
-    symbol: string,
-  ): Promise<ToobitAccountSnapshot> {
+  async getAccountSnapshot(): Promise<ToobitAccountSnapshot> {
+    const credentials: ToobitCredentials = {
+      apiKey: this.configService.get<string>('TOOBIT_API_KEY') ?? '',
+      apiSecret: this.configService.get<string>('TOOBIT_SECRET') ?? '',
+    };
+
     const [account, positions] = await Promise.all([
       this.signedRequest(credentials, 'GET', '/api/v1/futures/balance'),
       this.signedRequest(credentials, 'GET', '/api/v1/futures/positions'),
     ]);
     const balances = this.asArray(this.unwrap(account));
+    // console.log('account', account, 'POsitions', positions);
     const accountData =
       balances.find((balance) => String(balance.coin) === 'USDT') ??
       balances[0];
@@ -121,7 +127,7 @@ export class ToobitService {
             ) * Number(position.markPrice ?? position.lastPrice ?? 0),
         ),
       );
-
+   
     return {
       equity: this.number(
         Number(accountData?.balance) +
@@ -138,7 +144,7 @@ export class ToobitService {
         0,
       ),
       symbolExposure: openPositions
-        .filter((position) => String(position.symbol) === symbol)
+        // .filter((position) => String(position.symbol) === symbol)
         .reduce((total, position) => total + exposure(position), 0),
     };
   }
@@ -418,9 +424,15 @@ export class ToobitService {
 
   private number(value: unknown, field: string): number {
     const parsed = Number(value);
-    if (!Number.isFinite(parsed) || parsed <= 0) {
+
+    if (value === null || value === undefined || value === '') {
+      throw new Error(`Missing Toobit ${field}`);
+    }
+
+    if (!Number.isFinite(parsed)) {
       throw new Error(`Invalid Toobit ${field}`);
     }
+
     return parsed;
   }
 }

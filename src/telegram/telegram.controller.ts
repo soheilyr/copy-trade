@@ -75,7 +75,24 @@ export class TelegramController {
   completeLogin(@Body() dto: CompleteLoginDto) {
     return this.telegramService.completeLogin(dto);
   }
-
+  @Get('accounts')
+  @ApiOperation({
+    summary: 'Get Telegram account profiles',
+    description: 'Return every telegram accounts info saved!',
+  })
+  @ApiOkResponse({
+    description: 'Telegram accounts returned successfully.',
+    type: TelegramMeResponseDto,
+  })
+  @ApiNotFoundResponse({
+    description: 'Not any Telegram account not found in database.',
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Telegram API error or server error.',
+  })
+  getAll() {
+    return this.telegramService.getAll();
+  }
   @Get('accounts/:id/me')
   @ApiOperation({
     summary: 'Get Telegram account profile',
@@ -84,7 +101,7 @@ export class TelegramController {
   })
   @ApiParam({
     name: 'id',
-    type: Number,
+    type: String,
     example: 1,
     description: 'TelegramAccount database ID.',
   })

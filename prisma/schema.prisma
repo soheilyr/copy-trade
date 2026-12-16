@@ -77,8 +77,8 @@ model User {
 
   telegramAccounts TelegramAccount[]
   signalChannels   SignalChannel[]
-  exchangeAccounts ExchangeAccount[]
-  botSettings      BotSetting?
+
+  botSettings BotSetting?
 }
 
 model TelegramAccount {
@@ -181,33 +181,10 @@ model ParsedSignal {
   @@index([side])
 }
 
-model ExchangeAccount {
-  id       String       @id @default(uuid())
-  userId   String
-  exchange ExchangeType @default(TOOBIT)
-
-  label     String?
-  apiKey    String
-  apiSecret String
-
-  isActive  Boolean @default(true)
-  lastError String?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  tradeOrders TradeOrder[]
-
-  @@index([userId])
-}
-
 model TradeOrder {
   id String @id @default(uuid())
 
-  signalMessageId   Int?
-  exchangeAccountId String
+  signalMessageId Int?
 
   symbol    String
   side      TradeSide
@@ -236,16 +213,14 @@ model TradeOrder {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  signalMessage   SignalMessage?  @relation(fields: [signalMessageId], references: [id], onDelete: SetNull)
-  parsedSignalId  String?
-  parsedSignal    ParsedSignal?   @relation(fields: [parsedSignalId], references: [id], onDelete: SetNull)
-  exchangeAccount ExchangeAccount @relation(fields: [exchangeAccountId], references: [id], onDelete: Cascade)
-  events          TradeEvent[]
+  signalMessage  SignalMessage? @relation(fields: [signalMessageId], references: [id], onDelete: SetNull)
+  parsedSignalId String?
+  parsedSignal   ParsedSignal?  @relation(fields: [parsedSignalId], references: [id], onDelete: SetNull)
+  events         TradeEvent[]
 
   @@unique([clientOrderId])
   @@index([symbol])
   @@index([status])
-  @@index([exchangeAccountId])
 }
 
 model TradeEvent {

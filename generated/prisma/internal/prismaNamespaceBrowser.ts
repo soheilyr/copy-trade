@@ -56,7 +56,6 @@ export const ModelName = {
   SignalChannel: 'SignalChannel',
   SignalMessage: 'SignalMessage',
   ParsedSignal: 'ParsedSignal',
-  ExchangeAccount: 'ExchangeAccount',
   TradeOrder: 'TradeOrder',
   TradeEvent: 'TradeEvent',
   BotSetting: 'BotSetting'
@@ -161,26 +160,9 @@ export const ParsedSignalScalarFieldEnum = {
 export type ParsedSignalScalarFieldEnum = (typeof ParsedSignalScalarFieldEnum)[keyof typeof ParsedSignalScalarFieldEnum]
 
 
-export const ExchangeAccountScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  exchange: 'exchange',
-  label: 'label',
-  apiKey: 'apiKey',
-  apiSecret: 'apiSecret',
-  isActive: 'isActive',
-  lastError: 'lastError',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ExchangeAccountScalarFieldEnum = (typeof ExchangeAccountScalarFieldEnum)[keyof typeof ExchangeAccountScalarFieldEnum]
-
-
 export const TradeOrderScalarFieldEnum = {
   id: 'id',
   signalMessageId: 'signalMessageId',
-  exchangeAccountId: 'exchangeAccountId',
   symbol: 'symbol',
   side: 'side',
   orderType: 'orderType',

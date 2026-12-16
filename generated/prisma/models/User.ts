@@ -184,7 +184,6 @@ export type UserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   telegramAccounts?: Prisma.TelegramAccountListRelationFilter
   signalChannels?: Prisma.SignalChannelListRelationFilter
-  exchangeAccounts?: Prisma.ExchangeAccountListRelationFilter
   botSettings?: Prisma.XOR<Prisma.BotSettingNullableScalarRelationFilter, Prisma.BotSettingWhereInput> | null
 }
 
@@ -196,7 +195,6 @@ export type UserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   telegramAccounts?: Prisma.TelegramAccountOrderByRelationAggregateInput
   signalChannels?: Prisma.SignalChannelOrderByRelationAggregateInput
-  exchangeAccounts?: Prisma.ExchangeAccountOrderByRelationAggregateInput
   botSettings?: Prisma.BotSettingOrderByWithRelationInput
 }
 
@@ -211,7 +209,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   telegramAccounts?: Prisma.TelegramAccountListRelationFilter
   signalChannels?: Prisma.SignalChannelListRelationFilter
-  exchangeAccounts?: Prisma.ExchangeAccountListRelationFilter
   botSettings?: Prisma.XOR<Prisma.BotSettingNullableScalarRelationFilter, Prisma.BotSettingWhereInput> | null
 }, "id" | "email">
 
@@ -245,7 +242,6 @@ export type UserCreateInput = {
   updatedAt?: Date | string
   telegramAccounts?: Prisma.TelegramAccountCreateNestedManyWithoutUserInput
   signalChannels?: Prisma.SignalChannelCreateNestedManyWithoutUserInput
-  exchangeAccounts?: Prisma.ExchangeAccountCreateNestedManyWithoutUserInput
   botSettings?: Prisma.BotSettingCreateNestedOneWithoutUserInput
 }
 
@@ -257,7 +253,6 @@ export type UserUncheckedCreateInput = {
   updatedAt?: Date | string
   telegramAccounts?: Prisma.TelegramAccountUncheckedCreateNestedManyWithoutUserInput
   signalChannels?: Prisma.SignalChannelUncheckedCreateNestedManyWithoutUserInput
-  exchangeAccounts?: Prisma.ExchangeAccountUncheckedCreateNestedManyWithoutUserInput
   botSettings?: Prisma.BotSettingUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -269,7 +264,6 @@ export type UserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   telegramAccounts?: Prisma.TelegramAccountUpdateManyWithoutUserNestedInput
   signalChannels?: Prisma.SignalChannelUpdateManyWithoutUserNestedInput
-  exchangeAccounts?: Prisma.ExchangeAccountUpdateManyWithoutUserNestedInput
   botSettings?: Prisma.BotSettingUpdateOneWithoutUserNestedInput
 }
 
@@ -281,7 +275,6 @@ export type UserUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   telegramAccounts?: Prisma.TelegramAccountUncheckedUpdateManyWithoutUserNestedInput
   signalChannels?: Prisma.SignalChannelUncheckedUpdateManyWithoutUserNestedInput
-  exchangeAccounts?: Prisma.ExchangeAccountUncheckedUpdateManyWithoutUserNestedInput
   botSettings?: Prisma.BotSettingUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -374,20 +367,6 @@ export type UserUpdateOneRequiredWithoutSignalChannelsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSignalChannelsInput, Prisma.UserUpdateWithoutSignalChannelsInput>, Prisma.UserUncheckedUpdateWithoutSignalChannelsInput>
 }
 
-export type UserCreateNestedOneWithoutExchangeAccountsInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutExchangeAccountsInput, Prisma.UserUncheckedCreateWithoutExchangeAccountsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExchangeAccountsInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutExchangeAccountsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutExchangeAccountsInput, Prisma.UserUncheckedCreateWithoutExchangeAccountsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExchangeAccountsInput
-  upsert?: Prisma.UserUpsertWithoutExchangeAccountsInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutExchangeAccountsInput, Prisma.UserUpdateWithoutExchangeAccountsInput>, Prisma.UserUncheckedUpdateWithoutExchangeAccountsInput>
-}
-
 export type UserCreateNestedOneWithoutBotSettingsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutBotSettingsInput, Prisma.UserUncheckedCreateWithoutBotSettingsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutBotSettingsInput
@@ -409,7 +388,6 @@ export type UserCreateWithoutTelegramAccountsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   signalChannels?: Prisma.SignalChannelCreateNestedManyWithoutUserInput
-  exchangeAccounts?: Prisma.ExchangeAccountCreateNestedManyWithoutUserInput
   botSettings?: Prisma.BotSettingCreateNestedOneWithoutUserInput
 }
 
@@ -420,7 +398,6 @@ export type UserUncheckedCreateWithoutTelegramAccountsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   signalChannels?: Prisma.SignalChannelUncheckedCreateNestedManyWithoutUserInput
-  exchangeAccounts?: Prisma.ExchangeAccountUncheckedCreateNestedManyWithoutUserInput
   botSettings?: Prisma.BotSettingUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -447,7 +424,6 @@ export type UserUpdateWithoutTelegramAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   signalChannels?: Prisma.SignalChannelUpdateManyWithoutUserNestedInput
-  exchangeAccounts?: Prisma.ExchangeAccountUpdateManyWithoutUserNestedInput
   botSettings?: Prisma.BotSettingUpdateOneWithoutUserNestedInput
 }
 
@@ -458,7 +434,6 @@ export type UserUncheckedUpdateWithoutTelegramAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   signalChannels?: Prisma.SignalChannelUncheckedUpdateManyWithoutUserNestedInput
-  exchangeAccounts?: Prisma.ExchangeAccountUncheckedUpdateManyWithoutUserNestedInput
   botSettings?: Prisma.BotSettingUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -469,7 +444,6 @@ export type UserCreateWithoutSignalChannelsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   telegramAccounts?: Prisma.TelegramAccountCreateNestedManyWithoutUserInput
-  exchangeAccounts?: Prisma.ExchangeAccountCreateNestedManyWithoutUserInput
   botSettings?: Prisma.BotSettingCreateNestedOneWithoutUserInput
 }
 
@@ -480,7 +454,6 @@ export type UserUncheckedCreateWithoutSignalChannelsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   telegramAccounts?: Prisma.TelegramAccountUncheckedCreateNestedManyWithoutUserInput
-  exchangeAccounts?: Prisma.ExchangeAccountUncheckedCreateNestedManyWithoutUserInput
   botSettings?: Prisma.BotSettingUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -507,7 +480,6 @@ export type UserUpdateWithoutSignalChannelsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   telegramAccounts?: Prisma.TelegramAccountUpdateManyWithoutUserNestedInput
-  exchangeAccounts?: Prisma.ExchangeAccountUpdateManyWithoutUserNestedInput
   botSettings?: Prisma.BotSettingUpdateOneWithoutUserNestedInput
 }
 
@@ -518,67 +490,6 @@ export type UserUncheckedUpdateWithoutSignalChannelsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   telegramAccounts?: Prisma.TelegramAccountUncheckedUpdateManyWithoutUserNestedInput
-  exchangeAccounts?: Prisma.ExchangeAccountUncheckedUpdateManyWithoutUserNestedInput
-  botSettings?: Prisma.BotSettingUncheckedUpdateOneWithoutUserNestedInput
-}
-
-export type UserCreateWithoutExchangeAccountsInput = {
-  id?: string
-  email: string
-  password: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  telegramAccounts?: Prisma.TelegramAccountCreateNestedManyWithoutUserInput
-  signalChannels?: Prisma.SignalChannelCreateNestedManyWithoutUserInput
-  botSettings?: Prisma.BotSettingCreateNestedOneWithoutUserInput
-}
-
-export type UserUncheckedCreateWithoutExchangeAccountsInput = {
-  id?: string
-  email: string
-  password: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  telegramAccounts?: Prisma.TelegramAccountUncheckedCreateNestedManyWithoutUserInput
-  signalChannels?: Prisma.SignalChannelUncheckedCreateNestedManyWithoutUserInput
-  botSettings?: Prisma.BotSettingUncheckedCreateNestedOneWithoutUserInput
-}
-
-export type UserCreateOrConnectWithoutExchangeAccountsInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutExchangeAccountsInput, Prisma.UserUncheckedCreateWithoutExchangeAccountsInput>
-}
-
-export type UserUpsertWithoutExchangeAccountsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutExchangeAccountsInput, Prisma.UserUncheckedUpdateWithoutExchangeAccountsInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutExchangeAccountsInput, Prisma.UserUncheckedCreateWithoutExchangeAccountsInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutExchangeAccountsInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutExchangeAccountsInput, Prisma.UserUncheckedUpdateWithoutExchangeAccountsInput>
-}
-
-export type UserUpdateWithoutExchangeAccountsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  telegramAccounts?: Prisma.TelegramAccountUpdateManyWithoutUserNestedInput
-  signalChannels?: Prisma.SignalChannelUpdateManyWithoutUserNestedInput
-  botSettings?: Prisma.BotSettingUpdateOneWithoutUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutExchangeAccountsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  telegramAccounts?: Prisma.TelegramAccountUncheckedUpdateManyWithoutUserNestedInput
-  signalChannels?: Prisma.SignalChannelUncheckedUpdateManyWithoutUserNestedInput
   botSettings?: Prisma.BotSettingUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -590,7 +501,6 @@ export type UserCreateWithoutBotSettingsInput = {
   updatedAt?: Date | string
   telegramAccounts?: Prisma.TelegramAccountCreateNestedManyWithoutUserInput
   signalChannels?: Prisma.SignalChannelCreateNestedManyWithoutUserInput
-  exchangeAccounts?: Prisma.ExchangeAccountCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBotSettingsInput = {
@@ -601,7 +511,6 @@ export type UserUncheckedCreateWithoutBotSettingsInput = {
   updatedAt?: Date | string
   telegramAccounts?: Prisma.TelegramAccountUncheckedCreateNestedManyWithoutUserInput
   signalChannels?: Prisma.SignalChannelUncheckedCreateNestedManyWithoutUserInput
-  exchangeAccounts?: Prisma.ExchangeAccountUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBotSettingsInput = {
@@ -628,7 +537,6 @@ export type UserUpdateWithoutBotSettingsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   telegramAccounts?: Prisma.TelegramAccountUpdateManyWithoutUserNestedInput
   signalChannels?: Prisma.SignalChannelUpdateManyWithoutUserNestedInput
-  exchangeAccounts?: Prisma.ExchangeAccountUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBotSettingsInput = {
@@ -639,7 +547,6 @@ export type UserUncheckedUpdateWithoutBotSettingsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   telegramAccounts?: Prisma.TelegramAccountUncheckedUpdateManyWithoutUserNestedInput
   signalChannels?: Prisma.SignalChannelUncheckedUpdateManyWithoutUserNestedInput
-  exchangeAccounts?: Prisma.ExchangeAccountUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -650,13 +557,11 @@ export type UserUncheckedUpdateWithoutBotSettingsInput = {
 export type UserCountOutputType = {
   telegramAccounts: number
   signalChannels: number
-  exchangeAccounts: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   telegramAccounts?: boolean | UserCountOutputTypeCountTelegramAccountsArgs
   signalChannels?: boolean | UserCountOutputTypeCountSignalChannelsArgs
-  exchangeAccounts?: boolean | UserCountOutputTypeCountExchangeAccountsArgs
 }
 
 /**
@@ -683,13 +588,6 @@ export type UserCountOutputTypeCountSignalChannelsArgs<ExtArgs extends runtime.T
   where?: Prisma.SignalChannelWhereInput
 }
 
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountExchangeAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ExchangeAccountWhereInput
-}
-
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -699,7 +597,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   telegramAccounts?: boolean | Prisma.User$telegramAccountsArgs<ExtArgs>
   signalChannels?: boolean | Prisma.User$signalChannelsArgs<ExtArgs>
-  exchangeAccounts?: boolean | Prisma.User$exchangeAccountsArgs<ExtArgs>
   botSettings?: boolean | Prisma.User$botSettingsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
@@ -732,7 +629,6 @@ export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   telegramAccounts?: boolean | Prisma.User$telegramAccountsArgs<ExtArgs>
   signalChannels?: boolean | Prisma.User$signalChannelsArgs<ExtArgs>
-  exchangeAccounts?: boolean | Prisma.User$exchangeAccountsArgs<ExtArgs>
   botSettings?: boolean | Prisma.User$botSettingsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -744,7 +640,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     telegramAccounts: Prisma.$TelegramAccountPayload<ExtArgs>[]
     signalChannels: Prisma.$SignalChannelPayload<ExtArgs>[]
-    exchangeAccounts: Prisma.$ExchangeAccountPayload<ExtArgs>[]
     botSettings: Prisma.$BotSettingPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1149,7 +1044,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   telegramAccounts<T extends Prisma.User$telegramAccountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$telegramAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TelegramAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   signalChannels<T extends Prisma.User$signalChannelsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$signalChannelsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SignalChannelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  exchangeAccounts<T extends Prisma.User$exchangeAccountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$exchangeAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExchangeAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   botSettings<T extends Prisma.User$botSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$botSettingsArgs<ExtArgs>>): Prisma.Prisma__BotSettingClient<runtime.Types.Result.GetResult<Prisma.$BotSettingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1623,30 +1517,6 @@ export type User$signalChannelsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.SignalChannelScalarFieldEnum | Prisma.SignalChannelScalarFieldEnum[]
-}
-
-/**
- * User.exchangeAccounts
- */
-export type User$exchangeAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ExchangeAccount
-   */
-  select?: Prisma.ExchangeAccountSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ExchangeAccount
-   */
-  omit?: Prisma.ExchangeAccountOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ExchangeAccountInclude<ExtArgs> | null
-  where?: Prisma.ExchangeAccountWhereInput
-  orderBy?: Prisma.ExchangeAccountOrderByWithRelationInput | Prisma.ExchangeAccountOrderByWithRelationInput[]
-  cursor?: Prisma.ExchangeAccountWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ExchangeAccountScalarFieldEnum | Prisma.ExchangeAccountScalarFieldEnum[]
 }
 
 /**

@@ -350,23 +350,6 @@ export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
 }
 
-export type EnumExchangeTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.ExchangeType | Prisma.EnumExchangeTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.ExchangeType[] | Prisma.ListEnumExchangeTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ExchangeType[] | Prisma.ListEnumExchangeTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumExchangeTypeFilter<$PrismaModel> | $Enums.ExchangeType
-}
-
-export type EnumExchangeTypeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.ExchangeType | Prisma.EnumExchangeTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.ExchangeType[] | Prisma.ListEnumExchangeTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ExchangeType[] | Prisma.ListEnumExchangeTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumExchangeTypeWithAggregatesFilter<$PrismaModel> | $Enums.ExchangeType
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumExchangeTypeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumExchangeTypeFilter<$PrismaModel>
-}
-
 export type EnumTradeOrderStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.TradeOrderStatus | Prisma.EnumTradeOrderStatusFieldRefInput<$PrismaModel>
   in?: $Enums.TradeOrderStatus[] | Prisma.ListEnumTradeOrderStatusFieldRefInput<$PrismaModel>
@@ -762,23 +745,6 @@ export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedFloatNullableFilter<$PrismaModel>
   _min?: Prisma.NestedFloatNullableFilter<$PrismaModel>
   _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
-}
-
-export type NestedEnumExchangeTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.ExchangeType | Prisma.EnumExchangeTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.ExchangeType[] | Prisma.ListEnumExchangeTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ExchangeType[] | Prisma.ListEnumExchangeTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumExchangeTypeFilter<$PrismaModel> | $Enums.ExchangeType
-}
-
-export type NestedEnumExchangeTypeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.ExchangeType | Prisma.EnumExchangeTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.ExchangeType[] | Prisma.ListEnumExchangeTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ExchangeType[] | Prisma.ListEnumExchangeTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumExchangeTypeWithAggregatesFilter<$PrismaModel> | $Enums.ExchangeType
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumExchangeTypeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumExchangeTypeFilter<$PrismaModel>
 }
 
 export type NestedEnumTradeOrderStatusFilter<$PrismaModel = never> = {

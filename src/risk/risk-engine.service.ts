@@ -5,8 +5,56 @@ export class RiskRejectedError extends Error {}
 
 @Injectable()
 export class RiskEngineService {
+  private calculateLeverage(params: {
+    preferredLeverage: number;
+    notionalValue: number;
+    availableBalance: number;
+    stopDistance: number;
+    entryPrice: number;
+    exchangeMaxLeverage?: number;
+  }): number {
+    const MAINTENANCE_MARGIN_RATE = 0.005; // use your exchange's value for the symbol
+    const LIQUIDATION_BUFFER = 0.005; // room for fees, slippage, mark price gaps
+    const USABLE_BALANCE_RATIO = 0.95; // keep some balance free for fees
+
+    this.assertPositive(params.availableBalance, 'Available balance');
+    this.assertPositive(params.preferredLeverage, 'Leverage');
+
+    const stopRatio = params.stopDistance / params.entryPrice;
+
+    // Highest leverage that keeps liquidation beyond the stop loss
+    const maxSafeLeverage = Math.min(
+      Math.floor(
+        1 / (stopRatio + MAINTENANCE_MARGIN_RATE + LIQUIDATION_BUFFER),
+      ),
+      params.exchangeMaxLeverage ?? Number.POSITIVE_INFINITY,
+    );
+
+    // Lowest leverage that lets the margin fit in the balance
+    const minRequiredLeverage = Math.max(
+      1,
+      Math.ceil(
+        params.notionalValue / (params.availableBalance * USABLE_BALANCE_RATIO),
+      ),
+    );
+
+    if (minRequiredLeverage > maxSafeLeverage) {
+      throw new RiskRejectedError(
+        'No leverage fits the available margin while keeping liquidation beyond the stop loss',
+      );
+    }
+
+    // Use the preferred value, moved into the safe range if needed
+    return Math.min(
+      Math.max(Math.floor(params.preferredLeverage), minRequiredLeverage),
+      maxSafeLeverage,
+    );
+  }
   evaluate(context: RiskContext): RiskDecision {
     const { signal, settings, symbolRules } = context;
+    console.log('here in risk engine');
+    console.log('context', context);
+
     this.assertPositive(context.equity, 'Account equity');
     this.assertPositive(context.availableBalance, 'Available balance');
     this.assertPositive(context.marketPrice, 'Market price');
@@ -62,9 +110,9 @@ export class RiskEngineService {
         'Calculated notional is below exchange minimum',
       );
     }
-    if (notionalValue / settings.defaultLeverage > context.availableBalance) {
-      throw new RiskRejectedError('Insufficient available margin');
-    }
+    // if (notionalValue / settings.defaultLeverage > context.availableBalance) {
+    //   throw new RiskRejectedError('Insufficient available margin');
+    // }
 
     const totalExposureLimit =
       context.equity * (settings.maxTotalExposurePercent / 100);
@@ -77,11 +125,20 @@ export class RiskEngineService {
       throw new RiskRejectedError('Maximum symbol exposure would be exceeded');
     }
 
+    const leverage = this.calculateLeverage({
+      preferredLeverage: signal.leverage ?? settings.defaultLeverage,
+      notionalValue,
+      availableBalance: context.availableBalance,
+      stopDistance,
+      entryPrice,
+      exchangeMaxLeverage: 50, // add this field to your symbol rules
+    });
+
     return {
       quantity,
       entryPrice,
       takeProfit,
-      leverage: signal.leverage ?? settings.defaultLeverage,
+      leverage,
       riskAmount,
       notionalValue,
       rewardRiskRatio,

@@ -389,7 +389,6 @@ export const ModelName = {
   SignalChannel: 'SignalChannel',
   SignalMessage: 'SignalMessage',
   ParsedSignal: 'ParsedSignal',
-  ExchangeAccount: 'ExchangeAccount',
   TradeOrder: 'TradeOrder',
   TradeEvent: 'TradeEvent',
   BotSetting: 'BotSetting'
@@ -408,7 +407,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "telegramAccount" | "signalChannel" | "signalMessage" | "parsedSignal" | "exchangeAccount" | "tradeOrder" | "tradeEvent" | "botSetting"
+    modelProps: "user" | "telegramAccount" | "signalChannel" | "signalMessage" | "parsedSignal" | "tradeOrder" | "tradeEvent" | "botSetting"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -782,80 +781,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    ExchangeAccount: {
-      payload: Prisma.$ExchangeAccountPayload<ExtArgs>
-      fields: Prisma.ExchangeAccountFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.ExchangeAccountFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExchangeAccountPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.ExchangeAccountFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExchangeAccountPayload>
-        }
-        findFirst: {
-          args: Prisma.ExchangeAccountFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExchangeAccountPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.ExchangeAccountFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExchangeAccountPayload>
-        }
-        findMany: {
-          args: Prisma.ExchangeAccountFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExchangeAccountPayload>[]
-        }
-        create: {
-          args: Prisma.ExchangeAccountCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExchangeAccountPayload>
-        }
-        createMany: {
-          args: Prisma.ExchangeAccountCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.ExchangeAccountCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExchangeAccountPayload>[]
-        }
-        delete: {
-          args: Prisma.ExchangeAccountDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExchangeAccountPayload>
-        }
-        update: {
-          args: Prisma.ExchangeAccountUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExchangeAccountPayload>
-        }
-        deleteMany: {
-          args: Prisma.ExchangeAccountDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.ExchangeAccountUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ExchangeAccountUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExchangeAccountPayload>[]
-        }
-        upsert: {
-          args: Prisma.ExchangeAccountUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExchangeAccountPayload>
-        }
-        aggregate: {
-          args: Prisma.ExchangeAccountAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateExchangeAccount>
-        }
-        groupBy: {
-          args: Prisma.ExchangeAccountGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ExchangeAccountGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.ExchangeAccountCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ExchangeAccountCountAggregateOutputType> | number
-        }
-      }
-    }
     TradeOrder: {
       payload: Prisma.$TradeOrderPayload<ExtArgs>
       fields: Prisma.TradeOrderFieldRefs
@@ -1200,26 +1125,9 @@ export const ParsedSignalScalarFieldEnum = {
 export type ParsedSignalScalarFieldEnum = (typeof ParsedSignalScalarFieldEnum)[keyof typeof ParsedSignalScalarFieldEnum]
 
 
-export const ExchangeAccountScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  exchange: 'exchange',
-  label: 'label',
-  apiKey: 'apiKey',
-  apiSecret: 'apiSecret',
-  isActive: 'isActive',
-  lastError: 'lastError',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ExchangeAccountScalarFieldEnum = (typeof ExchangeAccountScalarFieldEnum)[keyof typeof ExchangeAccountScalarFieldEnum]
-
-
 export const TradeOrderScalarFieldEnum = {
   id: 'id',
   signalMessageId: 'signalMessageId',
-  exchangeAccountId: 'exchangeAccountId',
   symbol: 'symbol',
   side: 'side',
   orderType: 'orderType',
@@ -1476,20 +1384,6 @@ export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMode
 
 
 /**
- * Reference to a field of type 'ExchangeType'
- */
-export type EnumExchangeTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExchangeType'>
-    
-
-
-/**
- * Reference to a field of type 'ExchangeType[]'
- */
-export type ListEnumExchangeTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExchangeType[]'>
-    
-
-
-/**
  * Reference to a field of type 'TradeOrderStatus'
  */
 export type EnumTradeOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TradeOrderStatus'>
@@ -1631,7 +1525,6 @@ export type GlobalOmitConfig = {
   signalChannel?: Prisma.SignalChannelOmit
   signalMessage?: Prisma.SignalMessageOmit
   parsedSignal?: Prisma.ParsedSignalOmit
-  exchangeAccount?: Prisma.ExchangeAccountOmit
   tradeOrder?: Prisma.TradeOrderOmit
   tradeEvent?: Prisma.TradeEventOmit
   botSetting?: Prisma.BotSettingOmit

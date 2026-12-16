@@ -43,11 +43,6 @@ export type SignalMessage = Prisma.SignalMessageModel
  */
 export type ParsedSignal = Prisma.ParsedSignalModel
 /**
- * Model ExchangeAccount
- * 
- */
-export type ExchangeAccount = Prisma.ExchangeAccountModel
-/**
  * Model TradeOrder
  * 
  */

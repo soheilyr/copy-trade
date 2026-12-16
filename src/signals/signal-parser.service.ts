@@ -35,13 +35,13 @@ export class SignalParserService {
       this.capture(text, /(?:\bsl\b|stop\s*loss)\s*:\s*\$?\s*([\d.,]+)/i),
       'stop loss',
     );
-    const leverageMatch = text.match(/(?:leverage|lev)\s*:\s*(\d{1,3})\s*x?/i);
     const entryRange = text.match(
-      /(?:entry(?:\s*(?:zone|price|market))?)\s*:\s*\$?\s*([\d.,]+)\s*(?:-|–|to)\s*\$?\s*([\d.,]+)/i,
+      /(?:entry(?:\s*(?:zone|price|market|limit))?)\s*:\s*\$?\s*([\d.,]+)\s*(?:-|–|to)\s*\$?\s*([\d.,]+)/i,
     );
     const singleEntry = text.match(
-      /(?:entry(?:\s*(?:price|market))?)\s*:\s*(?:market|\$?\s*([\d.,]+))/i,
+      /(?:entry(?:\s*(?:price|market|limit))?)\s*:\s*(?:market|\$?\s*([\d.,]+))/i,
     );
+    console.log('here');
     const takeProfits = [
       ...text.matchAll(
         /(?:\btp\s*\d*|take\s*profit\s*\d*)\s*:\s*\$?\s*([\d.,]+)/gi,
@@ -62,7 +62,6 @@ export class SignalParserService {
       orderType: singleEntry?.[1] ? 'LIMIT' : 'MARKET',
       stopLoss,
       takeProfits,
-      leverage: leverageMatch ? Number(leverageMatch[1]) : undefined,
       parserVersion: this.version,
     };
 

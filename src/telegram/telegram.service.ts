@@ -206,29 +206,29 @@ export class TelegramService {
     return { message: `Started listening to ${entity.title}` };
   }
   async stopSignalChannelListener(telegramAccountId: string) {
-  const client = this.listenerClients.get(telegramAccountId);
-  if (!client) return false;
+    const client = this.listenerClients.get(telegramAccountId);
+    if (!client) return false;
 
-  // remove the map entry first so a concurrent start can't reuse a dying client
-  this.listenerClients.delete(telegramAccountId);
+    // remove the map entry first so a concurrent start can't reuse a dying client
+    this.listenerClients.delete(telegramAccountId);
 
-  try {
-    // remove all event handlers registered on this client
-    for (const [event, callback] of client.listEventHandlers()) {
-      client.removeEventHandler(callback, event);
+    try {
+      // remove all event handlers registered on this client
+      for (const [event, callback] of client.listEventHandlers()) {
+        client.removeEventHandler(callback, event);
+      }
+    } catch (error) {
+      console.error('Failed to remove event handlers', error);
     }
-  } catch (error) {
-    console.error('Failed to remove event handlers', error);
-  }
 
-  try {
-    await client.disconnect();
-  } catch (error) {
-    console.error('Failed to disconnect client', error);
-  }
+    try {
+      await client.disconnect();
+    } catch (error) {
+      console.error('Failed to disconnect client', error);
+    }
 
-  return true;
-}
+    return true;
+  }
 
   async getAccountChannels(telegramAccountId: string) {
     const { client } =
@@ -339,9 +339,7 @@ export class TelegramService {
         throw error;
       }
     }
-    console.log('client', client);
     const sessionString = client.session.save() as unknown as string;
-    console.log('sessionString', sessionString);
     const telegramAccount = await this.prisma.telegramAccount.upsert({
       where: {
         phoneNumber,
@@ -374,7 +372,11 @@ export class TelegramService {
       status: telegramAccount.status,
     };
   }
+  async getAll() {
+    const telegramAccount = await this.prisma.telegramAccount.findMany();
 
+    return telegramAccount;
+  }
   async getMe(telegramAccountId: string) {
     const telegramAccount = await this.prisma.telegramAccount.findUnique({
       where: {
