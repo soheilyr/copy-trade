@@ -17,13 +17,11 @@ export class UsersService {
 
     return this.prisma.user.create({
       data: {
-        name: dto.name,
         email: dto.email,
         password: dto.password,
       },
       select: {
         id: true,
-        name: true,
         email: true,
         createdAt: true,
       },
