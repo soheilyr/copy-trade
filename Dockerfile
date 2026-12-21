@@ -20,7 +20,12 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
+RUN apk add --no-cache openssl
+
+# Generate Prisma Client
 RUN npx prisma generate
+
+# Build NestJS
 RUN npm run build
 
 # =========================
@@ -45,12 +50,21 @@ ENV NODE_ENV=production
 
 RUN apk add --no-cache openssl
 
+# Production dependencies, including Prisma CLI
 COPY --from=prod-deps /app/node_modules ./node_modules
-COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
-COPY --from=builder /app/node_modules/@prisma ./node_modules/@prisma
 
+# NestJS build
 COPY --from=builder /app/dist ./dist
+
+# Prisma generated client
+COPY --from=builder /app/generated ./generated
+
+# Prisma schema and migrations
 COPY --from=builder /app/prisma ./prisma
+
+# Prisma 7 configuration
+COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
+
 COPY package.json ./
 
 RUN chown -R node:node /app

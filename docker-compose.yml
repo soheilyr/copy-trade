@@ -1,4 +1,3 @@
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -36,7 +35,7 @@ services:
 
     environment:
       NODE_ENV: production
-      PORT: 3000
+      PORT: 3009
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
 
     depends_on:
@@ -45,10 +44,10 @@ services:
 
     command: >
       sh -c "npx prisma migrate deploy &&
-             node dist/main.js"
+         node dist/src/main.js"
 
     ports:
-      - "127.0.0.1:3000:3000"
+      - '127.0.0.1:3000:3009'
 
     networks:
       - trading_network
