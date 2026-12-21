@@ -39,9 +39,9 @@ export class SignalParserService {
       /(?:entry(?:\s*(?:zone|price|market|limit))?)\s*:\s*\$?\s*([\d.,]+)\s*(?:-|–|to)\s*\$?\s*([\d.,]+)/i,
     );
     const singleEntry = text.match(
-      /(?:entry(?:\s*(?:price|market|limit))?)\s*:\s*(?:market|\$?\s*([\d.,]+))/i,
+      /(?:entry(?:\s*(?:price|limit))?)\s*:\s*(?:market|\$?\s*([\d.,]+))/i,
     );
-    console.log('here');
+    
     const takeProfits = [
       ...text.matchAll(
         /(?:\btp\s*\d*|take\s*profit\s*\d*)\s*:\s*\$?\s*([\d.,]+)/gi,

@@ -36,7 +36,7 @@ export class SignalsService {
       },
     });
     if (existing) return { duplicate: true, signalMessageId: existing.id };
-
+    this.notifier.notify('New signal Detected!');
     const message = await this.prisma.signalMessage.create({
       data: {
         signalChannelId: channel.id,
@@ -54,11 +54,6 @@ export class SignalsService {
 
     try {
       const signal = this.parser.parse(envelope.text);
-      
-      console.log(
-        'step 2: singal parsed in signal service the parsed signal is: \n',
-        signal,
-      );
 
       await this.prisma.signalMessage.update({
         where: { id: message.id },
@@ -99,7 +94,7 @@ export class SignalsService {
         channel.userId,
         signal,
       );
-      
+
       return {
         signalMessageId: message.id,
         parsed: signal,

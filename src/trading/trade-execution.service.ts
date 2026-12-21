@@ -4,7 +4,7 @@ import { RiskEngineService } from '../risk/risk-engine.service';
 import { NormalizedSignal } from '../signals/signal.types';
 import { ToobitService } from '../toobit/toobit.service';
 import { AdminNotifierService } from '../notifications/admin-notifier.service';
-
+import { NotificationFormatter } from '../notifications/notification-formatter';
 @Injectable()
 export class TradeExecutionService {
   private readonly logger = new Logger(TradeExecutionService.name);
@@ -21,11 +21,10 @@ export class TradeExecutionService {
     userId: string,
     signal: NormalizedSignal,
   ) {
-    console.log('step 3: Execute Trade service:');
     const settings = await this.prisma.botSetting.findUnique({
       where: { userId },
     });
-    console.log('Get bot setting from DB: \n', settings);
+
     if (!settings?.tradeEnabled) {
       throw new Error('Automated trading is disabled');
     }
@@ -46,14 +45,8 @@ export class TradeExecutionService {
       this.toobit.getMarketSnapshot(signal.symbol),
       this.toobit.getAccountSnapshot(),
     ]);
-    console.log(
-      'Get market information: ',
-      market,
-      '\n Get account details:\n',
-      account,
-    );
 
-    console.log('Step 4: Calling RiskEngine Func...')
+    console.log('Step 4: Calling RiskEngine Func...');
     const decision = this.riskEngine.evaluate({
       signal,
       marketPrice: market.price,
@@ -77,7 +70,8 @@ export class TradeExecutionService {
           : undefined,
       },
     });
-    console.log('decision', decision);
+    console.log('decision', decision, 'signal', signal);
+
     const clientOrderId = `ct_${signalMessageId}_${Date.now()}`;
     const tradeOrder = await this.prisma.tradeOrder.create({
       data: {
@@ -85,7 +79,7 @@ export class TradeExecutionService {
         parsedSignal: { connect: { signalMessageId } },
         symbol: signal.symbol,
         side: signal.side,
-        orderType: 'MARKET',
+        orderType: signal.orderType,
         quantity: decision.quantity,
         price: decision.entryPrice,
         stopLoss: signal.stopLoss,
@@ -130,7 +124,10 @@ export class TradeExecutionService {
         quantity: decision.quantity,
         clientOrderId,
         stopLoss: signal.stopLoss,
+        entryPrice:
+          signal.orderType === 'LIMIT' ? decision.entryPrice : undefined,
         takeProfit: decision.takeProfit,
+        orderType: signal.orderType === 'LIMIT' ? 'Input' : 'Market',
       });
       await this.prisma.$transaction([
         this.prisma.tradeOrder.update({
@@ -222,7 +219,21 @@ export class TradeExecutionService {
       await this.notify(
         signalMessageId,
         tradeOrder.id,
-        `✅ Protected ${signal.side} ${signal.symbol}\nQuantity: ${fill.executedQuantity}\nFill: ${fill.averagePrice}\nSL: ${signal.stopLoss}\nTP: ${decision.takeProfit}`,
+        NotificationFormatter.tradeExecuted({
+          tradeOrderId: tradeOrder.id,
+          exchangeOrderId: placed.orderId,
+          signalMessageId,
+          symbol: signal.symbol,
+          side: signal.side,
+          orderType: signal.orderType,
+          quantity: fill.executedQuantity,
+          entryPrice: fill.averagePrice,
+          leverage: decision.leverage,
+          notionalValue: fill.executedQuantity * fill.averagePrice,
+          riskAmount: decision.riskAmount,
+          stopLoss: signal.stopLoss,
+          takeProfit: decision.takeProfit,
+        }),
       );
       return {
         tradeOrderId: tradeOrder.id,

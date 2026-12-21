@@ -13,15 +13,31 @@ export class AdminNotifierService {
     const chatId = this.config.get<string>('TELEGRAM_ADMIN_CHAT_ID');
 
     if (!token || !chatId) {
-      this.logger.warn(`Admin notification not configured: ${message}`);
+      this.logger.warn('Admin notification not configured');
       return false;
     }
 
-    await axios.post(
-      `https://api.telegram.org/bot${token}/sendMessage`,
-      { chat_id: chatId, text: message },
-      { timeout: 10_000 },
-    );
-    return true;
+    try {
+      await axios.post(
+        `https://api.telegram.org/bot${token}/sendMessage`,
+        {
+          chat_id: chatId,
+          text: message,
+        },
+        { timeout: 10_000 },
+      );
+
+      return true;
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        this.logger.error(
+          `Telegram API error: ${JSON.stringify(error.response?.data)}`,
+        );
+      } else {
+        this.logger.error(error);
+      }
+
+      return false;
+    }
   }
 }

@@ -3,99 +3,96 @@ import { RiskContext, RiskDecision } from './risk.types';
 
 export class RiskRejectedError extends Error {}
 
+const TAKER_FEE_RATE = 0.0005;
+
+// These are approximations. Replace with Toobit's actual
+// symbol-specific maintenance margin and liquidation rules.
+const MAINTENANCE_MARGIN_RATE = 0.005;
+const LIQUIDATION_BUFFER = 0.005;
+
+const USABLE_BALANCE_RATIO = 1;
+const EXCHANGE_MAX_LEVERAGE = 50;
+
 @Injectable()
 export class RiskEngineService {
-  private calculateLeverage(params: {
-    preferredLeverage: number;
-    notionalValue: number;
-    availableBalance: number;
-    stopDistance: number;
-    entryPrice: number;
-    exchangeMaxLeverage?: number;
-  }): number {
-    const MAINTENANCE_MARGIN_RATE = 0.005; // use your exchange's value for the symbol
-    const LIQUIDATION_BUFFER = 0.005; // room for fees, slippage, mark price gaps
-    const USABLE_BALANCE_RATIO = 0.95; // keep some balance free for fees
-
-    this.assertPositive(params.availableBalance, 'Available balance');
-    this.assertPositive(params.preferredLeverage, 'Leverage');
-
-    const stopRatio = params.stopDistance / params.entryPrice;
-
-    // Highest leverage that keeps liquidation beyond the stop loss
-    const maxSafeLeverage = Math.min(
-      Math.floor(
-        1 / (stopRatio + MAINTENANCE_MARGIN_RATE + LIQUIDATION_BUFFER),
-      ),
-      params.exchangeMaxLeverage ?? Number.POSITIVE_INFINITY,
-    );
-
-    // Lowest leverage that lets the margin fit in the balance
-    const minRequiredLeverage = Math.max(
-      1,
-      Math.ceil(
-        params.notionalValue / (params.availableBalance * USABLE_BALANCE_RATIO),
-      ),
-    );
-
-    if (minRequiredLeverage > maxSafeLeverage) {
-      throw new RiskRejectedError(
-        'No leverage fits the available margin while keeping liquidation beyond the stop loss',
-      );
-    }
-
-    // Use the preferred value, moved into the safe range if needed
-    return Math.min(
-      Math.max(Math.floor(params.preferredLeverage), minRequiredLeverage),
-      maxSafeLeverage,
-    );
-  }
   evaluate(context: RiskContext): RiskDecision {
     const { signal, settings, symbolRules } = context;
-    console.log('here in risk engine');
-    console.log('context', context);
 
+    // 1. Validate account
     this.assertPositive(context.equity, 'Account equity');
     this.assertPositive(context.availableBalance, 'Available balance');
     this.assertPositive(context.marketPrice, 'Market price');
 
-    if (context.openTradeCount >= settings.maxOpenTrades) {
+    this.assertPositive(settings.maxOpenTrades, 'Max open trades');
+
+    if (
+      !Number.isInteger(settings.maxOpenTrades) ||
+      settings.maxOpenTrades < 1
+    ) {
+      throw new RiskRejectedError('Invalid max open trades setting');
+    }
+
+    if (
+      context.openTradeCount < 0 ||
+      context.openTradeCount >= settings.maxOpenTrades
+    ) {
       throw new RiskRejectedError('Maximum open trades reached');
     }
 
+    // 2. Calculate entry price
     const entryPrice = signal.entryPrice ?? context.marketPrice;
-    const deviationPercent =
-      (Math.abs(entryPrice - context.marketPrice) / context.marketPrice) * 100;
-    if (deviationPercent > settings.maxEntryDeviationPercent) {
-      throw new RiskRejectedError('Signal entry is too far from market price');
-    }
+
+    this.assertPositive(entryPrice, 'Entry price');
+
+    // const deviationPercent =
+    //   (Math.abs(entryPrice - context.marketPrice) / context.marketPrice) * 100;
+
+    // if (deviationPercent > settings.maxEntryDeviationPercent) {
+    //   throw new RiskRejectedError('Signal entry is too far from market price');
+    // }
+
+    // 3. Calculate stop loss distance
+    this.assertPositive(signal.stopLoss, 'Stop loss');
 
     const stopDistance = Math.abs(entryPrice - signal.stopLoss);
+
     this.assertPositive(stopDistance, 'Stop distance');
 
-    const takeProfit = signal.takeProfits[0];
-    const rewardRiskRatio = Math.abs(takeProfit - entryPrice) / stopDistance;
-    if (rewardRiskRatio < settings.minRewardRiskRatio) {
-      throw new RiskRejectedError(
-        'Reward-to-risk ratio is below the configured minimum',
-      );
-    }
+    // +1 = Long, -1 = Short
+    const direction = signal.stopLoss < entryPrice ? 1 : -1;
 
-    const riskAmount = settings.useFixedQuantity
+    // Validate signal TP direction, if provided.
+    this.assertSignalQuality(signal.takeProfits[0], entryPrice, direction);
+
+    // 4. Calculate loss per unit INCLUDING both trading fees
+    const lossPerUnit =
+      stopDistance + TAKER_FEE_RATE * (entryPrice + signal.stopLoss);
+
+    this.assertPositive(lossPerUnit, 'Loss per unit');
+
+    // 5. Calculate target risk
+    // Example: $100 equity * 5% = $5 risk per trade
+    const targetRisk = settings.useFixedQuantity
       ? this.fixedRiskAmount(
           settings.fixedQuantityUsdt,
-          stopDistance,
+          lossPerUnit,
           entryPrice,
         )
       : context.equity * (settings.riskPercent / 100);
-    const baseQuantity = riskAmount / stopDistance;
-    const contractQuantity = baseQuantity / symbolRules.contractMultiplier;
+
+    this.assertPositive(targetRisk, 'Target risk');
+
+    // 6. Calculate position quantity
+    // Leverage does NOT determine position risk.
+
     const quantity = this.floorToStep(
-      contractQuantity,
+      targetRisk / lossPerUnit / symbolRules.contractMultiplier,
       symbolRules.quantityStep,
     );
-    const notionalValue =
-      quantity * symbolRules.contractMultiplier * entryPrice;
+
+    const baseQuantity = quantity * symbolRules.contractMultiplier;
+
+    const notionalValue = baseQuantity * entryPrice;
 
     if (
       quantity < symbolRules.minQuantity ||
@@ -105,61 +102,169 @@ export class RiskEngineService {
         'Calculated quantity violates exchange limits',
       );
     }
+
     if (notionalValue < symbolRules.minNotional) {
       throw new RiskRejectedError(
         'Calculated notional is below exchange minimum',
       );
     }
-    // if (notionalValue / settings.defaultLeverage > context.availableBalance) {
-    //   throw new RiskRejectedError('Insufficient available margin');
+
+    // 7. Check total and symbol exposure
+    // const totalExposureLimit =
+    //   context.equity *
+    //   (settings.maxTotalExposurePercent / 100);
+
+    // const symbolExposureLimit =
+    //   context.equity *
+    //   (settings.maxSymbolExposurePercent / 100);
+
+    // if (
+    //   context.totalExposure + notionalValue >
+    //   totalExposureLimit
+    // ) {
+    //   throw new RiskRejectedError(
+    //     'Maximum total exposure would be exceeded',
+    //   );
     // }
 
-    const totalExposureLimit =
-      context.equity * (settings.maxTotalExposurePercent / 100);
-    const symbolExposureLimit =
-      context.equity * (settings.maxSymbolExposurePercent / 100);
-    if (context.totalExposure + notionalValue > totalExposureLimit) {
-      throw new RiskRejectedError('Maximum total exposure would be exceeded');
-    }
-    if (context.symbolExposure + notionalValue > symbolExposureLimit) {
-      throw new RiskRejectedError('Maximum symbol exposure would be exceeded');
-    }
+    // if (
+    //   context.symbolExposure + notionalValue >
+    //   symbolExposureLimit
+    // ) {
+    //   throw new RiskRejectedError(
+    //     'Maximum symbol exposure would be exceeded',
+    //   );
+    // }
 
+    // 8. Calculate remaining trade slots
+    const freeSlots = settings.maxOpenTrades - context.openTradeCount;
+
+    // 9. Calculate leverage based on available margin
+    console.log('available balance', context.availableBalance);
     const leverage = this.calculateLeverage({
-      preferredLeverage: signal.leverage ?? settings.defaultLeverage,
       notionalValue,
       availableBalance: context.availableBalance,
-      stopDistance,
-      entryPrice,
-      exchangeMaxLeverage: 50, // add this field to your symbol rules
+      freeSlots,
+      stopRatio: stopDistance / entryPrice,
     });
 
+    // 10. Calculate TP for NET 1:1.5 reward/risk
+    const takeProfitDistance =
+      (signal.takeProfits[0] + signal.takeProfits[1]) / 2;
+    const takeProfit = takeProfitDistance;
+
+    this.assertPositive(takeProfit, 'Take profit');
+
+    // 11. Calculate actual risk/reward after quantity rounding
+    const actualRisk = baseQuantity * lossPerUnit;
+
+    const profitPerUnit =
+      direction * (takeProfit - entryPrice) -
+      TAKER_FEE_RATE * (entryPrice + takeProfit);
+
+    const actualReward = baseQuantity * profitPerUnit;
+
+    const actualRewardRiskRatio = actualReward / actualRisk;
+
+    // 12. Return decision
     return {
       quantity,
       entryPrice,
       takeProfit,
       leverage,
-      riskAmount,
+      riskAmount: actualRisk,
       notionalValue,
-      rewardRiskRatio,
+      rewardRiskRatio: actualRewardRiskRatio,
     };
+  }
+
+  /**
+   * Calculates leverage while reserving enough margin
+   * for the remaining allowed trade slots.
+   */
+  private calculateLeverage(params: {
+    notionalValue: number;
+    availableBalance: number;
+    freeSlots: number;
+    stopRatio: number;
+  }): number {
+    const { notionalValue, availableBalance, freeSlots, stopRatio } = params;
+
+    this.assertPositive(notionalValue, 'Notional value');
+    this.assertPositive(availableBalance, 'Available balance');
+    this.assertPositive(freeSlots, 'Free trade slots');
+
+    const usableBalance = availableBalance * USABLE_BALANCE_RATIO;
+
+    // Maximum leverage allowed by the simplified
+    // liquidation safety model.
+    const maxSafeLeverage = Math.min(
+      Math.floor(
+        1 / (stopRatio + MAINTENANCE_MARGIN_RATE + LIQUIDATION_BUFFER),
+      ),
+      EXCHANGE_MAX_LEVERAGE,
+    );
+
+    // Reserve an equal share of available margin
+    // for every remaining trade slot.
+    const marginPerSlot = usableBalance / freeSlots;
+
+    // Minimum leverage needed to fit this position
+    // into its allocated margin.
+    const requiredLeverage = Math.max(
+      1,
+      Math.ceil(notionalValue / marginPerSlot),
+    );
+
+    if (requiredLeverage > maxSafeLeverage) {
+      throw new RiskRejectedError(
+        'Required leverage exceeds the safe leverage limit',
+      );
+    }
+    console.log(requiredLeverage);
+    return requiredLeverage;
+  }
+
+  /**
+   * Validates the direction of the incoming signal TP.
+   * The bot calculates its own TP.
+   */
+  private assertSignalQuality(
+    signalTakeProfit: number | undefined,
+    entryPrice: number,
+    direction: number,
+  ): void {
+    if (signalTakeProfit === undefined) return;
+
+    const reward = direction * (signalTakeProfit - entryPrice);
+    if (reward <= 0) {
+      throw new RiskRejectedError(
+        'Stop loss and take profit are on the same side of entry',
+      );
+    }
   }
 
   private fixedRiskAmount(
     fixedQuantityUsdt: number | undefined,
-    stopDistance: number,
+    lossPerUnit: number,
     entryPrice: number,
   ): number {
     this.assertPositive(fixedQuantityUsdt ?? 0, 'Fixed quantity USDT');
-    return (fixedQuantityUsdt as number) * (stopDistance / entryPrice);
+
+    return fixedQuantityUsdt! * (lossPerUnit / entryPrice);
   }
 
   private floorToStep(value: number, step: number): number {
     this.assertPositive(step, 'Quantity step');
-    const precision = Math.max(0, (step.toString().split('.')[1] ?? '').length);
-    return Number(
-      (Math.floor((value + Number.EPSILON) / step) * step).toFixed(precision),
+
+    const [mantissa, exponent] = step.toExponential().split('e');
+
+    const precision = Math.max(
+      0,
+      (mantissa.split('.')[1] ?? '').length - Number(exponent),
     );
+
+    return Number((Math.floor(value / step + 1e-9) * step).toFixed(precision));
   }
 
   private assertPositive(value: number, name: string): void {

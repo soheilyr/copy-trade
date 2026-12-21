@@ -16,7 +16,9 @@ export interface ToobitAccountSnapshot {
 export interface ToobitOrderRequest {
   symbol: string;
   side: 'BUY_OPEN' | 'SELL_OPEN';
+  entryPrice?: number;
   quantity: number;
+  orderType: 'Market' | 'Input';
   clientOrderId: string;
   stopLoss: number;
   takeProfit: number;

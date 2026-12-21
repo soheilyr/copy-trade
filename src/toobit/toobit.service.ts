@@ -127,7 +127,7 @@ export class ToobitService {
             ) * Number(position.markPrice ?? position.lastPrice ?? 0),
         ),
       );
-   
+
     return {
       equity: this.number(
         Number(accountData?.balance) +
@@ -164,6 +164,13 @@ export class ToobitService {
     credentials: ToobitCredentials,
     order: ToobitOrderRequest,
   ): Promise<ToobitOrderResult> {
+    const hasEntryPrice =
+      order.entryPrice !== undefined && order.entryPrice !== null;
+
+    if (hasEntryPrice && order.entryPrice! <= 0) {
+      throw new Error('Invalid entry price');
+    }
+
     const response = await this.signedRequest(
       credentials,
       'POST',
@@ -171,17 +178,27 @@ export class ToobitService {
       {
         symbol: order.symbol,
         side: order.side,
+
         type: 'LIMIT',
-        priceType: 'MARKET',
+        priceType: hasEntryPrice ? 'INPUT' : 'MARKET',
+
+        ...(hasEntryPrice && {
+          price: order.entryPrice,
+        }),
+
         quantity: order.quantity,
         newClientOrderId: order.clientOrderId,
+
         stopLoss: order.stopLoss,
         slOrderType: 'MARKET',
+
         takeProfit: order.takeProfit,
         tpOrderType: 'MARKET',
       },
     );
+
     const data = this.unwrap(response);
+
     return {
       orderId: String(data.orderId),
       clientOrderId: String(data.clientOrderId ?? order.clientOrderId),
