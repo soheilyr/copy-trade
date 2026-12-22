@@ -27,4 +27,7 @@ export class UsersService {
       },
     });
   }
+  getUsersData() {
+    return this.prisma.user.findMany();
+  }
 }
