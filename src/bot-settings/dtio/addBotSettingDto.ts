@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
 import {
   IsBoolean,
   IsInt,
@@ -107,3 +107,4 @@ export class addBotSettingDto {
   @Min(0)
   fixedQuantityUsdt?: number;
 }
+export class editBotSettingDto extends PartialType(addBotSettingDto) {}

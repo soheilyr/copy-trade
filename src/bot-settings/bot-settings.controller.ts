@@ -4,12 +4,14 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Param,
+  Patch,
   Post,
 } from '@nestjs/common';
 import { BotSettingsService } from './bot-settings.service';
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { PrismaService } from 'src/prisma/prisma.service';
-import { addBotSettingDto } from './dtio/addBotSettingDto';
+import { addBotSettingDto, editBotSettingDto } from './dtio/addBotSettingDto';
 @ApiTags('BotSettings')
 @Controller('bot-settings')
 export class BotSettingsController {
@@ -45,5 +47,13 @@ export class BotSettingsController {
       message: 'Bot settings created successfully',
       data: await this.botService.addBotSetting(dto),
     };
+  }
+
+  @Patch(':userId')
+  editBotSetting(
+    @Param('userId') userId: string,
+    @Body() dto: editBotSettingDto,
+  ) {
+    return this.botService.editBotSetting(userId, dto);
   }
 }

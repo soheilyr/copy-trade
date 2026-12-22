@@ -37,4 +37,18 @@ export class BotSettingsService {
       },
     });
   }
+    async editBotSetting(userId: string, dto: editBotSettingDto) {
+    const existingSettings = await this.prisma.botSetting.findUnique({
+      where: { userId },
+    });
+
+    if (!existingSettings) {
+      throw new NotFoundException('Bot settings not found');
+    }
+
+    return this.prisma.botSetting.update({
+      where: { userId },
+      data: dto,
+    });
+  }
 }
