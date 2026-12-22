@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
-import { addBotSettingDto } from './dtio/addBotSettingDto';
+import { addBotSettingDto, editBotSettingDto } from './dtio/addBotSettingDto';
 
 @Injectable()
 export class BotSettingsService {
