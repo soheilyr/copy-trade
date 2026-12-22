@@ -14,11 +14,37 @@ import { Dialog } from 'telegram/tl/custom/dialog';
 import { NewMessage } from 'telegram/events';
 import { SignalsService } from '../signals/signals.service';
 
+type ListenerStatus = {
+  telegramAccountId: string;
+  channelId: string;
+  channelTitle?: string;
+
+  status: 'STARTING' | 'CONNECTED' | 'DISCONNECTED' | 'ERROR';
+
+  isAuthorized: boolean;
+  channelAccessible: boolean;
+  handlerRegistered: boolean;
+
+  startedAt?: Date;
+  lastHeartbeatAt?: Date;
+  lastEventAt?: Date;
+  lastMessageAt?: Date;
+  lastSignalAt?: Date;
+  lastSignalProcessedAt?: Date;
+
+  receivedMessages: number;
+  detectedSignals: number;
+  processedSignals: number;
+
+  lastError?: string;
+};
+
 @Injectable()
 export class TelegramService {
   private readonly apiId: number;
   private readonly apiHash: string;
   private listenerClients = new Map<string, TelegramClient>();
+  private readonly listenerStatuses = new Map<string, ListenerStatus>();
   private readonly loginClients = new Map<string, TelegramClient>();
   private async findDialogEntityByChannelId(
     client: TelegramClient,
@@ -127,88 +153,201 @@ export class TelegramService {
     telegramAccountId: string,
     channelId: string,
   ) {
-    // اگر قبلاً برای این اکانت listener فعال است، جلوگیری کن
     if (this.listenerClients.has(telegramAccountId)) {
-      throw new BadRequestException(
-        'Listener is already running for this account',
-      );
-    }
-    const { client } =
-      await this.createClientFromStoredSession(telegramAccountId);
-
-    // پیدا کردن کانال
-    const entity = await this.findDialogEntityByChannelId(client, channelId);
-
-    if (!entity) {
-      await client.disconnect();
-      throw new NotFoundException('Channel not found');
+      throw new BadRequestException('Listener is already running');
     }
 
-    const normalizedChannelId = this.normalizeTelegramChannelId(channelId);
-    const channelIdBigInt = BigInt(normalizedChannelId);
-    const telegramAccount = await this.prisma.telegramAccount.findUniqueOrThrow(
-      {
-        where: { id: telegramAccountId },
-        select: { userId: true },
-      },
-    );
-    const signalChannel = await this.prisma.signalChannel.upsert({
-      where: {
-        telegramAccountId_telegramChannelId: {
+    let client: TelegramClient | undefined;
+
+    const status: ListenerStatus = {
+      telegramAccountId,
+      channelId,
+      status: 'STARTING',
+      isAuthorized: false,
+      channelAccessible: false,
+      handlerRegistered: false,
+      receivedMessages: 0,
+      detectedSignals: 0,
+      processedSignals: 0,
+    };
+
+    this.listenerStatuses.set(telegramAccountId, status);
+
+    try {
+      const result =
+        await this.createClientFromStoredSession(telegramAccountId);
+
+      client = result.client;
+
+      // 1. Verify Telegram authorization and RPC connectivity
+      const me = await client.getMe();
+
+      if (!me) {
+        throw new Error('Telegram authorization failed');
+      }
+
+      status.isAuthorized = true;
+
+      // 2. Resolve target channel
+      const entity = await this.findDialogEntityByChannelId(client, channelId);
+
+      if (!entity) {
+        throw new Error('Channel not found or inaccessible');
+      }
+
+      status.channelAccessible = true;
+      status.channelTitle = entity.title ?? undefined;
+
+      const normalizedChannelId = this.normalizeTelegramChannelId(channelId);
+
+      const telegramAccount =
+        await this.prisma.telegramAccount.findUniqueOrThrow({
+          where: { id: telegramAccountId },
+          select: { userId: true },
+        });
+
+      const signalChannel = await this.prisma.signalChannel.upsert({
+        where: {
+          telegramAccountId_telegramChannelId: {
+            telegramAccountId,
+            telegramChannelId: normalizedChannelId,
+          },
+        },
+        update: {
+          title: entity.title ?? null,
+          username: entity.username ?? null,
+          isActive: true,
+        },
+        create: {
+          userId: telegramAccount.userId,
           telegramAccountId,
           telegramChannelId: normalizedChannelId,
+          title: entity.title ?? null,
+          username: entity.username ?? null,
         },
-      },
-      update: {
-        title: entity.title ?? null,
-        username: entity.username ?? null,
-        isActive: true,
-      },
-      create: {
-        userId: telegramAccount.userId,
-        telegramAccountId,
-        telegramChannelId: normalizedChannelId,
-        title: entity.title ?? null,
-        username: entity.username ?? null,
-      },
-    });
-    // تعریف هندلر پیام‌های جدید
-    client.addEventHandler(
-      async (event) => {
+      });
+
+      // 3. Register event handler
+      const eventBuilder = new NewMessage({
+        chats: [`${BigInt(normalizedChannelId)}`],
+      });
+
+      const handler = async (event: any) => {
         const message = event.message;
-        const text = message.text || '';
 
-        // فیلتر کردن اینکه حتماً پیام متنی باشد (گاهی پیام‌های سیستمی هم می‌آیند)
-        if (!message || !message.text) return;
+        if (!message) return;
 
-        // ۱. فیلتر کردن اولیه پیام‌های غیرسیگنال
+        status.lastEventAt = new Date();
+        status.receivedMessages++;
+
+        const text = message.message ?? '';
+
+        if (!text.trim()) return;
+
+        status.lastMessageAt = new Date();
+
         if (!this.signalsService.isPotentialSignal(text)) {
-          console.log('Skipped non-signal message.');
           return;
         }
 
-        console.log('✅ Signal detected!');
+        status.detectedSignals++;
+        status.lastSignalAt = new Date();
+
         try {
           await this.signalsService.processTelegramMessage({
             channelId: signalChannel.id,
             messageId: message.id,
-            text: message.message ?? text,
+            text,
             receivedAt: message.date
               ? new Date(message.date * 1000)
               : new Date(),
           });
+
+          status.processedSignals++;
+          status.lastSignalProcessedAt = new Date();
         } catch (error) {
           console.error('Signal processing failed', error);
         }
-      },
-      new NewMessage({ chats: [`${channelIdBigInt}`] }), // <--- این خط حیاتی است
-    );
+      };
 
-    // ذخیره کلاینت در Map برای اینکه زنده بماند
-    this.listenerClients.set(telegramAccountId, client);
+      client.addEventHandler(handler, eventBuilder);
 
-    return { message: `Started listening to ${entity.title}` };
+      status.handlerRegistered = true;
+      status.status = 'CONNECTED';
+      status.startedAt = new Date();
+      status.lastHeartbeatAt = new Date();
+
+      this.listenerClients.set(telegramAccountId, client);
+
+      return {
+        success: true,
+        message: `Started listening to ${entity.title}`,
+        status,
+      };
+    } catch (error) {
+      status.status = 'ERROR';
+      status.lastError = error instanceof Error ? error.message : String(error);
+
+      if (client) {
+        await client.disconnect().catch(() => undefined);
+      }
+
+      this.listenerClients.delete(telegramAccountId);
+
+      throw error;
+    }
   }
+  async checkListenerHealth(telegramAccountId: string) {
+    const client = this.listenerClients.get(telegramAccountId);
+    const status = this.listenerStatuses.get(telegramAccountId);
+
+    if (!client || !status) {
+      return {
+        healthy: false,
+        status: 'DISCONNECTED',
+        reason: 'Listener not found',
+      };
+    }
+
+    try {
+      // Real Telegram RPC request
+      const me = await client.getMe();
+
+      if (!me) {
+        throw new Error('Telegram account is unauthorized');
+      }
+
+      status.isAuthorized = true;
+      status.lastHeartbeatAt = new Date();
+
+      return {
+        healthy: true,
+        status: 'CONNECTED',
+        telegramUser: {
+          id: me.id.toString(),
+          username: me.username,
+        },
+        listener: status,
+      };
+    } catch (error) {
+      status.status = 'ERROR';
+      status.lastError = error instanceof Error ? error.message : String(error);
+
+      return {
+        healthy: false,
+        status: 'ERROR',
+        reason: status.lastError,
+        listener: status,
+      };
+    }
+  }
+  getAllListenerStatuses() {
+    return Array.from(this.listenerStatuses.values()).map((status) => ({
+      ...status,
+      clientExists: this.listenerClients.has(status.telegramAccountId),
+    }));
+  }
+
   async stopSignalChannelListener(telegramAccountId: string) {
     const client = this.listenerClients.get(telegramAccountId);
     if (!client) return false;

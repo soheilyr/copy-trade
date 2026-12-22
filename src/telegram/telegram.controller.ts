@@ -121,6 +121,14 @@ export class TelegramController {
   getMe(@Param('id') id: string) {
     return this.telegramService.getMe(id);
   }
+  @Get('listeners/status')
+  getListenersStatus() {
+    return this.telegramService.getAllListenerStatuses();
+  }
+  @Get('listeners/:telegramAccountId/health')
+  checkHealth(@Param('telegramAccountId') telegramAccountId: string) {
+    return this.telegramService.checkListenerHealth(telegramAccountId);
+  }
   // @Get('accounts/:id/dialogs')
   // getDialogsForDebug(@Param('id', ParseIntPipe) id: string) {
   //   return this.telegramService.getDialogsForDebug(id);
