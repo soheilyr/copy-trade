@@ -11,4 +11,8 @@ export class SignalsController {
   getSignal(@Param('id', ParseIntPipe) id: number) {
     return this.signals.getSignal(id);
   }
+  @Get('/')
+  getSignals() {
+    return this.signals.getsignals();
+  }
 }

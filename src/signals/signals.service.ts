@@ -159,6 +159,9 @@ export class SignalsService {
       },
     });
   }
+  getsignals() {
+    return this.prisma.signalMessage.findMany();
+  }
 
   private json(value: unknown): any {
     return JSON.parse(JSON.stringify(value));

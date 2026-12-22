@@ -23,6 +23,7 @@ export class AdminNotifierService {
         {
           chat_id: chatId,
           text: message,
+          parse_mode: 'HTML',
         },
         { timeout: 10_000 },
       );

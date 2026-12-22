@@ -78,6 +78,10 @@ export class TelegramService {
       this.apiHash,
       {
         connectionRetries: 5,
+        requestRetries: 5,
+        reconnectRetries: 10,
+        retryDelay: 2000,
+        autoReconnect: true,
       },
     );
 
@@ -255,7 +259,7 @@ export class TelegramService {
           };
         })
         .filter(Boolean);
-      console.log(channels);
+
       return {
         telegramAccountId,
         count: channels.length,
