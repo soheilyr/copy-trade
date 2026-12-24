@@ -18,11 +18,6 @@ export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
 /**
- * Model User
- * 
- */
-export type User = Prisma.UserModel
-/**
  * Model TelegramAccount
  * 
  */
@@ -52,8 +47,3 @@ export type TradeOrder = Prisma.TradeOrderModel
  * 
  */
 export type TradeEvent = Prisma.TradeEventModel
-/**
- * Model BotSetting
- * 
- */
-export type BotSetting = Prisma.BotSettingModel

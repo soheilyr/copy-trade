@@ -18,16 +18,9 @@ export class TradeExecutionService {
 
   async execute(
     signalMessageId: number,
-    userId: string,
     signal: NormalizedSignal,
   ) {
-    const settings = await this.prisma.botSetting.findUnique({
-      where: { userId },
-    });
-
-    if (!settings?.tradeEnabled) {
-      throw new Error('Automated trading is disabled');
-    }
+  
 
     // const exchangeAccount = await this.prisma.exchangeAccount.findFirst({
     //   where: { userId, exchange: 'TOOBIT', isActive: true },
@@ -55,20 +48,7 @@ export class TradeExecutionService {
       openTradeCount: account.openTradeCount,
       totalExposure: account.totalExposure,
       symbolExposure: account.symbolExposure,
-      symbolRules: market.rules,
-      settings: {
-        riskPercent: Number(settings?.riskPercent),
-        maxOpenTrades: settings.maxOpenTrades,
-        maxTotalExposurePercent: Number(settings.maxTotalExposurePercent),
-        maxSymbolExposurePercent: Number(settings.maxSymbolExposurePercent),
-        maxEntryDeviationPercent: Number(settings.maxEntryDeviationPercent),
-        minRewardRiskRatio: Number(settings.minRewardRiskRatio),
-        defaultLeverage: 1,
-        useFixedQuantity: settings.useFixedQuantity,
-        fixedQuantityUsdt: settings.fixedQuantityUsdt
-          ? Number(settings.fixedQuantityUsdt)
-          : undefined,
-      },
+      symbolRules: market.rules
     });
     console.log('decision', decision, 'signal', signal);
 
@@ -115,7 +95,7 @@ export class TradeExecutionService {
       );
       await this.event(signalMessageId, tradeOrder.id, 'LEVERAGE_SET', {
         leverage: decision.leverage,
-        marginType: settings.marginType,
+        marginType: "isolated",
       });
 
       const placed = await this.toobit.placeProtectedMarketOrder(credentials, {
@@ -153,69 +133,69 @@ export class TradeExecutionService {
         }),
       ]);
 
-      const fill = await this.toobit.waitForFill(
-        credentials,
-        signal.symbol,
-        placed.orderId,
-        settings.fillTimeoutSeconds * 1_000,
-      );
-      await this.prisma.tradeOrder.update({
-        where: { id: tradeOrder.id },
-        data: {
-          status: 'FILLED',
-          averageFillPrice: fill.averagePrice,
-          quantity: fill.executedQuantity,
-          filledAt: new Date(),
-          events: {
-            create: {
-              signalMessageId,
-              type: 'ENTRY_FILLED',
-              message: 'Entry fill confirmed',
-              payload: this.json(fill.raw),
-            },
-          },
-        },
-      });
+      // const fill = await this.toobit.waitForFill(
+      //   credentials,
+      //   signal.symbol,
+      //   placed.orderId,
+      //   3000 * 1_000,
+      // );
+      // await this.prisma.tradeOrder.update({
+      //   where: { id: tradeOrder.id },
+      //   data: {
+      //     status: 'FILLED',
+      //     averageFillPrice: fill.averagePrice,
+      //     quantity: fill.executedQuantity,
+      //     filledAt: new Date(),
+      //     events: {
+      //       create: {
+      //         signalMessageId,
+      //         type: 'ENTRY_FILLED',
+      //         message: 'Entry fill confirmed',
+      //         payload: this.json(fill.raw),
+      //       },
+      //     },
+      //   },
+      // });
 
-      const protection = await this.toobit.verifyProtection(
-        credentials,
-        signal.symbol,
-        signal.side,
-        fill.executedQuantity,
-        signal.stopLoss,
-        decision.takeProfit,
-      );
-      if (!protection.stopLossPresent || !protection.takeProfitPresent) {
-        await this.toobit.emergencyClose(
-          credentials,
-          signal.symbol,
-          signal.side,
-        );
-        throw new Error(
-          'Protection verification failed; position was emergency-closed',
-        );
-      }
+      // const protection = await this.toobit.verifyProtection(
+      //   credentials,
+      //   signal.symbol,
+      //   signal.side,
+      //   fill.executedQuantity,
+      //   signal.stopLoss,
+      //   decision.takeProfit,
+      // );
+      // if (!protection.stopLossPresent || !protection.takeProfitPresent) {
+      //   await this.toobit.emergencyClose(
+      //     credentials,
+      //     signal.symbol,
+      //     signal.side,
+      //   );
+      //   throw new Error(
+      //     'Protection verification failed; position was emergency-closed',
+      //   );
+      // }
 
-      await this.prisma.$transaction([
-        this.prisma.tradeOrder.update({
-          where: { id: tradeOrder.id },
-          data: { protectedAt: new Date() },
-        }),
-        this.prisma.signalMessage.update({
-          where: { id: signalMessageId },
-          data: { status: 'PROTECTED' },
-        }),
-        this.prisma.tradeEvent.create({
-          data: {
-            signalMessageId,
-            tradeOrderId: tradeOrder.id,
-            type: 'PROTECTION_VERIFIED',
-            message: 'Stop loss and take profit verified',
-            payload: this.json(protection.raw),
-          },
-        }),
-      ]);
-
+      // await this.prisma.$transaction([
+      //   this.prisma.tradeOrder.update({
+      //     where: { id: tradeOrder.id },
+      //     data: { protectedAt: new Date() },
+      //   }),
+      //   this.prisma.signalMessage.update({
+      //     where: { id: signalMessageId },
+      //     data: { status: 'PROTECTED' },
+      //   }),
+      //   this.prisma.tradeEvent.create({
+      //     data: {
+      //       signalMessageId,
+      //       tradeOrderId: tradeOrder.id,
+      //       type: 'PROTECTION_VERIFIED',
+      //       message: 'Stop loss and take profit verified',
+      //       payload: this.json(protection.raw),
+      //     },
+      //   }),
+      // ]);
+console.log('Step 5: Calling notify Func...');
       await this.notify(
         signalMessageId,
         tradeOrder.id,
@@ -226,10 +206,10 @@ export class TradeExecutionService {
           symbol: signal.symbol,
           side: signal.side,
           orderType: signal.orderType,
-          quantity: fill.executedQuantity,
-          entryPrice: fill.averagePrice,
+          quantity: decision.quantity,
+          entryPrice: decision.entryPrice,
           leverage: decision.leverage,
-          notionalValue: fill.executedQuantity * fill.averagePrice,
+          notionalValue: decision.notionalValue,
           riskAmount: decision.riskAmount,
           stopLoss: signal.stopLoss,
           takeProfit: decision.takeProfit,

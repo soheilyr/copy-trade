@@ -51,14 +51,12 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  User: 'User',
   TelegramAccount: 'TelegramAccount',
   SignalChannel: 'SignalChannel',
   SignalMessage: 'SignalMessage',
   ParsedSignal: 'ParsedSignal',
   TradeOrder: 'TradeOrder',
-  TradeEvent: 'TradeEvent',
-  BotSetting: 'BotSetting'
+  TradeEvent: 'TradeEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -77,20 +75,8 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const UserScalarFieldEnum = {
-  id: 'id',
-  email: 'email',
-  password: 'password',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
-
-
 export const TelegramAccountScalarFieldEnum = {
   id: 'id',
-  userId: 'userId',
   phoneNumber: 'phoneNumber',
   sessionString: 'sessionString',
   status: 'status',
@@ -104,7 +90,6 @@ export type TelegramAccountScalarFieldEnum = (typeof TelegramAccountScalarFieldE
 
 export const SignalChannelScalarFieldEnum = {
   id: 'id',
-  userId: 'userId',
   telegramAccountId: 'telegramAccountId',
   telegramChannelId: 'telegramChannelId',
   username: 'username',
@@ -200,28 +185,6 @@ export const TradeEventScalarFieldEnum = {
 } as const
 
 export type TradeEventScalarFieldEnum = (typeof TradeEventScalarFieldEnum)[keyof typeof TradeEventScalarFieldEnum]
-
-
-export const BotSettingScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  tradeEnabled: 'tradeEnabled',
-  defaultLeverage: 'defaultLeverage',
-  riskPercent: 'riskPercent',
-  maxOpenTrades: 'maxOpenTrades',
-  maxTotalExposurePercent: 'maxTotalExposurePercent',
-  maxSymbolExposurePercent: 'maxSymbolExposurePercent',
-  maxEntryDeviationPercent: 'maxEntryDeviationPercent',
-  minRewardRiskRatio: 'minRewardRiskRatio',
-  fillTimeoutSeconds: 'fillTimeoutSeconds',
-  marginType: 'marginType',
-  useFixedQuantity: 'useFixedQuantity',
-  fixedQuantityUsdt: 'fixedQuantityUsdt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type BotSettingScalarFieldEnum = (typeof BotSettingScalarFieldEnum)[keyof typeof BotSettingScalarFieldEnum]
 
 
 export const SortOrder = {

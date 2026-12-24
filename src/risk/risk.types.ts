@@ -29,7 +29,6 @@ export interface RiskContext {
   totalExposure: number;
   symbolExposure: number;
   symbolRules: SymbolRules;
-  settings: RiskSettings;
 }
 
 export interface RiskDecision {

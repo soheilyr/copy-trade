@@ -16,25 +16,21 @@ const EXCHANGE_MAX_LEVERAGE = 50;
 @Injectable()
 export class RiskEngineService {
   evaluate(context: RiskContext): RiskDecision {
-    const { signal, settings, symbolRules } = context;
-
+    const { signal, symbolRules } = context;
+const MAX_OPEN_TRADES = Number(process.env.MAX_OPEN_TRADES ?? 3);
+const RISK_PERCENT = Number(process.env.RISK_PERCENT ?? 5);
     // 1. Validate account
     this.assertPositive(context.equity, 'Account equity');
     this.assertPositive(context.availableBalance, 'Available balance');
     this.assertPositive(context.marketPrice, 'Market price');
 
-    this.assertPositive(settings.maxOpenTrades, 'Max open trades');
+    this.assertPositive(MAX_OPEN_TRADES, 'Max open trades');
 
-    if (
-      !Number.isInteger(settings.maxOpenTrades) ||
-      settings.maxOpenTrades < 1
-    ) {
-      throw new RiskRejectedError('Invalid max open trades setting');
-    }
+    
 
     if (
       context.openTradeCount < 0 ||
-      context.openTradeCount >= settings.maxOpenTrades
+      context.openTradeCount >= MAX_OPEN_TRADES
     ) {
       throw new RiskRejectedError('Maximum open trades reached');
     }
@@ -72,13 +68,7 @@ export class RiskEngineService {
 
     // 5. Calculate target risk
     // Example: $100 equity * 5% = $5 risk per trade
-    const targetRisk = settings.useFixedQuantity
-      ? this.fixedRiskAmount(
-          settings.fixedQuantityUsdt,
-          lossPerUnit,
-          entryPrice,
-        )
-      : context.equity * (settings.riskPercent / 100);
+    const targetRisk =  context.equity * (RISK_PERCENT / 100);
 
     this.assertPositive(targetRisk, 'Target risk');
 
@@ -109,35 +99,8 @@ export class RiskEngineService {
       );
     }
 
-    // 7. Check total and symbol exposure
-    // const totalExposureLimit =
-    //   context.equity *
-    //   (settings.maxTotalExposurePercent / 100);
-
-    // const symbolExposureLimit =
-    //   context.equity *
-    //   (settings.maxSymbolExposurePercent / 100);
-
-    // if (
-    //   context.totalExposure + notionalValue >
-    //   totalExposureLimit
-    // ) {
-    //   throw new RiskRejectedError(
-    //     'Maximum total exposure would be exceeded',
-    //   );
-    // }
-
-    // if (
-    //   context.symbolExposure + notionalValue >
-    //   symbolExposureLimit
-    // ) {
-    //   throw new RiskRejectedError(
-    //     'Maximum symbol exposure would be exceeded',
-    //   );
-    // }
-
     // 8. Calculate remaining trade slots
-    const freeSlots = settings.maxOpenTrades - context.openTradeCount;
+    const freeSlots = MAX_OPEN_TRADES - context.openTradeCount;
 
     // 9. Calculate leverage based on available margin
     console.log('available balance', context.availableBalance);

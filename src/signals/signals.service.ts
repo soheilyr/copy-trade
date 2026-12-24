@@ -91,7 +91,6 @@ export class SignalsService {
 
       const trade = await this.execution.execute(
         message.id,
-        channel.userId,
         signal,
       );
 

@@ -26,7 +26,6 @@ export type AggregateSignalChannel = {
 
 export type SignalChannelMinAggregateOutputType = {
   id: string | null
-  userId: string | null
   telegramAccountId: string | null
   telegramChannelId: string | null
   username: string | null
@@ -39,7 +38,6 @@ export type SignalChannelMinAggregateOutputType = {
 
 export type SignalChannelMaxAggregateOutputType = {
   id: string | null
-  userId: string | null
   telegramAccountId: string | null
   telegramChannelId: string | null
   username: string | null
@@ -52,7 +50,6 @@ export type SignalChannelMaxAggregateOutputType = {
 
 export type SignalChannelCountAggregateOutputType = {
   id: number
-  userId: number
   telegramAccountId: number
   telegramChannelId: number
   username: number
@@ -67,7 +64,6 @@ export type SignalChannelCountAggregateOutputType = {
 
 export type SignalChannelMinAggregateInputType = {
   id?: true
-  userId?: true
   telegramAccountId?: true
   telegramChannelId?: true
   username?: true
@@ -80,7 +76,6 @@ export type SignalChannelMinAggregateInputType = {
 
 export type SignalChannelMaxAggregateInputType = {
   id?: true
-  userId?: true
   telegramAccountId?: true
   telegramChannelId?: true
   username?: true
@@ -93,7 +88,6 @@ export type SignalChannelMaxAggregateInputType = {
 
 export type SignalChannelCountAggregateInputType = {
   id?: true
-  userId?: true
   telegramAccountId?: true
   telegramChannelId?: true
   username?: true
@@ -179,7 +173,6 @@ export type SignalChannelGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 
 export type SignalChannelGroupByOutputType = {
   id: string
-  userId: string
   telegramAccountId: string
   telegramChannelId: string | null
   username: string | null
@@ -213,7 +206,6 @@ export type SignalChannelWhereInput = {
   OR?: Prisma.SignalChannelWhereInput[]
   NOT?: Prisma.SignalChannelWhereInput | Prisma.SignalChannelWhereInput[]
   id?: Prisma.StringFilter<"SignalChannel"> | string
-  userId?: Prisma.StringFilter<"SignalChannel"> | string
   telegramAccountId?: Prisma.StringFilter<"SignalChannel"> | string
   telegramChannelId?: Prisma.StringNullableFilter<"SignalChannel"> | string | null
   username?: Prisma.StringNullableFilter<"SignalChannel"> | string | null
@@ -222,14 +214,12 @@ export type SignalChannelWhereInput = {
   autoTradeEnabled?: Prisma.BoolFilter<"SignalChannel"> | boolean
   createdAt?: Prisma.DateTimeFilter<"SignalChannel"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SignalChannel"> | Date | string
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   telegramAccount?: Prisma.XOR<Prisma.TelegramAccountScalarRelationFilter, Prisma.TelegramAccountWhereInput>
   messages?: Prisma.SignalMessageListRelationFilter
 }
 
 export type SignalChannelOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   telegramAccountId?: Prisma.SortOrder
   telegramChannelId?: Prisma.SortOrderInput | Prisma.SortOrder
   username?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -238,7 +228,6 @@ export type SignalChannelOrderByWithRelationInput = {
   autoTradeEnabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  user?: Prisma.UserOrderByWithRelationInput
   telegramAccount?: Prisma.TelegramAccountOrderByWithRelationInput
   messages?: Prisma.SignalMessageOrderByRelationAggregateInput
 }
@@ -249,7 +238,6 @@ export type SignalChannelWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.SignalChannelWhereInput | Prisma.SignalChannelWhereInput[]
   OR?: Prisma.SignalChannelWhereInput[]
   NOT?: Prisma.SignalChannelWhereInput | Prisma.SignalChannelWhereInput[]
-  userId?: Prisma.StringFilter<"SignalChannel"> | string
   telegramAccountId?: Prisma.StringFilter<"SignalChannel"> | string
   telegramChannelId?: Prisma.StringNullableFilter<"SignalChannel"> | string | null
   username?: Prisma.StringNullableFilter<"SignalChannel"> | string | null
@@ -258,14 +246,12 @@ export type SignalChannelWhereUniqueInput = Prisma.AtLeast<{
   autoTradeEnabled?: Prisma.BoolFilter<"SignalChannel"> | boolean
   createdAt?: Prisma.DateTimeFilter<"SignalChannel"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SignalChannel"> | Date | string
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   telegramAccount?: Prisma.XOR<Prisma.TelegramAccountScalarRelationFilter, Prisma.TelegramAccountWhereInput>
   messages?: Prisma.SignalMessageListRelationFilter
 }, "id" | "telegramAccountId_telegramChannelId">
 
 export type SignalChannelOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   telegramAccountId?: Prisma.SortOrder
   telegramChannelId?: Prisma.SortOrderInput | Prisma.SortOrder
   username?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -284,7 +270,6 @@ export type SignalChannelScalarWhereWithAggregatesInput = {
   OR?: Prisma.SignalChannelScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SignalChannelScalarWhereWithAggregatesInput | Prisma.SignalChannelScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"SignalChannel"> | string
-  userId?: Prisma.StringWithAggregatesFilter<"SignalChannel"> | string
   telegramAccountId?: Prisma.StringWithAggregatesFilter<"SignalChannel"> | string
   telegramChannelId?: Prisma.StringNullableWithAggregatesFilter<"SignalChannel"> | string | null
   username?: Prisma.StringNullableWithAggregatesFilter<"SignalChannel"> | string | null
@@ -304,14 +289,12 @@ export type SignalChannelCreateInput = {
   autoTradeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutSignalChannelsInput
   telegramAccount: Prisma.TelegramAccountCreateNestedOneWithoutChannelsInput
   messages?: Prisma.SignalMessageCreateNestedManyWithoutSignalChannelInput
 }
 
 export type SignalChannelUncheckedCreateInput = {
   id?: string
-  userId: string
   telegramAccountId: string
   telegramChannelId?: string | null
   username?: string | null
@@ -332,14 +315,12 @@ export type SignalChannelUpdateInput = {
   autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutSignalChannelsNestedInput
   telegramAccount?: Prisma.TelegramAccountUpdateOneRequiredWithoutChannelsNestedInput
   messages?: Prisma.SignalMessageUpdateManyWithoutSignalChannelNestedInput
 }
 
 export type SignalChannelUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   telegramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
   telegramChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -353,7 +334,6 @@ export type SignalChannelUncheckedUpdateInput = {
 
 export type SignalChannelCreateManyInput = {
   id?: string
-  userId: string
   telegramAccountId: string
   telegramChannelId?: string | null
   username?: string | null
@@ -377,7 +357,6 @@ export type SignalChannelUpdateManyMutationInput = {
 
 export type SignalChannelUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   telegramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
   telegramChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -405,7 +384,6 @@ export type SignalChannelTelegramAccountIdTelegramChannelIdCompoundUniqueInput =
 
 export type SignalChannelCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   telegramAccountId?: Prisma.SortOrder
   telegramChannelId?: Prisma.SortOrder
   username?: Prisma.SortOrder
@@ -418,7 +396,6 @@ export type SignalChannelCountOrderByAggregateInput = {
 
 export type SignalChannelMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   telegramAccountId?: Prisma.SortOrder
   telegramChannelId?: Prisma.SortOrder
   username?: Prisma.SortOrder
@@ -431,7 +408,6 @@ export type SignalChannelMaxOrderByAggregateInput = {
 
 export type SignalChannelMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   telegramAccountId?: Prisma.SortOrder
   telegramChannelId?: Prisma.SortOrder
   username?: Prisma.SortOrder
@@ -445,48 +421,6 @@ export type SignalChannelMinOrderByAggregateInput = {
 export type SignalChannelNullableScalarRelationFilter = {
   is?: Prisma.SignalChannelWhereInput | null
   isNot?: Prisma.SignalChannelWhereInput | null
-}
-
-export type SignalChannelCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.SignalChannelCreateWithoutUserInput, Prisma.SignalChannelUncheckedCreateWithoutUserInput> | Prisma.SignalChannelCreateWithoutUserInput[] | Prisma.SignalChannelUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.SignalChannelCreateOrConnectWithoutUserInput | Prisma.SignalChannelCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.SignalChannelCreateManyUserInputEnvelope
-  connect?: Prisma.SignalChannelWhereUniqueInput | Prisma.SignalChannelWhereUniqueInput[]
-}
-
-export type SignalChannelUncheckedCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.SignalChannelCreateWithoutUserInput, Prisma.SignalChannelUncheckedCreateWithoutUserInput> | Prisma.SignalChannelCreateWithoutUserInput[] | Prisma.SignalChannelUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.SignalChannelCreateOrConnectWithoutUserInput | Prisma.SignalChannelCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.SignalChannelCreateManyUserInputEnvelope
-  connect?: Prisma.SignalChannelWhereUniqueInput | Prisma.SignalChannelWhereUniqueInput[]
-}
-
-export type SignalChannelUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.SignalChannelCreateWithoutUserInput, Prisma.SignalChannelUncheckedCreateWithoutUserInput> | Prisma.SignalChannelCreateWithoutUserInput[] | Prisma.SignalChannelUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.SignalChannelCreateOrConnectWithoutUserInput | Prisma.SignalChannelCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.SignalChannelUpsertWithWhereUniqueWithoutUserInput | Prisma.SignalChannelUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.SignalChannelCreateManyUserInputEnvelope
-  set?: Prisma.SignalChannelWhereUniqueInput | Prisma.SignalChannelWhereUniqueInput[]
-  disconnect?: Prisma.SignalChannelWhereUniqueInput | Prisma.SignalChannelWhereUniqueInput[]
-  delete?: Prisma.SignalChannelWhereUniqueInput | Prisma.SignalChannelWhereUniqueInput[]
-  connect?: Prisma.SignalChannelWhereUniqueInput | Prisma.SignalChannelWhereUniqueInput[]
-  update?: Prisma.SignalChannelUpdateWithWhereUniqueWithoutUserInput | Prisma.SignalChannelUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.SignalChannelUpdateManyWithWhereWithoutUserInput | Prisma.SignalChannelUpdateManyWithWhereWithoutUserInput[]
-  deleteMany?: Prisma.SignalChannelScalarWhereInput | Prisma.SignalChannelScalarWhereInput[]
-}
-
-export type SignalChannelUncheckedUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.SignalChannelCreateWithoutUserInput, Prisma.SignalChannelUncheckedCreateWithoutUserInput> | Prisma.SignalChannelCreateWithoutUserInput[] | Prisma.SignalChannelUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.SignalChannelCreateOrConnectWithoutUserInput | Prisma.SignalChannelCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.SignalChannelUpsertWithWhereUniqueWithoutUserInput | Prisma.SignalChannelUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.SignalChannelCreateManyUserInputEnvelope
-  set?: Prisma.SignalChannelWhereUniqueInput | Prisma.SignalChannelWhereUniqueInput[]
-  disconnect?: Prisma.SignalChannelWhereUniqueInput | Prisma.SignalChannelWhereUniqueInput[]
-  delete?: Prisma.SignalChannelWhereUniqueInput | Prisma.SignalChannelWhereUniqueInput[]
-  connect?: Prisma.SignalChannelWhereUniqueInput | Prisma.SignalChannelWhereUniqueInput[]
-  update?: Prisma.SignalChannelUpdateWithWhereUniqueWithoutUserInput | Prisma.SignalChannelUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.SignalChannelUpdateManyWithWhereWithoutUserInput | Prisma.SignalChannelUpdateManyWithWhereWithoutUserInput[]
-  deleteMany?: Prisma.SignalChannelScalarWhereInput | Prisma.SignalChannelScalarWhereInput[]
 }
 
 export type SignalChannelCreateNestedManyWithoutTelegramAccountInput = {
@@ -551,74 +485,6 @@ export type SignalChannelUpdateOneWithoutMessagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SignalChannelUpdateToOneWithWhereWithoutMessagesInput, Prisma.SignalChannelUpdateWithoutMessagesInput>, Prisma.SignalChannelUncheckedUpdateWithoutMessagesInput>
 }
 
-export type SignalChannelCreateWithoutUserInput = {
-  id?: string
-  telegramChannelId?: string | null
-  username?: string | null
-  title?: string | null
-  isActive?: boolean
-  autoTradeEnabled?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  telegramAccount: Prisma.TelegramAccountCreateNestedOneWithoutChannelsInput
-  messages?: Prisma.SignalMessageCreateNestedManyWithoutSignalChannelInput
-}
-
-export type SignalChannelUncheckedCreateWithoutUserInput = {
-  id?: string
-  telegramAccountId: string
-  telegramChannelId?: string | null
-  username?: string | null
-  title?: string | null
-  isActive?: boolean
-  autoTradeEnabled?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  messages?: Prisma.SignalMessageUncheckedCreateNestedManyWithoutSignalChannelInput
-}
-
-export type SignalChannelCreateOrConnectWithoutUserInput = {
-  where: Prisma.SignalChannelWhereUniqueInput
-  create: Prisma.XOR<Prisma.SignalChannelCreateWithoutUserInput, Prisma.SignalChannelUncheckedCreateWithoutUserInput>
-}
-
-export type SignalChannelCreateManyUserInputEnvelope = {
-  data: Prisma.SignalChannelCreateManyUserInput | Prisma.SignalChannelCreateManyUserInput[]
-  skipDuplicates?: boolean
-}
-
-export type SignalChannelUpsertWithWhereUniqueWithoutUserInput = {
-  where: Prisma.SignalChannelWhereUniqueInput
-  update: Prisma.XOR<Prisma.SignalChannelUpdateWithoutUserInput, Prisma.SignalChannelUncheckedUpdateWithoutUserInput>
-  create: Prisma.XOR<Prisma.SignalChannelCreateWithoutUserInput, Prisma.SignalChannelUncheckedCreateWithoutUserInput>
-}
-
-export type SignalChannelUpdateWithWhereUniqueWithoutUserInput = {
-  where: Prisma.SignalChannelWhereUniqueInput
-  data: Prisma.XOR<Prisma.SignalChannelUpdateWithoutUserInput, Prisma.SignalChannelUncheckedUpdateWithoutUserInput>
-}
-
-export type SignalChannelUpdateManyWithWhereWithoutUserInput = {
-  where: Prisma.SignalChannelScalarWhereInput
-  data: Prisma.XOR<Prisma.SignalChannelUpdateManyMutationInput, Prisma.SignalChannelUncheckedUpdateManyWithoutUserInput>
-}
-
-export type SignalChannelScalarWhereInput = {
-  AND?: Prisma.SignalChannelScalarWhereInput | Prisma.SignalChannelScalarWhereInput[]
-  OR?: Prisma.SignalChannelScalarWhereInput[]
-  NOT?: Prisma.SignalChannelScalarWhereInput | Prisma.SignalChannelScalarWhereInput[]
-  id?: Prisma.StringFilter<"SignalChannel"> | string
-  userId?: Prisma.StringFilter<"SignalChannel"> | string
-  telegramAccountId?: Prisma.StringFilter<"SignalChannel"> | string
-  telegramChannelId?: Prisma.StringNullableFilter<"SignalChannel"> | string | null
-  username?: Prisma.StringNullableFilter<"SignalChannel"> | string | null
-  title?: Prisma.StringNullableFilter<"SignalChannel"> | string | null
-  isActive?: Prisma.BoolFilter<"SignalChannel"> | boolean
-  autoTradeEnabled?: Prisma.BoolFilter<"SignalChannel"> | boolean
-  createdAt?: Prisma.DateTimeFilter<"SignalChannel"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"SignalChannel"> | Date | string
-}
-
 export type SignalChannelCreateWithoutTelegramAccountInput = {
   id?: string
   telegramChannelId?: string | null
@@ -628,13 +494,11 @@ export type SignalChannelCreateWithoutTelegramAccountInput = {
   autoTradeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutSignalChannelsInput
   messages?: Prisma.SignalMessageCreateNestedManyWithoutSignalChannelInput
 }
 
 export type SignalChannelUncheckedCreateWithoutTelegramAccountInput = {
   id?: string
-  userId: string
   telegramChannelId?: string | null
   username?: string | null
   title?: string | null
@@ -671,6 +535,21 @@ export type SignalChannelUpdateManyWithWhereWithoutTelegramAccountInput = {
   data: Prisma.XOR<Prisma.SignalChannelUpdateManyMutationInput, Prisma.SignalChannelUncheckedUpdateManyWithoutTelegramAccountInput>
 }
 
+export type SignalChannelScalarWhereInput = {
+  AND?: Prisma.SignalChannelScalarWhereInput | Prisma.SignalChannelScalarWhereInput[]
+  OR?: Prisma.SignalChannelScalarWhereInput[]
+  NOT?: Prisma.SignalChannelScalarWhereInput | Prisma.SignalChannelScalarWhereInput[]
+  id?: Prisma.StringFilter<"SignalChannel"> | string
+  telegramAccountId?: Prisma.StringFilter<"SignalChannel"> | string
+  telegramChannelId?: Prisma.StringNullableFilter<"SignalChannel"> | string | null
+  username?: Prisma.StringNullableFilter<"SignalChannel"> | string | null
+  title?: Prisma.StringNullableFilter<"SignalChannel"> | string | null
+  isActive?: Prisma.BoolFilter<"SignalChannel"> | boolean
+  autoTradeEnabled?: Prisma.BoolFilter<"SignalChannel"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"SignalChannel"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"SignalChannel"> | Date | string
+}
+
 export type SignalChannelCreateWithoutMessagesInput = {
   id?: string
   telegramChannelId?: string | null
@@ -680,13 +559,11 @@ export type SignalChannelCreateWithoutMessagesInput = {
   autoTradeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutSignalChannelsInput
   telegramAccount: Prisma.TelegramAccountCreateNestedOneWithoutChannelsInput
 }
 
 export type SignalChannelUncheckedCreateWithoutMessagesInput = {
   id?: string
-  userId: string
   telegramAccountId: string
   telegramChannelId?: string | null
   username?: string | null
@@ -722,62 +599,10 @@ export type SignalChannelUpdateWithoutMessagesInput = {
   autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutSignalChannelsNestedInput
   telegramAccount?: Prisma.TelegramAccountUpdateOneRequiredWithoutChannelsNestedInput
 }
 
 export type SignalChannelUncheckedUpdateWithoutMessagesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  telegramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
-  telegramChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type SignalChannelCreateManyUserInput = {
-  id?: string
-  telegramAccountId: string
-  telegramChannelId?: string | null
-  username?: string | null
-  title?: string | null
-  isActive?: boolean
-  autoTradeEnabled?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type SignalChannelUpdateWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  telegramChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  telegramAccount?: Prisma.TelegramAccountUpdateOneRequiredWithoutChannelsNestedInput
-  messages?: Prisma.SignalMessageUpdateManyWithoutSignalChannelNestedInput
-}
-
-export type SignalChannelUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  telegramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
-  telegramChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  messages?: Prisma.SignalMessageUncheckedUpdateManyWithoutSignalChannelNestedInput
-}
-
-export type SignalChannelUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   telegramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
   telegramChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -791,7 +616,6 @@ export type SignalChannelUncheckedUpdateManyWithoutUserInput = {
 
 export type SignalChannelCreateManyTelegramAccountInput = {
   id?: string
-  userId: string
   telegramChannelId?: string | null
   username?: string | null
   title?: string | null
@@ -810,13 +634,11 @@ export type SignalChannelUpdateWithoutTelegramAccountInput = {
   autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutSignalChannelsNestedInput
   messages?: Prisma.SignalMessageUpdateManyWithoutSignalChannelNestedInput
 }
 
 export type SignalChannelUncheckedUpdateWithoutTelegramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   telegramChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -829,7 +651,6 @@ export type SignalChannelUncheckedUpdateWithoutTelegramAccountInput = {
 
 export type SignalChannelUncheckedUpdateManyWithoutTelegramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   telegramChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -872,7 +693,6 @@ export type SignalChannelCountOutputTypeCountMessagesArgs<ExtArgs extends runtim
 
 export type SignalChannelSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  userId?: boolean
   telegramAccountId?: boolean
   telegramChannelId?: boolean
   username?: boolean
@@ -881,7 +701,6 @@ export type SignalChannelSelect<ExtArgs extends runtime.Types.Extensions.Interna
   autoTradeEnabled?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   telegramAccount?: boolean | Prisma.TelegramAccountDefaultArgs<ExtArgs>
   messages?: boolean | Prisma.SignalChannel$messagesArgs<ExtArgs>
   _count?: boolean | Prisma.SignalChannelCountOutputTypeDefaultArgs<ExtArgs>
@@ -889,7 +708,6 @@ export type SignalChannelSelect<ExtArgs extends runtime.Types.Extensions.Interna
 
 export type SignalChannelSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  userId?: boolean
   telegramAccountId?: boolean
   telegramChannelId?: boolean
   username?: boolean
@@ -898,13 +716,11 @@ export type SignalChannelSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   autoTradeEnabled?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   telegramAccount?: boolean | Prisma.TelegramAccountDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["signalChannel"]>
 
 export type SignalChannelSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  userId?: boolean
   telegramAccountId?: boolean
   telegramChannelId?: boolean
   username?: boolean
@@ -913,13 +729,11 @@ export type SignalChannelSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   autoTradeEnabled?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   telegramAccount?: boolean | Prisma.TelegramAccountDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["signalChannel"]>
 
 export type SignalChannelSelectScalar = {
   id?: boolean
-  userId?: boolean
   telegramAccountId?: boolean
   telegramChannelId?: boolean
   username?: boolean
@@ -930,32 +744,27 @@ export type SignalChannelSelectScalar = {
   updatedAt?: boolean
 }
 
-export type SignalChannelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "telegramAccountId" | "telegramChannelId" | "username" | "title" | "isActive" | "autoTradeEnabled" | "createdAt" | "updatedAt", ExtArgs["result"]["signalChannel"]>
+export type SignalChannelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "telegramAccountId" | "telegramChannelId" | "username" | "title" | "isActive" | "autoTradeEnabled" | "createdAt" | "updatedAt", ExtArgs["result"]["signalChannel"]>
 export type SignalChannelInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   telegramAccount?: boolean | Prisma.TelegramAccountDefaultArgs<ExtArgs>
   messages?: boolean | Prisma.SignalChannel$messagesArgs<ExtArgs>
   _count?: boolean | Prisma.SignalChannelCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SignalChannelIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   telegramAccount?: boolean | Prisma.TelegramAccountDefaultArgs<ExtArgs>
 }
 export type SignalChannelIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   telegramAccount?: boolean | Prisma.TelegramAccountDefaultArgs<ExtArgs>
 }
 
 export type $SignalChannelPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SignalChannel"
   objects: {
-    user: Prisma.$UserPayload<ExtArgs>
     telegramAccount: Prisma.$TelegramAccountPayload<ExtArgs>
     messages: Prisma.$SignalMessagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    userId: string
     telegramAccountId: string
     telegramChannelId: string | null
     username: string | null
@@ -1358,7 +1167,6 @@ readonly fields: SignalChannelFieldRefs;
  */
 export interface Prisma__SignalChannelClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   telegramAccount<T extends Prisma.TelegramAccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TelegramAccountDefaultArgs<ExtArgs>>): Prisma.Prisma__TelegramAccountClient<runtime.Types.Result.GetResult<Prisma.$TelegramAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   messages<T extends Prisma.SignalChannel$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SignalChannel$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SignalMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1391,7 +1199,6 @@ export interface Prisma__SignalChannelClient<T, Null = never, ExtArgs extends ru
  */
 export interface SignalChannelFieldRefs {
   readonly id: Prisma.FieldRef<"SignalChannel", 'String'>
-  readonly userId: Prisma.FieldRef<"SignalChannel", 'String'>
   readonly telegramAccountId: Prisma.FieldRef<"SignalChannel", 'String'>
   readonly telegramChannelId: Prisma.FieldRef<"SignalChannel", 'String'>
   readonly username: Prisma.FieldRef<"SignalChannel", 'String'>

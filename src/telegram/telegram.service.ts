@@ -13,6 +13,7 @@ import { StartLoginDto } from './dto/start-login.dto';
 import { Dialog } from 'telegram/tl/custom/dialog';
 import { NewMessage } from 'telegram/events';
 import { SignalsService } from '../signals/signals.service';
+import { AdminNotifierService } from 'src/notifications/admin-notifier.service';
 
 type ListenerStatus = {
   telegramAccountId: string;
@@ -41,10 +42,27 @@ type ListenerStatus = {
 
 @Injectable()
 export class TelegramService {
+    constructor(
+    private readonly configService: ConfigService,
+    private readonly prisma: PrismaService,
+    private readonly signalsService: SignalsService,
+    private readonly notifier: AdminNotifierService,
+  ) {
+    const apiId = this.configService.get<string>('TELEGRAM_API_ID');
+    const apiHash = this.configService.get<string>('TELEGRAM_API_HASH');
+    if (!apiId || !apiHash) {
+      throw new Error('TELEGRAM_API_ID and TELEGRAM_API_HASH are required');
+    }
+
+    this.apiId = Number(apiId);
+    this.apiHash = apiHash;
+  }
   private readonly apiId: number;
   private readonly apiHash: string;
   private listenerClients = new Map<string, TelegramClient>();
   private readonly listenerStatuses = new Map<string, ListenerStatus>();
+
+  
   private readonly loginClients = new Map<string, TelegramClient>();
   private async findDialogEntityByChannelId(
     client: TelegramClient,
@@ -71,20 +89,7 @@ export class TelegramService {
     if (value.startsWith('-')) value = value.slice(1);
     return value;
   }
-  constructor(
-    private readonly configService: ConfigService,
-    private readonly prisma: PrismaService,
-    private readonly signalsService: SignalsService,
-  ) {
-    const apiId = this.configService.get<string>('TELEGRAM_API_ID');
-    const apiHash = this.configService.get<string>('TELEGRAM_API_HASH');
-    if (!apiId || !apiHash) {
-      throw new Error('TELEGRAM_API_ID and TELEGRAM_API_HASH are required');
-    }
 
-    this.apiId = Number(apiId);
-    this.apiHash = apiHash;
-  }
   private async createClientFromStoredSession(telegramAccountId: string) {
     const account = await this.prisma.telegramAccount.findUnique({
       where: { id: telegramAccountId },
@@ -156,6 +161,7 @@ export class TelegramService {
     if (this.listenerClients.has(telegramAccountId)) {
       throw new BadRequestException('Listener is already running');
     }
+    console.log(`Starting listener for Telegram account ${telegramAccountId} and channel ${channelId}`);
 
     let client: TelegramClient | undefined;
 
@@ -200,12 +206,7 @@ export class TelegramService {
 
       const normalizedChannelId = this.normalizeTelegramChannelId(channelId);
 
-      const telegramAccount =
-        await this.prisma.telegramAccount.findUniqueOrThrow({
-          where: { id: telegramAccountId },
-          select: { userId: true },
-        });
-
+   
       const signalChannel = await this.prisma.signalChannel.upsert({
         where: {
           telegramAccountId_telegramChannelId: {
@@ -219,7 +220,6 @@ export class TelegramService {
           isActive: true,
         },
         create: {
-          userId: telegramAccount.userId,
           telegramAccountId,
           telegramChannelId: normalizedChannelId,
           title: entity.title ?? null,
@@ -247,6 +247,7 @@ export class TelegramService {
         status.lastMessageAt = new Date();
 
         if (!this.signalsService.isPotentialSignal(text)) {
+          this.notifier.notify(`Message received but not a potential signal:\n , ${text}`  );
           return;
         }
 
@@ -495,14 +496,7 @@ export class TelegramService {
       create: {
         phoneNumber,
         sessionString,
-        status: 'CONNECTED',
-
-        // فعلاً چون سیستم auth واقعی نداریم، user اول را برمی‌داریم
-        user: {
-          connect: {
-            email: 'admin@example.com',
-          },
-        },
+        status: 'CONNECTED'
       },
     });
 

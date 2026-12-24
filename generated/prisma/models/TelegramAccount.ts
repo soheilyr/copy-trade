@@ -26,7 +26,6 @@ export type AggregateTelegramAccount = {
 
 export type TelegramAccountMinAggregateOutputType = {
   id: string | null
-  userId: string | null
   phoneNumber: string | null
   sessionString: string | null
   status: $Enums.TelegramAccountStatus | null
@@ -37,7 +36,6 @@ export type TelegramAccountMinAggregateOutputType = {
 
 export type TelegramAccountMaxAggregateOutputType = {
   id: string | null
-  userId: string | null
   phoneNumber: string | null
   sessionString: string | null
   status: $Enums.TelegramAccountStatus | null
@@ -48,7 +46,6 @@ export type TelegramAccountMaxAggregateOutputType = {
 
 export type TelegramAccountCountAggregateOutputType = {
   id: number
-  userId: number
   phoneNumber: number
   sessionString: number
   status: number
@@ -61,7 +58,6 @@ export type TelegramAccountCountAggregateOutputType = {
 
 export type TelegramAccountMinAggregateInputType = {
   id?: true
-  userId?: true
   phoneNumber?: true
   sessionString?: true
   status?: true
@@ -72,7 +68,6 @@ export type TelegramAccountMinAggregateInputType = {
 
 export type TelegramAccountMaxAggregateInputType = {
   id?: true
-  userId?: true
   phoneNumber?: true
   sessionString?: true
   status?: true
@@ -83,7 +78,6 @@ export type TelegramAccountMaxAggregateInputType = {
 
 export type TelegramAccountCountAggregateInputType = {
   id?: true
-  userId?: true
   phoneNumber?: true
   sessionString?: true
   status?: true
@@ -167,7 +161,6 @@ export type TelegramAccountGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 
 export type TelegramAccountGroupByOutputType = {
   id: string
-  userId: string
   phoneNumber: string
   sessionString: string | null
   status: $Enums.TelegramAccountStatus
@@ -199,27 +192,23 @@ export type TelegramAccountWhereInput = {
   OR?: Prisma.TelegramAccountWhereInput[]
   NOT?: Prisma.TelegramAccountWhereInput | Prisma.TelegramAccountWhereInput[]
   id?: Prisma.StringFilter<"TelegramAccount"> | string
-  userId?: Prisma.StringFilter<"TelegramAccount"> | string
   phoneNumber?: Prisma.StringFilter<"TelegramAccount"> | string
   sessionString?: Prisma.StringNullableFilter<"TelegramAccount"> | string | null
   status?: Prisma.EnumTelegramAccountStatusFilter<"TelegramAccount"> | $Enums.TelegramAccountStatus
   lastError?: Prisma.StringNullableFilter<"TelegramAccount"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TelegramAccount"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TelegramAccount"> | Date | string
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   channels?: Prisma.SignalChannelListRelationFilter
 }
 
 export type TelegramAccountOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
   sessionString?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   lastError?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  user?: Prisma.UserOrderByWithRelationInput
   channels?: Prisma.SignalChannelOrderByRelationAggregateInput
 }
 
@@ -229,19 +218,16 @@ export type TelegramAccountWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.TelegramAccountWhereInput | Prisma.TelegramAccountWhereInput[]
   OR?: Prisma.TelegramAccountWhereInput[]
   NOT?: Prisma.TelegramAccountWhereInput | Prisma.TelegramAccountWhereInput[]
-  userId?: Prisma.StringFilter<"TelegramAccount"> | string
   sessionString?: Prisma.StringNullableFilter<"TelegramAccount"> | string | null
   status?: Prisma.EnumTelegramAccountStatusFilter<"TelegramAccount"> | $Enums.TelegramAccountStatus
   lastError?: Prisma.StringNullableFilter<"TelegramAccount"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TelegramAccount"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TelegramAccount"> | Date | string
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   channels?: Prisma.SignalChannelListRelationFilter
 }, "id" | "phoneNumber">
 
 export type TelegramAccountOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
   sessionString?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -258,7 +244,6 @@ export type TelegramAccountScalarWhereWithAggregatesInput = {
   OR?: Prisma.TelegramAccountScalarWhereWithAggregatesInput[]
   NOT?: Prisma.TelegramAccountScalarWhereWithAggregatesInput | Prisma.TelegramAccountScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"TelegramAccount"> | string
-  userId?: Prisma.StringWithAggregatesFilter<"TelegramAccount"> | string
   phoneNumber?: Prisma.StringWithAggregatesFilter<"TelegramAccount"> | string
   sessionString?: Prisma.StringNullableWithAggregatesFilter<"TelegramAccount"> | string | null
   status?: Prisma.EnumTelegramAccountStatusWithAggregatesFilter<"TelegramAccount"> | $Enums.TelegramAccountStatus
@@ -275,13 +260,11 @@ export type TelegramAccountCreateInput = {
   lastError?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutTelegramAccountsInput
   channels?: Prisma.SignalChannelCreateNestedManyWithoutTelegramAccountInput
 }
 
 export type TelegramAccountUncheckedCreateInput = {
   id?: string
-  userId: string
   phoneNumber: string
   sessionString?: string | null
   status?: $Enums.TelegramAccountStatus
@@ -299,13 +282,11 @@ export type TelegramAccountUpdateInput = {
   lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutTelegramAccountsNestedInput
   channels?: Prisma.SignalChannelUpdateManyWithoutTelegramAccountNestedInput
 }
 
 export type TelegramAccountUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   sessionString?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTelegramAccountStatusFieldUpdateOperationsInput | $Enums.TelegramAccountStatus
@@ -317,7 +298,6 @@ export type TelegramAccountUncheckedUpdateInput = {
 
 export type TelegramAccountCreateManyInput = {
   id?: string
-  userId: string
   phoneNumber: string
   sessionString?: string | null
   status?: $Enums.TelegramAccountStatus
@@ -338,7 +318,6 @@ export type TelegramAccountUpdateManyMutationInput = {
 
 export type TelegramAccountUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   sessionString?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTelegramAccountStatusFieldUpdateOperationsInput | $Enums.TelegramAccountStatus
@@ -347,19 +326,8 @@ export type TelegramAccountUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type TelegramAccountListRelationFilter = {
-  every?: Prisma.TelegramAccountWhereInput
-  some?: Prisma.TelegramAccountWhereInput
-  none?: Prisma.TelegramAccountWhereInput
-}
-
-export type TelegramAccountOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
 export type TelegramAccountCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
   sessionString?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -370,7 +338,6 @@ export type TelegramAccountCountOrderByAggregateInput = {
 
 export type TelegramAccountMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
   sessionString?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -381,7 +348,6 @@ export type TelegramAccountMaxOrderByAggregateInput = {
 
 export type TelegramAccountMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
   sessionString?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -395,46 +361,8 @@ export type TelegramAccountScalarRelationFilter = {
   isNot?: Prisma.TelegramAccountWhereInput
 }
 
-export type TelegramAccountCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.TelegramAccountCreateWithoutUserInput, Prisma.TelegramAccountUncheckedCreateWithoutUserInput> | Prisma.TelegramAccountCreateWithoutUserInput[] | Prisma.TelegramAccountUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.TelegramAccountCreateOrConnectWithoutUserInput | Prisma.TelegramAccountCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.TelegramAccountCreateManyUserInputEnvelope
-  connect?: Prisma.TelegramAccountWhereUniqueInput | Prisma.TelegramAccountWhereUniqueInput[]
-}
-
-export type TelegramAccountUncheckedCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.TelegramAccountCreateWithoutUserInput, Prisma.TelegramAccountUncheckedCreateWithoutUserInput> | Prisma.TelegramAccountCreateWithoutUserInput[] | Prisma.TelegramAccountUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.TelegramAccountCreateOrConnectWithoutUserInput | Prisma.TelegramAccountCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.TelegramAccountCreateManyUserInputEnvelope
-  connect?: Prisma.TelegramAccountWhereUniqueInput | Prisma.TelegramAccountWhereUniqueInput[]
-}
-
-export type TelegramAccountUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.TelegramAccountCreateWithoutUserInput, Prisma.TelegramAccountUncheckedCreateWithoutUserInput> | Prisma.TelegramAccountCreateWithoutUserInput[] | Prisma.TelegramAccountUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.TelegramAccountCreateOrConnectWithoutUserInput | Prisma.TelegramAccountCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.TelegramAccountUpsertWithWhereUniqueWithoutUserInput | Prisma.TelegramAccountUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.TelegramAccountCreateManyUserInputEnvelope
-  set?: Prisma.TelegramAccountWhereUniqueInput | Prisma.TelegramAccountWhereUniqueInput[]
-  disconnect?: Prisma.TelegramAccountWhereUniqueInput | Prisma.TelegramAccountWhereUniqueInput[]
-  delete?: Prisma.TelegramAccountWhereUniqueInput | Prisma.TelegramAccountWhereUniqueInput[]
-  connect?: Prisma.TelegramAccountWhereUniqueInput | Prisma.TelegramAccountWhereUniqueInput[]
-  update?: Prisma.TelegramAccountUpdateWithWhereUniqueWithoutUserInput | Prisma.TelegramAccountUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.TelegramAccountUpdateManyWithWhereWithoutUserInput | Prisma.TelegramAccountUpdateManyWithWhereWithoutUserInput[]
-  deleteMany?: Prisma.TelegramAccountScalarWhereInput | Prisma.TelegramAccountScalarWhereInput[]
-}
-
-export type TelegramAccountUncheckedUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.TelegramAccountCreateWithoutUserInput, Prisma.TelegramAccountUncheckedCreateWithoutUserInput> | Prisma.TelegramAccountCreateWithoutUserInput[] | Prisma.TelegramAccountUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.TelegramAccountCreateOrConnectWithoutUserInput | Prisma.TelegramAccountCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.TelegramAccountUpsertWithWhereUniqueWithoutUserInput | Prisma.TelegramAccountUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.TelegramAccountCreateManyUserInputEnvelope
-  set?: Prisma.TelegramAccountWhereUniqueInput | Prisma.TelegramAccountWhereUniqueInput[]
-  disconnect?: Prisma.TelegramAccountWhereUniqueInput | Prisma.TelegramAccountWhereUniqueInput[]
-  delete?: Prisma.TelegramAccountWhereUniqueInput | Prisma.TelegramAccountWhereUniqueInput[]
-  connect?: Prisma.TelegramAccountWhereUniqueInput | Prisma.TelegramAccountWhereUniqueInput[]
-  update?: Prisma.TelegramAccountUpdateWithWhereUniqueWithoutUserInput | Prisma.TelegramAccountUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.TelegramAccountUpdateManyWithWhereWithoutUserInput | Prisma.TelegramAccountUpdateManyWithWhereWithoutUserInput[]
-  deleteMany?: Prisma.TelegramAccountScalarWhereInput | Prisma.TelegramAccountScalarWhereInput[]
+export type StringFieldUpdateOperationsInput = {
+  set?: string
 }
 
 export type NullableStringFieldUpdateOperationsInput = {
@@ -443,6 +371,10 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type EnumTelegramAccountStatusFieldUpdateOperationsInput = {
   set?: $Enums.TelegramAccountStatus
+}
+
+export type DateTimeFieldUpdateOperationsInput = {
+  set?: Date | string
 }
 
 export type TelegramAccountCreateNestedOneWithoutChannelsInput = {
@@ -459,68 +391,6 @@ export type TelegramAccountUpdateOneRequiredWithoutChannelsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TelegramAccountUpdateToOneWithWhereWithoutChannelsInput, Prisma.TelegramAccountUpdateWithoutChannelsInput>, Prisma.TelegramAccountUncheckedUpdateWithoutChannelsInput>
 }
 
-export type TelegramAccountCreateWithoutUserInput = {
-  id?: string
-  phoneNumber: string
-  sessionString?: string | null
-  status?: $Enums.TelegramAccountStatus
-  lastError?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  channels?: Prisma.SignalChannelCreateNestedManyWithoutTelegramAccountInput
-}
-
-export type TelegramAccountUncheckedCreateWithoutUserInput = {
-  id?: string
-  phoneNumber: string
-  sessionString?: string | null
-  status?: $Enums.TelegramAccountStatus
-  lastError?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  channels?: Prisma.SignalChannelUncheckedCreateNestedManyWithoutTelegramAccountInput
-}
-
-export type TelegramAccountCreateOrConnectWithoutUserInput = {
-  where: Prisma.TelegramAccountWhereUniqueInput
-  create: Prisma.XOR<Prisma.TelegramAccountCreateWithoutUserInput, Prisma.TelegramAccountUncheckedCreateWithoutUserInput>
-}
-
-export type TelegramAccountCreateManyUserInputEnvelope = {
-  data: Prisma.TelegramAccountCreateManyUserInput | Prisma.TelegramAccountCreateManyUserInput[]
-  skipDuplicates?: boolean
-}
-
-export type TelegramAccountUpsertWithWhereUniqueWithoutUserInput = {
-  where: Prisma.TelegramAccountWhereUniqueInput
-  update: Prisma.XOR<Prisma.TelegramAccountUpdateWithoutUserInput, Prisma.TelegramAccountUncheckedUpdateWithoutUserInput>
-  create: Prisma.XOR<Prisma.TelegramAccountCreateWithoutUserInput, Prisma.TelegramAccountUncheckedCreateWithoutUserInput>
-}
-
-export type TelegramAccountUpdateWithWhereUniqueWithoutUserInput = {
-  where: Prisma.TelegramAccountWhereUniqueInput
-  data: Prisma.XOR<Prisma.TelegramAccountUpdateWithoutUserInput, Prisma.TelegramAccountUncheckedUpdateWithoutUserInput>
-}
-
-export type TelegramAccountUpdateManyWithWhereWithoutUserInput = {
-  where: Prisma.TelegramAccountScalarWhereInput
-  data: Prisma.XOR<Prisma.TelegramAccountUpdateManyMutationInput, Prisma.TelegramAccountUncheckedUpdateManyWithoutUserInput>
-}
-
-export type TelegramAccountScalarWhereInput = {
-  AND?: Prisma.TelegramAccountScalarWhereInput | Prisma.TelegramAccountScalarWhereInput[]
-  OR?: Prisma.TelegramAccountScalarWhereInput[]
-  NOT?: Prisma.TelegramAccountScalarWhereInput | Prisma.TelegramAccountScalarWhereInput[]
-  id?: Prisma.StringFilter<"TelegramAccount"> | string
-  userId?: Prisma.StringFilter<"TelegramAccount"> | string
-  phoneNumber?: Prisma.StringFilter<"TelegramAccount"> | string
-  sessionString?: Prisma.StringNullableFilter<"TelegramAccount"> | string | null
-  status?: Prisma.EnumTelegramAccountStatusFilter<"TelegramAccount"> | $Enums.TelegramAccountStatus
-  lastError?: Prisma.StringNullableFilter<"TelegramAccount"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"TelegramAccount"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"TelegramAccount"> | Date | string
-}
-
 export type TelegramAccountCreateWithoutChannelsInput = {
   id?: string
   phoneNumber: string
@@ -529,12 +399,10 @@ export type TelegramAccountCreateWithoutChannelsInput = {
   lastError?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutTelegramAccountsInput
 }
 
 export type TelegramAccountUncheckedCreateWithoutChannelsInput = {
   id?: string
-  userId: string
   phoneNumber: string
   sessionString?: string | null
   status?: $Enums.TelegramAccountStatus
@@ -567,53 +435,9 @@ export type TelegramAccountUpdateWithoutChannelsInput = {
   lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutTelegramAccountsNestedInput
 }
 
 export type TelegramAccountUncheckedUpdateWithoutChannelsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  sessionString?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumTelegramAccountStatusFieldUpdateOperationsInput | $Enums.TelegramAccountStatus
-  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type TelegramAccountCreateManyUserInput = {
-  id?: string
-  phoneNumber: string
-  sessionString?: string | null
-  status?: $Enums.TelegramAccountStatus
-  lastError?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type TelegramAccountUpdateWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  sessionString?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumTelegramAccountStatusFieldUpdateOperationsInput | $Enums.TelegramAccountStatus
-  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  channels?: Prisma.SignalChannelUpdateManyWithoutTelegramAccountNestedInput
-}
-
-export type TelegramAccountUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  sessionString?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumTelegramAccountStatusFieldUpdateOperationsInput | $Enums.TelegramAccountStatus
-  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  channels?: Prisma.SignalChannelUncheckedUpdateManyWithoutTelegramAccountNestedInput
-}
-
-export type TelegramAccountUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   sessionString?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -656,45 +480,38 @@ export type TelegramAccountCountOutputTypeCountChannelsArgs<ExtArgs extends runt
 
 export type TelegramAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  userId?: boolean
   phoneNumber?: boolean
   sessionString?: boolean
   status?: boolean
   lastError?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   channels?: boolean | Prisma.TelegramAccount$channelsArgs<ExtArgs>
   _count?: boolean | Prisma.TelegramAccountCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["telegramAccount"]>
 
 export type TelegramAccountSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  userId?: boolean
   phoneNumber?: boolean
   sessionString?: boolean
   status?: boolean
   lastError?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["telegramAccount"]>
 
 export type TelegramAccountSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  userId?: boolean
   phoneNumber?: boolean
   sessionString?: boolean
   status?: boolean
   lastError?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["telegramAccount"]>
 
 export type TelegramAccountSelectScalar = {
   id?: boolean
-  userId?: boolean
   phoneNumber?: boolean
   sessionString?: boolean
   status?: boolean
@@ -703,28 +520,21 @@ export type TelegramAccountSelectScalar = {
   updatedAt?: boolean
 }
 
-export type TelegramAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "phoneNumber" | "sessionString" | "status" | "lastError" | "createdAt" | "updatedAt", ExtArgs["result"]["telegramAccount"]>
+export type TelegramAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "phoneNumber" | "sessionString" | "status" | "lastError" | "createdAt" | "updatedAt", ExtArgs["result"]["telegramAccount"]>
 export type TelegramAccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   channels?: boolean | Prisma.TelegramAccount$channelsArgs<ExtArgs>
   _count?: boolean | Prisma.TelegramAccountCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type TelegramAccountIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}
-export type TelegramAccountIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}
+export type TelegramAccountIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type TelegramAccountIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $TelegramAccountPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "TelegramAccount"
   objects: {
-    user: Prisma.$UserPayload<ExtArgs>
     channels: Prisma.$SignalChannelPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    userId: string
     phoneNumber: string
     sessionString: string | null
     status: $Enums.TelegramAccountStatus
@@ -1125,7 +935,6 @@ readonly fields: TelegramAccountFieldRefs;
  */
 export interface Prisma__TelegramAccountClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   channels<T extends Prisma.TelegramAccount$channelsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TelegramAccount$channelsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SignalChannelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1157,7 +966,6 @@ export interface Prisma__TelegramAccountClient<T, Null = never, ExtArgs extends 
  */
 export interface TelegramAccountFieldRefs {
   readonly id: Prisma.FieldRef<"TelegramAccount", 'String'>
-  readonly userId: Prisma.FieldRef<"TelegramAccount", 'String'>
   readonly phoneNumber: Prisma.FieldRef<"TelegramAccount", 'String'>
   readonly sessionString: Prisma.FieldRef<"TelegramAccount", 'String'>
   readonly status: Prisma.FieldRef<"TelegramAccount", 'TelegramAccountStatus'>
@@ -1418,10 +1226,6 @@ export type TelegramAccountCreateManyAndReturnArgs<ExtArgs extends runtime.Types
    */
   data: Prisma.TelegramAccountCreateManyInput | Prisma.TelegramAccountCreateManyInput[]
   skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.TelegramAccountIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1492,10 +1296,6 @@ export type TelegramAccountUpdateManyAndReturnArgs<ExtArgs extends runtime.Types
    * Limit how many TelegramAccounts to update.
    */
   limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.TelegramAccountIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

@@ -8,12 +8,10 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/User'
 export type * from './models/TelegramAccount'
 export type * from './models/SignalChannel'
 export type * from './models/SignalMessage'
 export type * from './models/ParsedSignal'
 export type * from './models/TradeOrder'
 export type * from './models/TradeEvent'
-export type * from './models/BotSetting'
 export type * from './commonInputTypes'

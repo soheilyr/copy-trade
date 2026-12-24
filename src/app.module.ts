@@ -3,8 +3,6 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { ConfigModule } from '@nestjs/config';
-import { UsersModule } from './users/users.module';
-import { BotSettingsModule } from './bot-settings/bot-settings.module';
 import { TelegramModule } from './telegram/telegram.module';
 import { SignalsModule } from './signals/signals.module';
 import { ToobitModule } from './toobit/toobit.module';
@@ -18,8 +16,6 @@ import { TradingModule } from './trading/trading.module';
     ConfigModule.forRoot({
       isGlobal: true,
     }),
-    UsersModule,
-    BotSettingsModule,
     TelegramModule,
     SignalsModule,
     ToobitModule,
