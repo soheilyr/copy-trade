@@ -61,7 +61,16 @@ export class TelegramService {
   private readonly apiHash: string;
   private listenerClients = new Map<string, TelegramClient>();
   private readonly listenerStatuses = new Map<string, ListenerStatus>();
+  private readonly listenerHandlers = new Map<
+    string,
+    {
+      handler: (event: any) => Promise<void>;
+      eventBuilder: NewMessage;
+    }
+  >();
+  private readonly listenerStops = new Map<string, () => void>();
 
+  private readonly recoveryTimers = new Map<string, NodeJS.Timeout>();
   private readonly loginClients = new Map<string, TelegramClient>();
   private async findDialogEntityByChannelId(
     client: TelegramClient,
@@ -153,6 +162,7 @@ export class TelegramService {
       await client.disconnect();
     }
   }
+
   async startSignalChannelListener(
     telegramAccountId: string,
     channelId: string,
@@ -160,9 +170,6 @@ export class TelegramService {
     if (this.listenerClients.has(telegramAccountId)) {
       throw new BadRequestException('Listener is already running');
     }
-    console.log(
-      `Starting listener for Telegram account ${telegramAccountId} and channel ${channelId}`,
-    );
 
     let client: TelegramClient | undefined;
 
@@ -181,12 +188,13 @@ export class TelegramService {
     this.listenerStatuses.set(telegramAccountId, status);
 
     try {
+      // 1. Create client
       const result =
         await this.createClientFromStoredSession(telegramAccountId);
 
       client = result.client;
 
-      // 1. Verify Telegram authorization and RPC connectivity
+      // 2. Verify authorization
       const me = await client.getMe();
 
       if (!me) {
@@ -195,7 +203,7 @@ export class TelegramService {
 
       status.isAuthorized = true;
 
-      // 2. Resolve target channel
+      // 3. Resolve channel
       const entity = await this.findDialogEntityByChannelId(client, channelId);
 
       if (!entity) {
@@ -226,53 +234,63 @@ export class TelegramService {
           username: entity.username ?? null,
         },
       });
+
       console.log('RESOLVED CHANNEL:', {
         title: entity.title,
         id: entity.id.toString(),
         className: entity.className,
-        normalizedId: normalizedChannelId,
-      });
-      // 3. Register event handler
-      const eventBuilder = new NewMessage({
-        chats: [`${BigInt(normalizedChannelId)}`],
-        incoming: true,
       });
 
-      const handler = async (event: any) => {
-        console.log('========== NEW MESSAGE ==========');
+      // 4. Message processing state
+      const processingIds = new Set<number>();
+      const processedIds = new Set<number>();
 
-        console.log('Event:', event);
-        const message = event.message;
-        console.log('Message ', message);
-        console.log('Message message:', message.message);
-        console.log('Message media:', message.media?.className);
-        console.log('Reply Markup:', message.replyMarkup?.className);
+      let lastPolledId = 0;
+      let recoveryRunning = false;
+      let stopped = false;
 
-        if (!message) return;
+      const processMessage = async (message: any) => {
+        if (!message || !message.id) return;
 
-        status.lastEventAt = new Date();
-        status.receivedMessages++;
+        const messageId = Number(message.id);
 
-        const text = message.message ?? '';
-
-        if (!text.trim()) return;
-
-        status.lastMessageAt = new Date();
-
-        if (!this.signalsService.isPotentialSignal(text)) {
-          this.notifier.notify(
-            `Message received but not a potential signal:\n , ${text}`,
-          );
+        if (processingIds.has(messageId) || processedIds.has(messageId)) {
           return;
         }
 
-        status.detectedSignals++;
-        status.lastSignalAt = new Date();
+        processingIds.add(messageId);
 
         try {
+          status.lastEventAt = new Date();
+          status.receivedMessages++;
+
+          const text = message.message ?? '';
+
+          console.log('TELEGRAM MESSAGE:', {
+            id: messageId,
+            text,
+            media: message.media?.className,
+            replyMarkup: message.replyMarkup?.className,
+          });
+
+          if (!text.trim()) {
+            processedIds.add(messageId);
+            return;
+          }
+
+          status.lastMessageAt = new Date();
+
+          if (!this.signalsService.isPotentialSignal(text)) {
+            processedIds.add(messageId);
+            return;
+          }
+
+          status.detectedSignals++;
+          status.lastSignalAt = new Date();
+
           await this.signalsService.processTelegramMessage({
             channelId: signalChannel.id,
-            messageId: message.id,
+            messageId,
             text,
             receivedAt: message.date
               ? new Date(message.date * 1000)
@@ -281,20 +299,129 @@ export class TelegramService {
 
           status.processedSignals++;
           status.lastSignalProcessedAt = new Date();
+
+          processedIds.add(messageId);
         } catch (error) {
-          console.error('Signal processing failed', error);
+          console.error(
+            `Failed to process Telegram message ${messageId}`,
+            error,
+          );
+
+          // Do not mark as processed.
+          // Recovery can retry it.
+        } finally {
+          processingIds.delete(messageId);
         }
+      };
+
+      // 5. Register REAL-TIME listener
+      const eventBuilder = new NewMessage({
+        chats: [normalizedChannelId],
+        incoming: true,
+      });
+
+      const handler = async (event: any) => {
+        await processMessage(event.message);
       };
 
       client.addEventHandler(handler, eventBuilder);
 
+      this.listenerHandlers.set(telegramAccountId, {
+        handler,
+        eventBuilder,
+      });
+
       status.handlerRegistered = true;
+
+      // 6. Establish initial recovery checkpoint
+      const latestMessages = await client.getMessages(entity, {
+        limit: 1,
+      });
+
+      lastPolledId = latestMessages[0]?.id ?? 0;
+
+      console.log('INITIAL MESSAGE CHECKPOINT:', lastPolledId);
+
+      // 7. Recovery loop
+      const recoveryLoop = async () => {
+        if (stopped || recoveryRunning) return;
+
+        recoveryRunning = true;
+
+        try {
+          if (!client || !client.connected) {
+            throw new Error('Telegram client disconnected');
+          }
+
+          const messages = await client.getMessages(entity, {
+            minId: lastPolledId,
+            limit: 100,
+          });
+
+          // Telegram returns messages in descending order.
+          const sortedMessages = [...messages].sort((a, b) => a.id - b.id);
+
+          for (const message of sortedMessages) {
+            if (stopped) break;
+
+            await processMessage(message);
+
+            // Advance recovery checkpoint only after successful
+            // processing or an intentional skip.
+            if (processedIds.has(message.id)) {
+              lastPolledId = Math.max(lastPolledId, message.id);
+            } else {
+              // Retry this message in the next recovery cycle.
+              break;
+            }
+          }
+
+          status.lastHeartbeatAt = new Date();
+
+          if (messages.length > 0) {
+            console.log('RECOVERY CHECK:', {
+              fetched: messages.length,
+              lastPolledId,
+            });
+          }
+        } catch (error) {
+          console.error('CHANNEL RECOVERY ERROR:', error);
+          status.lastError =
+            error instanceof Error ? error.message : String(error);
+        } finally {
+          recoveryRunning = false;
+
+          if (!stopped) {
+            const timer = setTimeout(recoveryLoop, 5000);
+
+            this.recoveryTimers.set(telegramAccountId, timer);
+          }
+        }
+      };
+
+      // 8. Start recovery
+      this.listenerClients.set(telegramAccountId, client);
+
       status.status = 'CONNECTED';
       status.startedAt = new Date();
       status.lastHeartbeatAt = new Date();
 
-      this.listenerClients.set(telegramAccountId, client);
+      void recoveryLoop();
+      this.listenerStops.set(telegramAccountId, () => {
+        stopped = true;
 
+        const timer = this.recoveryTimers.get(telegramAccountId);
+
+        if (timer) {
+          clearTimeout(timer);
+          this.recoveryTimers.delete(telegramAccountId);
+        }
+
+        client?.removeEventHandler(handler, eventBuilder);
+
+        this.listenerHandlers.delete(telegramAccountId);
+        this.listenerStops.delete(telegramAccountId);
+      });
       return {
         success: true,
         message: `Started listening to ${entity.title}`,
@@ -313,6 +440,7 @@ export class TelegramService {
       throw error;
     }
   }
+
   async checkListenerHealth(telegramAccountId: string) {
     const client = this.listenerClients.get(telegramAccountId);
     const status = this.listenerStatuses.get(telegramAccountId);
@@ -366,27 +494,27 @@ export class TelegramService {
 
   async stopSignalChannelListener(telegramAccountId: string) {
     const client = this.listenerClients.get(telegramAccountId);
-    if (!client) return false;
 
-    // remove the map entry first so a concurrent start can't reuse a dying client
+    if (!client) {
+      throw new BadRequestException('Listener is not running');
+    }
+
+    this.listenerStops.get(telegramAccountId)?.();
+
+    await client.disconnect();
+
     this.listenerClients.delete(telegramAccountId);
 
-    try {
-      // remove all event handlers registered on this client
-      for (const [event, callback] of client.listEventHandlers()) {
-        client.removeEventHandler(callback, event);
-      }
-    } catch (error) {
-      console.error('Failed to remove event handlers', error);
+    const status = this.listenerStatuses.get(telegramAccountId);
+
+    if (status) {
+      status.status = 'DISCONNECTED';
     }
 
-    try {
-      await client.disconnect();
-    } catch (error) {
-      console.error('Failed to disconnect client', error);
-    }
-
-    return true;
+    return {
+      success: true,
+      message: 'Listener stopped successfully',
+    };
   }
 
   async getAccountChannels(telegramAccountId: string) {
@@ -586,8 +714,10 @@ export class TelegramService {
         telegramAccountId,
         channelId,
         count: messages.length,
+
         messages: messages.map((message: any) => ({
           id: message.id,
+          message: message,
           text: message.message ?? '',
           date: message.date
             ? new Date(message.date * 1000).toISOString()
