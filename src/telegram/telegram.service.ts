@@ -226,12 +226,20 @@ export class TelegramService {
           username: entity.username ?? null,
         },
       });
-
+      console.log('RESOLVED CHANNEL:', {
+        title: entity.title,
+        id: entity.id.toString(),
+        className: entity.className,
+        normalizedId: normalizedChannelId,
+      });
       // 3. Register event handler
-      const eventBuilder = new NewMessage({});
+      const eventBuilder = new NewMessage({
+        chats: [`${BigInt(normalizedChannelId)}`],
+      });
 
       const handler = async (event: any) => {
         console.log('========== NEW MESSAGE ==========');
+
         console.log('Event:', event);
         const message = event.message;
         console.log('Message ', message);
