@@ -228,9 +228,7 @@ export class TelegramService {
       });
 
       // 3. Register event handler
-      const eventBuilder = new NewMessage({
-        chats: [entity],
-      });
+      const eventBuilder = new NewMessage({});
 
       const handler = async (event: any) => {
         console.log('========== NEW MESSAGE ==========');
