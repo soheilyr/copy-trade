@@ -42,7 +42,7 @@ type ListenerStatus = {
 
 @Injectable()
 export class TelegramService {
-    constructor(
+  constructor(
     private readonly configService: ConfigService,
     private readonly prisma: PrismaService,
     private readonly signalsService: SignalsService,
@@ -62,7 +62,6 @@ export class TelegramService {
   private listenerClients = new Map<string, TelegramClient>();
   private readonly listenerStatuses = new Map<string, ListenerStatus>();
 
-  
   private readonly loginClients = new Map<string, TelegramClient>();
   private async findDialogEntityByChannelId(
     client: TelegramClient,
@@ -161,7 +160,9 @@ export class TelegramService {
     if (this.listenerClients.has(telegramAccountId)) {
       throw new BadRequestException('Listener is already running');
     }
-    console.log(`Starting listener for Telegram account ${telegramAccountId} and channel ${channelId}`);
+    console.log(
+      `Starting listener for Telegram account ${telegramAccountId} and channel ${channelId}`,
+    );
 
     let client: TelegramClient | undefined;
 
@@ -206,7 +207,6 @@ export class TelegramService {
 
       const normalizedChannelId = this.normalizeTelegramChannelId(channelId);
 
-   
       const signalChannel = await this.prisma.signalChannel.upsert({
         where: {
           telegramAccountId_telegramChannelId: {
@@ -233,7 +233,14 @@ export class TelegramService {
       });
 
       const handler = async (event: any) => {
+        console.log('========== NEW MESSAGE ==========');
+
+        console.log('Event:', event);
         const message = event.message;
+        console.log('Message ', message);
+        console.log('Message message:', message.message);
+        console.log('Message media:', message.media?.className);
+        console.log('Reply Markup:', message.replyMarkup?.className);
 
         if (!message) return;
 
@@ -247,7 +254,9 @@ export class TelegramService {
         status.lastMessageAt = new Date();
 
         if (!this.signalsService.isPotentialSignal(text)) {
-          this.notifier.notify(`Message received but not a potential signal:\n , ${text}`  );
+          this.notifier.notify(
+            `Message received but not a potential signal:\n , ${text}`,
+          );
           return;
         }
 
@@ -496,7 +505,7 @@ export class TelegramService {
       create: {
         phoneNumber,
         sessionString,
-        status: 'CONNECTED'
+        status: 'CONNECTED',
       },
     });
 
