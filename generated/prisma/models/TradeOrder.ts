@@ -74,6 +74,7 @@ export type TradeOrderMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   parsedSignalId: string | null
+  submissionStartedAt: Date | null
 }
 
 export type TradeOrderMaxAggregateOutputType = {
@@ -100,6 +101,7 @@ export type TradeOrderMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   parsedSignalId: string | null
+  submissionStartedAt: Date | null
 }
 
 export type TradeOrderCountAggregateOutputType = {
@@ -126,6 +128,7 @@ export type TradeOrderCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   parsedSignalId: number
+  submissionStartedAt: number
   _all: number
 }
 
@@ -178,6 +181,7 @@ export type TradeOrderMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   parsedSignalId?: true
+  submissionStartedAt?: true
 }
 
 export type TradeOrderMaxAggregateInputType = {
@@ -204,6 +208,7 @@ export type TradeOrderMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   parsedSignalId?: true
+  submissionStartedAt?: true
 }
 
 export type TradeOrderCountAggregateInputType = {
@@ -230,6 +235,7 @@ export type TradeOrderCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   parsedSignalId?: true
+  submissionStartedAt?: true
   _all?: true
 }
 
@@ -343,6 +349,7 @@ export type TradeOrderGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   parsedSignalId: string | null
+  submissionStartedAt: Date | null
   _count: TradeOrderCountAggregateOutputType | null
   _avg: TradeOrderAvgAggregateOutputType | null
   _sum: TradeOrderSumAggregateOutputType | null
@@ -392,6 +399,7 @@ export type TradeOrderWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"TradeOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TradeOrder"> | Date | string
   parsedSignalId?: Prisma.StringNullableFilter<"TradeOrder"> | string | null
+  submissionStartedAt?: Prisma.DateTimeNullableFilter<"TradeOrder"> | Date | string | null
   signalMessage?: Prisma.XOR<Prisma.SignalMessageNullableScalarRelationFilter, Prisma.SignalMessageWhereInput> | null
   parsedSignal?: Prisma.XOR<Prisma.ParsedSignalNullableScalarRelationFilter, Prisma.ParsedSignalWhereInput> | null
   events?: Prisma.TradeEventListRelationFilter
@@ -421,6 +429,7 @@ export type TradeOrderOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   parsedSignalId?: Prisma.SortOrderInput | Prisma.SortOrder
+  submissionStartedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   signalMessage?: Prisma.SignalMessageOrderByWithRelationInput
   parsedSignal?: Prisma.ParsedSignalOrderByWithRelationInput
   events?: Prisma.TradeEventOrderByRelationAggregateInput
@@ -453,6 +462,7 @@ export type TradeOrderWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"TradeOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TradeOrder"> | Date | string
   parsedSignalId?: Prisma.StringNullableFilter<"TradeOrder"> | string | null
+  submissionStartedAt?: Prisma.DateTimeNullableFilter<"TradeOrder"> | Date | string | null
   signalMessage?: Prisma.XOR<Prisma.SignalMessageNullableScalarRelationFilter, Prisma.SignalMessageWhereInput> | null
   parsedSignal?: Prisma.XOR<Prisma.ParsedSignalNullableScalarRelationFilter, Prisma.ParsedSignalWhereInput> | null
   events?: Prisma.TradeEventListRelationFilter
@@ -482,6 +492,7 @@ export type TradeOrderOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   parsedSignalId?: Prisma.SortOrderInput | Prisma.SortOrder
+  submissionStartedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.TradeOrderCountOrderByAggregateInput
   _avg?: Prisma.TradeOrderAvgOrderByAggregateInput
   _max?: Prisma.TradeOrderMaxOrderByAggregateInput
@@ -516,6 +527,7 @@ export type TradeOrderScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TradeOrder"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"TradeOrder"> | Date | string
   parsedSignalId?: Prisma.StringNullableWithAggregatesFilter<"TradeOrder"> | string | null
+  submissionStartedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TradeOrder"> | Date | string | null
 }
 
 export type TradeOrderCreateInput = {
@@ -540,6 +552,7 @@ export type TradeOrderCreateInput = {
   protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  submissionStartedAt?: Date | string | null
   signalMessage?: Prisma.SignalMessageCreateNestedOneWithoutTradeOrdersInput
   parsedSignal?: Prisma.ParsedSignalCreateNestedOneWithoutTradeOrdersInput
   events?: Prisma.TradeEventCreateNestedManyWithoutTradeOrderInput
@@ -569,6 +582,7 @@ export type TradeOrderUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   parsedSignalId?: string | null
+  submissionStartedAt?: Date | string | null
   events?: Prisma.TradeEventUncheckedCreateNestedManyWithoutTradeOrderInput
 }
 
@@ -594,6 +608,7 @@ export type TradeOrderUpdateInput = {
   protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   signalMessage?: Prisma.SignalMessageUpdateOneWithoutTradeOrdersNestedInput
   parsedSignal?: Prisma.ParsedSignalUpdateOneWithoutTradeOrdersNestedInput
   events?: Prisma.TradeEventUpdateManyWithoutTradeOrderNestedInput
@@ -623,6 +638,7 @@ export type TradeOrderUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parsedSignalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submissionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   events?: Prisma.TradeEventUncheckedUpdateManyWithoutTradeOrderNestedInput
 }
 
@@ -650,6 +666,7 @@ export type TradeOrderCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   parsedSignalId?: string | null
+  submissionStartedAt?: Date | string | null
 }
 
 export type TradeOrderUpdateManyMutationInput = {
@@ -674,6 +691,7 @@ export type TradeOrderUpdateManyMutationInput = {
   protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type TradeOrderUncheckedUpdateManyInput = {
@@ -700,6 +718,7 @@ export type TradeOrderUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parsedSignalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submissionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type TradeOrderListRelationFilter = {
@@ -736,6 +755,7 @@ export type TradeOrderCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   parsedSignalId?: Prisma.SortOrder
+  submissionStartedAt?: Prisma.SortOrder
 }
 
 export type TradeOrderAvgOrderByAggregateInput = {
@@ -774,6 +794,7 @@ export type TradeOrderMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   parsedSignalId?: Prisma.SortOrder
+  submissionStartedAt?: Prisma.SortOrder
 }
 
 export type TradeOrderMinOrderByAggregateInput = {
@@ -800,6 +821,7 @@ export type TradeOrderMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   parsedSignalId?: Prisma.SortOrder
+  submissionStartedAt?: Prisma.SortOrder
 }
 
 export type TradeOrderSumOrderByAggregateInput = {
@@ -949,6 +971,7 @@ export type TradeOrderCreateWithoutSignalMessageInput = {
   protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  submissionStartedAt?: Date | string | null
   parsedSignal?: Prisma.ParsedSignalCreateNestedOneWithoutTradeOrdersInput
   events?: Prisma.TradeEventCreateNestedManyWithoutTradeOrderInput
 }
@@ -976,6 +999,7 @@ export type TradeOrderUncheckedCreateWithoutSignalMessageInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   parsedSignalId?: string | null
+  submissionStartedAt?: Date | string | null
   events?: Prisma.TradeEventUncheckedCreateNestedManyWithoutTradeOrderInput
 }
 
@@ -1032,6 +1056,7 @@ export type TradeOrderScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"TradeOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TradeOrder"> | Date | string
   parsedSignalId?: Prisma.StringNullableFilter<"TradeOrder"> | string | null
+  submissionStartedAt?: Prisma.DateTimeNullableFilter<"TradeOrder"> | Date | string | null
 }
 
 export type TradeOrderCreateWithoutParsedSignalInput = {
@@ -1056,6 +1081,7 @@ export type TradeOrderCreateWithoutParsedSignalInput = {
   protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  submissionStartedAt?: Date | string | null
   signalMessage?: Prisma.SignalMessageCreateNestedOneWithoutTradeOrdersInput
   events?: Prisma.TradeEventCreateNestedManyWithoutTradeOrderInput
 }
@@ -1083,6 +1109,7 @@ export type TradeOrderUncheckedCreateWithoutParsedSignalInput = {
   protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  submissionStartedAt?: Date | string | null
   events?: Prisma.TradeEventUncheckedCreateNestedManyWithoutTradeOrderInput
 }
 
@@ -1134,6 +1161,7 @@ export type TradeOrderCreateWithoutEventsInput = {
   protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  submissionStartedAt?: Date | string | null
   signalMessage?: Prisma.SignalMessageCreateNestedOneWithoutTradeOrdersInput
   parsedSignal?: Prisma.ParsedSignalCreateNestedOneWithoutTradeOrdersInput
 }
@@ -1162,6 +1190,7 @@ export type TradeOrderUncheckedCreateWithoutEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   parsedSignalId?: string | null
+  submissionStartedAt?: Date | string | null
 }
 
 export type TradeOrderCreateOrConnectWithoutEventsInput = {
@@ -1202,6 +1231,7 @@ export type TradeOrderUpdateWithoutEventsInput = {
   protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   signalMessage?: Prisma.SignalMessageUpdateOneWithoutTradeOrdersNestedInput
   parsedSignal?: Prisma.ParsedSignalUpdateOneWithoutTradeOrdersNestedInput
 }
@@ -1230,6 +1260,7 @@ export type TradeOrderUncheckedUpdateWithoutEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parsedSignalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submissionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type TradeOrderCreateManySignalMessageInput = {
@@ -1255,6 +1286,7 @@ export type TradeOrderCreateManySignalMessageInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   parsedSignalId?: string | null
+  submissionStartedAt?: Date | string | null
 }
 
 export type TradeOrderUpdateWithoutSignalMessageInput = {
@@ -1279,6 +1311,7 @@ export type TradeOrderUpdateWithoutSignalMessageInput = {
   protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   parsedSignal?: Prisma.ParsedSignalUpdateOneWithoutTradeOrdersNestedInput
   events?: Prisma.TradeEventUpdateManyWithoutTradeOrderNestedInput
 }
@@ -1306,6 +1339,7 @@ export type TradeOrderUncheckedUpdateWithoutSignalMessageInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parsedSignalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submissionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   events?: Prisma.TradeEventUncheckedUpdateManyWithoutTradeOrderNestedInput
 }
 
@@ -1332,6 +1366,7 @@ export type TradeOrderUncheckedUpdateManyWithoutSignalMessageInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parsedSignalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submissionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type TradeOrderCreateManyParsedSignalInput = {
@@ -1357,6 +1392,7 @@ export type TradeOrderCreateManyParsedSignalInput = {
   protectedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  submissionStartedAt?: Date | string | null
 }
 
 export type TradeOrderUpdateWithoutParsedSignalInput = {
@@ -1381,6 +1417,7 @@ export type TradeOrderUpdateWithoutParsedSignalInput = {
   protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   signalMessage?: Prisma.SignalMessageUpdateOneWithoutTradeOrdersNestedInput
   events?: Prisma.TradeEventUpdateManyWithoutTradeOrderNestedInput
 }
@@ -1408,6 +1445,7 @@ export type TradeOrderUncheckedUpdateWithoutParsedSignalInput = {
   protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   events?: Prisma.TradeEventUncheckedUpdateManyWithoutTradeOrderNestedInput
 }
 
@@ -1434,6 +1472,7 @@ export type TradeOrderUncheckedUpdateManyWithoutParsedSignalInput = {
   protectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -1491,6 +1530,7 @@ export type TradeOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdAt?: boolean
   updatedAt?: boolean
   parsedSignalId?: boolean
+  submissionStartedAt?: boolean
   signalMessage?: boolean | Prisma.TradeOrder$signalMessageArgs<ExtArgs>
   parsedSignal?: boolean | Prisma.TradeOrder$parsedSignalArgs<ExtArgs>
   events?: boolean | Prisma.TradeOrder$eventsArgs<ExtArgs>
@@ -1521,6 +1561,7 @@ export type TradeOrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   createdAt?: boolean
   updatedAt?: boolean
   parsedSignalId?: boolean
+  submissionStartedAt?: boolean
   signalMessage?: boolean | Prisma.TradeOrder$signalMessageArgs<ExtArgs>
   parsedSignal?: boolean | Prisma.TradeOrder$parsedSignalArgs<ExtArgs>
 }, ExtArgs["result"]["tradeOrder"]>
@@ -1549,6 +1590,7 @@ export type TradeOrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   createdAt?: boolean
   updatedAt?: boolean
   parsedSignalId?: boolean
+  submissionStartedAt?: boolean
   signalMessage?: boolean | Prisma.TradeOrder$signalMessageArgs<ExtArgs>
   parsedSignal?: boolean | Prisma.TradeOrder$parsedSignalArgs<ExtArgs>
 }, ExtArgs["result"]["tradeOrder"]>
@@ -1577,9 +1619,10 @@ export type TradeOrderSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   parsedSignalId?: boolean
+  submissionStartedAt?: boolean
 }
 
-export type TradeOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "signalMessageId" | "symbol" | "side" | "orderType" | "quantity" | "price" | "averageFillPrice" | "stopLoss" | "takeProfit" | "riskAmount" | "notionalValue" | "leverage" | "clientOrderId" | "exchangeOrderId" | "status" | "errorMessage" | "placedAt" | "filledAt" | "protectedAt" | "createdAt" | "updatedAt" | "parsedSignalId", ExtArgs["result"]["tradeOrder"]>
+export type TradeOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "signalMessageId" | "symbol" | "side" | "orderType" | "quantity" | "price" | "averageFillPrice" | "stopLoss" | "takeProfit" | "riskAmount" | "notionalValue" | "leverage" | "clientOrderId" | "exchangeOrderId" | "status" | "errorMessage" | "placedAt" | "filledAt" | "protectedAt" | "createdAt" | "updatedAt" | "parsedSignalId" | "submissionStartedAt", ExtArgs["result"]["tradeOrder"]>
 export type TradeOrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   signalMessage?: boolean | Prisma.TradeOrder$signalMessageArgs<ExtArgs>
   parsedSignal?: boolean | Prisma.TradeOrder$parsedSignalArgs<ExtArgs>
@@ -1626,6 +1669,7 @@ export type $TradeOrderPayload<ExtArgs extends runtime.Types.Extensions.Internal
     createdAt: Date
     updatedAt: Date
     parsedSignalId: string | null
+    submissionStartedAt: Date | null
   }, ExtArgs["result"]["tradeOrder"]>
   composites: {}
 }
@@ -2075,6 +2119,7 @@ export interface TradeOrderFieldRefs {
   readonly createdAt: Prisma.FieldRef<"TradeOrder", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"TradeOrder", 'DateTime'>
   readonly parsedSignalId: Prisma.FieldRef<"TradeOrder", 'String'>
+  readonly submissionStartedAt: Prisma.FieldRef<"TradeOrder", 'DateTime'>
 }
     
 

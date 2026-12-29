@@ -33,7 +33,7 @@ async function bootstrap() {
       persistAuthorization: true,
     },
   });
-
+  app.enableShutdownHooks();
   await app.listen(process.env.PORT ?? 3000);
 }
 

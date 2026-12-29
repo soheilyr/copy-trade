@@ -4,7 +4,7 @@ import { RiskContext, RiskDecision } from './risk.types';
 export class RiskRejectedError extends Error {}
 
 const TAKER_FEE_RATE = 0.0005;
-
+const FIXED_RISK_USDT = 5;
 // These are approximations. Replace with Toobit's actual
 // symbol-specific maintenance margin and liquidation rules.
 const MAINTENANCE_MARGIN_RATE = 0.005;
@@ -17,16 +17,14 @@ const EXCHANGE_MAX_LEVERAGE = 50;
 export class RiskEngineService {
   evaluate(context: RiskContext): RiskDecision {
     const { signal, symbolRules } = context;
-const MAX_OPEN_TRADES = Number(process.env.MAX_OPEN_TRADES ?? 3);
-const RISK_PERCENT = Number(process.env.RISK_PERCENT ?? 5);
+    const MAX_OPEN_TRADES = Number(process.env.MAX_OPEN_TRADES ?? 3);
+    const RISK_PERCENT = Number(process.env.RISK_PERCENT ?? 5);
     // 1. Validate account
     this.assertPositive(context.equity, 'Account equity');
     this.assertPositive(context.availableBalance, 'Available balance');
     this.assertPositive(context.marketPrice, 'Market price');
 
     this.assertPositive(MAX_OPEN_TRADES, 'Max open trades');
-
-    
 
     if (
       context.openTradeCount < 0 ||
@@ -68,7 +66,9 @@ const RISK_PERCENT = Number(process.env.RISK_PERCENT ?? 5);
 
     // 5. Calculate target risk
     // Example: $100 equity * 5% = $5 risk per trade
-    const targetRisk =  context.equity * (RISK_PERCENT / 100);
+
+    // const targetRisk = context.equity * (RISK_PERCENT / 100);
+    const targetRisk = FIXED_RISK_USDT;
 
     this.assertPositive(targetRisk, 'Target risk');
 

@@ -32,7 +32,7 @@ export interface ToobitOrderResult {
 }
 
 export interface ToobitFillResult {
-  status: 'FILLED';
+  status: string;
   averagePrice: number;
   executedQuantity: number;
   raw: Record<string, unknown>;
@@ -47,4 +47,15 @@ export interface ToobitProtectionResult {
 export interface ToobitMarketSnapshot {
   price: number;
   rules: SymbolRules;
+}
+
+
+export interface ToobitOrderLookupResult {
+  orderId: string;
+  clientOrderId: string;
+  symbol: string;
+  status: string;
+  averagePrice: number;
+  executedQuantity: number;
+  raw: Record<string, unknown>;
 }

@@ -20,8 +20,18 @@ export type SignalChannelModel = runtime.Types.Result.DefaultSelection<Prisma.$S
 
 export type AggregateSignalChannel = {
   _count: SignalChannelCountAggregateOutputType | null
+  _avg: SignalChannelAvgAggregateOutputType | null
+  _sum: SignalChannelSumAggregateOutputType | null
   _min: SignalChannelMinAggregateOutputType | null
   _max: SignalChannelMaxAggregateOutputType | null
+}
+
+export type SignalChannelAvgAggregateOutputType = {
+  lastPolledMessageId: number | null
+}
+
+export type SignalChannelSumAggregateOutputType = {
+  lastPolledMessageId: number | null
 }
 
 export type SignalChannelMinAggregateOutputType = {
@@ -32,6 +42,7 @@ export type SignalChannelMinAggregateOutputType = {
   title: string | null
   isActive: boolean | null
   autoTradeEnabled: boolean | null
+  lastPolledMessageId: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,6 +55,7 @@ export type SignalChannelMaxAggregateOutputType = {
   title: string | null
   isActive: boolean | null
   autoTradeEnabled: boolean | null
+  lastPolledMessageId: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -56,11 +68,20 @@ export type SignalChannelCountAggregateOutputType = {
   title: number
   isActive: number
   autoTradeEnabled: number
+  lastPolledMessageId: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type SignalChannelAvgAggregateInputType = {
+  lastPolledMessageId?: true
+}
+
+export type SignalChannelSumAggregateInputType = {
+  lastPolledMessageId?: true
+}
 
 export type SignalChannelMinAggregateInputType = {
   id?: true
@@ -70,6 +91,7 @@ export type SignalChannelMinAggregateInputType = {
   title?: true
   isActive?: true
   autoTradeEnabled?: true
+  lastPolledMessageId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -82,6 +104,7 @@ export type SignalChannelMaxAggregateInputType = {
   title?: true
   isActive?: true
   autoTradeEnabled?: true
+  lastPolledMessageId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -94,6 +117,7 @@ export type SignalChannelCountAggregateInputType = {
   title?: true
   isActive?: true
   autoTradeEnabled?: true
+  lastPolledMessageId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -137,6 +161,18 @@ export type SignalChannelAggregateArgs<ExtArgs extends runtime.Types.Extensions.
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: SignalChannelAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: SignalChannelSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: SignalChannelMinAggregateInputType
@@ -167,6 +203,8 @@ export type SignalChannelGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   _count?: SignalChannelCountAggregateInputType | true
+  _avg?: SignalChannelAvgAggregateInputType
+  _sum?: SignalChannelSumAggregateInputType
   _min?: SignalChannelMinAggregateInputType
   _max?: SignalChannelMaxAggregateInputType
 }
@@ -179,9 +217,12 @@ export type SignalChannelGroupByOutputType = {
   title: string | null
   isActive: boolean
   autoTradeEnabled: boolean
+  lastPolledMessageId: number | null
   createdAt: Date
   updatedAt: Date
   _count: SignalChannelCountAggregateOutputType | null
+  _avg: SignalChannelAvgAggregateOutputType | null
+  _sum: SignalChannelSumAggregateOutputType | null
   _min: SignalChannelMinAggregateOutputType | null
   _max: SignalChannelMaxAggregateOutputType | null
 }
@@ -212,6 +253,7 @@ export type SignalChannelWhereInput = {
   title?: Prisma.StringNullableFilter<"SignalChannel"> | string | null
   isActive?: Prisma.BoolFilter<"SignalChannel"> | boolean
   autoTradeEnabled?: Prisma.BoolFilter<"SignalChannel"> | boolean
+  lastPolledMessageId?: Prisma.IntNullableFilter<"SignalChannel"> | number | null
   createdAt?: Prisma.DateTimeFilter<"SignalChannel"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SignalChannel"> | Date | string
   telegramAccount?: Prisma.XOR<Prisma.TelegramAccountScalarRelationFilter, Prisma.TelegramAccountWhereInput>
@@ -226,6 +268,7 @@ export type SignalChannelOrderByWithRelationInput = {
   title?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   autoTradeEnabled?: Prisma.SortOrder
+  lastPolledMessageId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   telegramAccount?: Prisma.TelegramAccountOrderByWithRelationInput
@@ -244,6 +287,7 @@ export type SignalChannelWhereUniqueInput = Prisma.AtLeast<{
   title?: Prisma.StringNullableFilter<"SignalChannel"> | string | null
   isActive?: Prisma.BoolFilter<"SignalChannel"> | boolean
   autoTradeEnabled?: Prisma.BoolFilter<"SignalChannel"> | boolean
+  lastPolledMessageId?: Prisma.IntNullableFilter<"SignalChannel"> | number | null
   createdAt?: Prisma.DateTimeFilter<"SignalChannel"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SignalChannel"> | Date | string
   telegramAccount?: Prisma.XOR<Prisma.TelegramAccountScalarRelationFilter, Prisma.TelegramAccountWhereInput>
@@ -258,11 +302,14 @@ export type SignalChannelOrderByWithAggregationInput = {
   title?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   autoTradeEnabled?: Prisma.SortOrder
+  lastPolledMessageId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.SignalChannelCountOrderByAggregateInput
+  _avg?: Prisma.SignalChannelAvgOrderByAggregateInput
   _max?: Prisma.SignalChannelMaxOrderByAggregateInput
   _min?: Prisma.SignalChannelMinOrderByAggregateInput
+  _sum?: Prisma.SignalChannelSumOrderByAggregateInput
 }
 
 export type SignalChannelScalarWhereWithAggregatesInput = {
@@ -276,6 +323,7 @@ export type SignalChannelScalarWhereWithAggregatesInput = {
   title?: Prisma.StringNullableWithAggregatesFilter<"SignalChannel"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"SignalChannel"> | boolean
   autoTradeEnabled?: Prisma.BoolWithAggregatesFilter<"SignalChannel"> | boolean
+  lastPolledMessageId?: Prisma.IntNullableWithAggregatesFilter<"SignalChannel"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SignalChannel"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"SignalChannel"> | Date | string
 }
@@ -287,6 +335,7 @@ export type SignalChannelCreateInput = {
   title?: string | null
   isActive?: boolean
   autoTradeEnabled?: boolean
+  lastPolledMessageId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   telegramAccount: Prisma.TelegramAccountCreateNestedOneWithoutChannelsInput
@@ -301,6 +350,7 @@ export type SignalChannelUncheckedCreateInput = {
   title?: string | null
   isActive?: boolean
   autoTradeEnabled?: boolean
+  lastPolledMessageId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messages?: Prisma.SignalMessageUncheckedCreateNestedManyWithoutSignalChannelInput
@@ -313,6 +363,7 @@ export type SignalChannelUpdateInput = {
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastPolledMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   telegramAccount?: Prisma.TelegramAccountUpdateOneRequiredWithoutChannelsNestedInput
@@ -327,6 +378,7 @@ export type SignalChannelUncheckedUpdateInput = {
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastPolledMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.SignalMessageUncheckedUpdateManyWithoutSignalChannelNestedInput
@@ -340,6 +392,7 @@ export type SignalChannelCreateManyInput = {
   title?: string | null
   isActive?: boolean
   autoTradeEnabled?: boolean
+  lastPolledMessageId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -351,6 +404,7 @@ export type SignalChannelUpdateManyMutationInput = {
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastPolledMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -363,6 +417,7 @@ export type SignalChannelUncheckedUpdateManyInput = {
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastPolledMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -390,8 +445,13 @@ export type SignalChannelCountOrderByAggregateInput = {
   title?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   autoTradeEnabled?: Prisma.SortOrder
+  lastPolledMessageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type SignalChannelAvgOrderByAggregateInput = {
+  lastPolledMessageId?: Prisma.SortOrder
 }
 
 export type SignalChannelMaxOrderByAggregateInput = {
@@ -402,6 +462,7 @@ export type SignalChannelMaxOrderByAggregateInput = {
   title?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   autoTradeEnabled?: Prisma.SortOrder
+  lastPolledMessageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -414,8 +475,13 @@ export type SignalChannelMinOrderByAggregateInput = {
   title?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   autoTradeEnabled?: Prisma.SortOrder
+  lastPolledMessageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type SignalChannelSumOrderByAggregateInput = {
+  lastPolledMessageId?: Prisma.SortOrder
 }
 
 export type SignalChannelNullableScalarRelationFilter = {
@@ -469,6 +535,14 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type SignalChannelCreateNestedOneWithoutMessagesInput = {
   create?: Prisma.XOR<Prisma.SignalChannelCreateWithoutMessagesInput, Prisma.SignalChannelUncheckedCreateWithoutMessagesInput>
   connectOrCreate?: Prisma.SignalChannelCreateOrConnectWithoutMessagesInput
@@ -492,6 +566,7 @@ export type SignalChannelCreateWithoutTelegramAccountInput = {
   title?: string | null
   isActive?: boolean
   autoTradeEnabled?: boolean
+  lastPolledMessageId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messages?: Prisma.SignalMessageCreateNestedManyWithoutSignalChannelInput
@@ -504,6 +579,7 @@ export type SignalChannelUncheckedCreateWithoutTelegramAccountInput = {
   title?: string | null
   isActive?: boolean
   autoTradeEnabled?: boolean
+  lastPolledMessageId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messages?: Prisma.SignalMessageUncheckedCreateNestedManyWithoutSignalChannelInput
@@ -546,6 +622,7 @@ export type SignalChannelScalarWhereInput = {
   title?: Prisma.StringNullableFilter<"SignalChannel"> | string | null
   isActive?: Prisma.BoolFilter<"SignalChannel"> | boolean
   autoTradeEnabled?: Prisma.BoolFilter<"SignalChannel"> | boolean
+  lastPolledMessageId?: Prisma.IntNullableFilter<"SignalChannel"> | number | null
   createdAt?: Prisma.DateTimeFilter<"SignalChannel"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SignalChannel"> | Date | string
 }
@@ -557,6 +634,7 @@ export type SignalChannelCreateWithoutMessagesInput = {
   title?: string | null
   isActive?: boolean
   autoTradeEnabled?: boolean
+  lastPolledMessageId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   telegramAccount: Prisma.TelegramAccountCreateNestedOneWithoutChannelsInput
@@ -570,6 +648,7 @@ export type SignalChannelUncheckedCreateWithoutMessagesInput = {
   title?: string | null
   isActive?: boolean
   autoTradeEnabled?: boolean
+  lastPolledMessageId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -597,6 +676,7 @@ export type SignalChannelUpdateWithoutMessagesInput = {
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastPolledMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   telegramAccount?: Prisma.TelegramAccountUpdateOneRequiredWithoutChannelsNestedInput
@@ -610,6 +690,7 @@ export type SignalChannelUncheckedUpdateWithoutMessagesInput = {
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastPolledMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -621,6 +702,7 @@ export type SignalChannelCreateManyTelegramAccountInput = {
   title?: string | null
   isActive?: boolean
   autoTradeEnabled?: boolean
+  lastPolledMessageId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -632,6 +714,7 @@ export type SignalChannelUpdateWithoutTelegramAccountInput = {
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastPolledMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.SignalMessageUpdateManyWithoutSignalChannelNestedInput
@@ -644,6 +727,7 @@ export type SignalChannelUncheckedUpdateWithoutTelegramAccountInput = {
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastPolledMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.SignalMessageUncheckedUpdateManyWithoutSignalChannelNestedInput
@@ -656,6 +740,7 @@ export type SignalChannelUncheckedUpdateManyWithoutTelegramAccountInput = {
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   autoTradeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastPolledMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -699,6 +784,7 @@ export type SignalChannelSelect<ExtArgs extends runtime.Types.Extensions.Interna
   title?: boolean
   isActive?: boolean
   autoTradeEnabled?: boolean
+  lastPolledMessageId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   telegramAccount?: boolean | Prisma.TelegramAccountDefaultArgs<ExtArgs>
@@ -714,6 +800,7 @@ export type SignalChannelSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   title?: boolean
   isActive?: boolean
   autoTradeEnabled?: boolean
+  lastPolledMessageId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   telegramAccount?: boolean | Prisma.TelegramAccountDefaultArgs<ExtArgs>
@@ -727,6 +814,7 @@ export type SignalChannelSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   title?: boolean
   isActive?: boolean
   autoTradeEnabled?: boolean
+  lastPolledMessageId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   telegramAccount?: boolean | Prisma.TelegramAccountDefaultArgs<ExtArgs>
@@ -740,11 +828,12 @@ export type SignalChannelSelectScalar = {
   title?: boolean
   isActive?: boolean
   autoTradeEnabled?: boolean
+  lastPolledMessageId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SignalChannelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "telegramAccountId" | "telegramChannelId" | "username" | "title" | "isActive" | "autoTradeEnabled" | "createdAt" | "updatedAt", ExtArgs["result"]["signalChannel"]>
+export type SignalChannelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "telegramAccountId" | "telegramChannelId" | "username" | "title" | "isActive" | "autoTradeEnabled" | "lastPolledMessageId" | "createdAt" | "updatedAt", ExtArgs["result"]["signalChannel"]>
 export type SignalChannelInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   telegramAccount?: boolean | Prisma.TelegramAccountDefaultArgs<ExtArgs>
   messages?: boolean | Prisma.SignalChannel$messagesArgs<ExtArgs>
@@ -771,6 +860,7 @@ export type $SignalChannelPayload<ExtArgs extends runtime.Types.Extensions.Inter
     title: string | null
     isActive: boolean
     autoTradeEnabled: boolean
+    lastPolledMessageId: number | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["signalChannel"]>
@@ -1205,6 +1295,7 @@ export interface SignalChannelFieldRefs {
   readonly title: Prisma.FieldRef<"SignalChannel", 'String'>
   readonly isActive: Prisma.FieldRef<"SignalChannel", 'Boolean'>
   readonly autoTradeEnabled: Prisma.FieldRef<"SignalChannel", 'Boolean'>
+  readonly lastPolledMessageId: Prisma.FieldRef<"SignalChannel", 'Int'>
   readonly createdAt: Prisma.FieldRef<"SignalChannel", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"SignalChannel", 'DateTime'>
 }

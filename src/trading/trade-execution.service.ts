@@ -16,20 +16,7 @@ export class TradeExecutionService {
     private readonly notifier: AdminNotifierService,
   ) {}
 
-  async execute(
-    signalMessageId: number,
-    signal: NormalizedSignal,
-  ) {
-  
-
-    // const exchangeAccount = await this.prisma.exchangeAccount.findFirst({
-    //   where: { userId, exchange: 'TOOBIT', isActive: true },
-    //   orderBy: { createdAt: 'asc' },
-    // });
-
-    // if (!exchangeAccount)
-    //   throw new Error('No active Toobit account is configured');
-
+  async execute(signalMessageId: number, signal: NormalizedSignal) {
     const credentials = {
       apiKey: process.env.TOOBIT_API_KEY ?? '',
       apiSecret: process.env.TOOBIT_SECRET ?? '',
@@ -38,6 +25,7 @@ export class TradeExecutionService {
       this.toobit.getMarketSnapshot(signal.symbol),
       this.toobit.getAccountSnapshot(),
     ]);
+    console.log('market', market);
 
     console.log('Step 4: Calling RiskEngine Func...');
     const decision = this.riskEngine.evaluate({
@@ -48,11 +36,11 @@ export class TradeExecutionService {
       openTradeCount: account.openTradeCount,
       totalExposure: account.totalExposure,
       symbolExposure: account.symbolExposure,
-      symbolRules: market.rules
+      symbolRules: market.rules,
     });
     console.log('decision', decision, 'signal', signal);
 
-    const clientOrderId = `ct_${signalMessageId}_${Date.now()}`;
+    const clientOrderId = `ct_${signalMessageId}`;
     const tradeOrder = await this.prisma.tradeOrder.create({
       data: {
         signalMessage: { connect: { id: signalMessageId } },
@@ -95,7 +83,7 @@ export class TradeExecutionService {
       );
       await this.event(signalMessageId, tradeOrder.id, 'LEVERAGE_SET', {
         leverage: decision.leverage,
-        marginType: "isolated",
+        marginType: 'isolated',
       });
 
       const placed = await this.toobit.placeProtectedMarketOrder(credentials, {
@@ -133,69 +121,6 @@ export class TradeExecutionService {
         }),
       ]);
 
-      // const fill = await this.toobit.waitForFill(
-      //   credentials,
-      //   signal.symbol,
-      //   placed.orderId,
-      //   3000 * 1_000,
-      // );
-      // await this.prisma.tradeOrder.update({
-      //   where: { id: tradeOrder.id },
-      //   data: {
-      //     status: 'FILLED',
-      //     averageFillPrice: fill.averagePrice,
-      //     quantity: fill.executedQuantity,
-      //     filledAt: new Date(),
-      //     events: {
-      //       create: {
-      //         signalMessageId,
-      //         type: 'ENTRY_FILLED',
-      //         message: 'Entry fill confirmed',
-      //         payload: this.json(fill.raw),
-      //       },
-      //     },
-      //   },
-      // });
-
-      // const protection = await this.toobit.verifyProtection(
-      //   credentials,
-      //   signal.symbol,
-      //   signal.side,
-      //   fill.executedQuantity,
-      //   signal.stopLoss,
-      //   decision.takeProfit,
-      // );
-      // if (!protection.stopLossPresent || !protection.takeProfitPresent) {
-      //   await this.toobit.emergencyClose(
-      //     credentials,
-      //     signal.symbol,
-      //     signal.side,
-      //   );
-      //   throw new Error(
-      //     'Protection verification failed; position was emergency-closed',
-      //   );
-      // }
-
-      // await this.prisma.$transaction([
-      //   this.prisma.tradeOrder.update({
-      //     where: { id: tradeOrder.id },
-      //     data: { protectedAt: new Date() },
-      //   }),
-      //   this.prisma.signalMessage.update({
-      //     where: { id: signalMessageId },
-      //     data: { status: 'PROTECTED' },
-      //   }),
-      //   this.prisma.tradeEvent.create({
-      //     data: {
-      //       signalMessageId,
-      //       tradeOrderId: tradeOrder.id,
-      //       type: 'PROTECTION_VERIFIED',
-      //       message: 'Stop loss and take profit verified',
-      //       payload: this.json(protection.raw),
-      //     },
-      //   }),
-      // ]);
-console.log('Step 5: Calling notify Func...');
       await this.notify(
         signalMessageId,
         tradeOrder.id,

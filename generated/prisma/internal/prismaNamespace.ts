@@ -926,6 +926,7 @@ export const SignalChannelScalarFieldEnum = {
   title: 'title',
   isActive: 'isActive',
   autoTradeEnabled: 'autoTradeEnabled',
+  lastPolledMessageId: 'lastPolledMessageId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -998,7 +999,8 @@ export const TradeOrderScalarFieldEnum = {
   protectedAt: 'protectedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  parsedSignalId: 'parsedSignalId'
+  parsedSignalId: 'parsedSignalId',
+  submissionStartedAt: 'submissionStartedAt'
 } as const
 
 export type TradeOrderScalarFieldEnum = (typeof TradeOrderScalarFieldEnum)[keyof typeof TradeOrderScalarFieldEnum]

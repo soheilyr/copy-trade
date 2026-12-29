@@ -32,6 +32,38 @@ export class ToobitService {
       'wss://stream.toobit.com';
   }
 
+  async getOrderByClientOrderId(
+    credentials: ToobitCredentials,
+    symbol: string,
+    clientOrderId: string,
+  ) {
+    const response = await this.signedRequest(
+      credentials,
+      'GET',
+      '/api/v1/futures/order',
+      {
+        symbol,
+        origClientOrderId: clientOrderId,
+      },
+    );
+
+    const order = this.unwrap(response);
+
+    if (!order?.orderId) {
+      throw new Error(`Unable to reconcile order ${clientOrderId}`);
+    }
+
+    return {
+      orderId: String(order.orderId),
+      clientOrderId: String(order.clientOrderId ?? clientOrderId),
+      symbol: String(order.symbol),
+      status: String(order.status).toUpperCase(),
+      executedQuantity: Number(order.executedQty ?? order.executeQty ?? 0),
+      averagePrice: Number(order.avgPrice ?? 0),
+      raw: order,
+    };
+  }
+
   async getMarketSnapshot(symbol: string): Promise<ToobitMarketSnapshot> {
     const [tickerResponse, exchangeInfoResponse] = await Promise.all([
       this.http.get('/quote/v1/contract/ticker/price', {
@@ -148,9 +180,6 @@ export class ToobitService {
         .reduce((total, position) => total + exposure(position), 0),
     };
   }
-
-
-
   async setLeverage(
     credentials: ToobitCredentials,
     symbol: string,
@@ -228,7 +257,9 @@ export class ToobitService {
     try {
       return await this.waitForOrderEvent(listenKey, orderId, timeoutMs);
     } catch (error) {
-      const reconciled = await this.queryOrder(credentials, symbol, orderId);
+      const reconciled = await this.queryOrder(credentials, symbol, {
+        orderId,
+      });
       if (reconciled.status === 'FILLED') return reconciled;
       throw error;
     } finally {
@@ -382,22 +413,32 @@ export class ToobitService {
   private async queryOrder(
     credentials: ToobitCredentials,
     symbol: string,
-    orderId: string,
+    identifier: {
+      orderId?: string;
+      clientOrderId?: string;
+    },
   ): Promise<ToobitFillResult & { status: string }> {
+    if (!identifier.orderId && !identifier.clientOrderId) {
+      throw new Error('Either orderId or clientOrderId is required');
+    }
+
     const order = this.unwrap(
       await this.signedRequest(credentials, 'GET', '/api/v1/futures/order', {
         symbol,
-        orderId,
+        ...(identifier.orderId
+          ? { orderId: identifier.orderId }
+          : { origClientOrderId: identifier.clientOrderId! }),
       }),
     );
+
     return {
       status: String(order.status ?? '').toUpperCase(),
       averagePrice: Number(
         order.avgPrice ?? order.averagePrice ?? order.price ?? 0,
       ),
-      executedQuantity: Number(order.executedQty ?? order.quantity ?? 0),
+      executedQuantity: Number(order.executedQty ?? order.executeQty ?? 0),
       raw: order,
-    } as ToobitFillResult & { status: string };
+    };
   }
 
   private async signedRequest(

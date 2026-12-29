@@ -2,6 +2,7 @@ import {
   BadRequestException,
   Injectable,
   NotFoundException,
+  OnModuleDestroy,
 } from '@nestjs/common';
 
 import { ConfigService } from '@nestjs/config';
@@ -11,9 +12,7 @@ import { Api } from 'telegram/tl';
 import { PrismaService } from '../prisma/prisma.service';
 import { StartLoginDto } from './dto/start-login.dto';
 import { Dialog } from 'telegram/tl/custom/dialog';
-import { NewMessage } from 'telegram/events';
 import { SignalsService } from '../signals/signals.service';
-import { AdminNotifierService } from 'src/notifications/admin-notifier.service';
 
 type ListenerStatus = {
   telegramAccountId: string;
@@ -36,12 +35,24 @@ type ListenerStatus = {
 };
 
 @Injectable()
-export class TelegramService {
+export class TelegramService implements OnModuleDestroy {
+  async onModuleDestroy() {
+    const accountIds = [...this.listenerClients.keys()];
+
+    await Promise.allSettled(
+      accountIds.map((id) => this.stopSignalChannelListener(id)),
+    );
+
+    await Promise.allSettled(
+      [...this.loginClients.values()].map((client) => client.disconnect()),
+    );
+
+    this.loginClients.clear();
+  }
   constructor(
     private readonly configService: ConfigService,
     private readonly prisma: PrismaService,
     private readonly signalsService: SignalsService,
-    
   ) {
     const apiId = this.configService.get<string>('TELEGRAM_API_ID');
     const apiHash = this.configService.get<string>('TELEGRAM_API_HASH');
@@ -55,13 +66,7 @@ export class TelegramService {
   private readonly apiHash: string;
   private listenerClients = new Map<string, TelegramClient>();
   private readonly listenerStatuses = new Map<string, ListenerStatus>();
-  private readonly listenerHandlers = new Map<
-    string,
-    {
-      handler: (event: any) => Promise<void>;
-      eventBuilder: NewMessage;
-    }
-  >();
+
   private readonly listenerStops = new Map<string, () => void>();
   private readonly recoveryTimers = new Map<string, NodeJS.Timeout>();
   private readonly loginClients = new Map<string, TelegramClient>();
@@ -305,23 +310,6 @@ export class TelegramService {
         }
       };
 
-      // 5. Register REAL-TIME listener
-      const eventBuilder = new NewMessage({
-        chats: [normalizedChannelId],
-        incoming: true,
-      });
-
-      const handler = async (event: any) => {
-        await processMessage(event.message);
-      };
-
-      client.addEventHandler(handler, eventBuilder);
-
-      this.listenerHandlers.set(telegramAccountId, {
-        handler,
-        eventBuilder,
-      });
-
       status.handlerRegistered = true;
 
       // 6. Establish initial recovery checkpoint
@@ -346,13 +334,11 @@ export class TelegramService {
 
           const messages = await client.getMessages(entity, {
             minId: lastPolledId,
-            limit: 100,
+            limit: 5,
+            reverse: true,
           });
 
-          // Telegram returns messages in descending order.
-          const sortedMessages = [...messages].sort((a, b) => a.id - b.id);
-
-          for (const message of sortedMessages) {
+          for (const message of messages) {
             if (stopped) break;
 
             await processMessage(message);
@@ -408,9 +394,6 @@ export class TelegramService {
           this.recoveryTimers.delete(telegramAccountId);
         }
 
-        client?.removeEventHandler(handler, eventBuilder);
-
-        this.listenerHandlers.delete(telegramAccountId);
         this.listenerStops.delete(telegramAccountId);
       });
       return {
@@ -475,7 +458,7 @@ export class TelegramService {
       };
     }
   }
-  
+
   getAllListenerStatuses() {
     return Array.from(this.listenerStatuses.values()).map((status) => ({
       ...status,

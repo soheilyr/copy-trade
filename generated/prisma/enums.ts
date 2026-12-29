@@ -27,7 +27,8 @@ export const SignalStatus = {
   ORDER_PLACED: 'ORDER_PLACED',
   PROTECTED: 'PROTECTED',
   ORDER_FAILED: 'ORDER_FAILED',
-  CLOSED: 'CLOSED'
+  CLOSED: 'CLOSED',
+  RECONCILIATION_REQUIRED: 'RECONCILIATION_REQUIRED'
 } as const
 
 export type SignalStatus = (typeof SignalStatus)[keyof typeof SignalStatus]
@@ -51,6 +52,8 @@ export type OrderType = (typeof OrderType)[keyof typeof OrderType]
 
 export const TradeOrderStatus = {
   PENDING: 'PENDING',
+  SUBMITTING: 'SUBMITTING',
+  SUBMISSION_UNKNOWN: 'SUBMISSION_UNKNOWN',
   PLACED: 'PLACED',
   PARTIALLY_FILLED: 'PARTIALLY_FILLED',
   FILLED: 'FILLED',
