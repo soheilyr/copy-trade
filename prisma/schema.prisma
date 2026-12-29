@@ -1,7 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
   provider = "prisma-client"
@@ -68,18 +64,6 @@ enum ExchangeType {
   TOOBIT
 }
 
-// model User {
-//   id        String   @id @default(uuid())
-//   email     String   @unique
-//   password  String
-//   createdAt DateTime @default(now())
-//   updatedAt DateTime @updatedAt
-
-//   telegramAccounts TelegramAccount[]
-//   signalChannels   SignalChannel[]
-
-//   botSettings BotSetting?
-// }
 
 model TelegramAccount {
   id            String                @id @default(uuid())
@@ -105,6 +89,8 @@ model SignalChannel {
 
   isActive         Boolean @default(true)
   autoTradeEnabled Boolean @default(false)
+
+  lastPolledMessageId Int?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -235,28 +221,3 @@ model TradeEvent {
   @@index([type])
   @@index([createdAt])
 }
-
-// model BotSetting {
-//   id     String @id @default(uuid())
-//   userId String @unique
-
-//   tradeEnabled    Boolean @default(false)
-//   defaultLeverage Int     @default(5)
-
-//   riskPercent              Decimal @default(1.0)
-//   maxOpenTrades            Int     @default(3)
-//   maxTotalExposurePercent  Decimal @default(50)
-//   maxSymbolExposurePercent Decimal @default(20)
-//   maxEntryDeviationPercent Decimal @default(1)
-//   minRewardRiskRatio       Decimal @default(1.5)
-//   fillTimeoutSeconds       Int     @default(30)
-//   marginType               String  @default("ISOLATED")
-
-//   useFixedQuantity  Boolean  @default(false)
-//   fixedQuantityUsdt Decimal?
-
-//   createdAt DateTime @default(now())
-//   updatedAt DateTime @updatedAt
-
-//   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-// }

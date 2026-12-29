@@ -19,24 +19,19 @@ type ListenerStatus = {
   telegramAccountId: string;
   channelId: string;
   channelTitle?: string;
-
   status: 'STARTING' | 'CONNECTED' | 'DISCONNECTED' | 'ERROR';
-
   isAuthorized: boolean;
   channelAccessible: boolean;
   handlerRegistered: boolean;
-
   startedAt?: Date;
   lastHeartbeatAt?: Date;
   lastEventAt?: Date;
   lastMessageAt?: Date;
   lastSignalAt?: Date;
   lastSignalProcessedAt?: Date;
-
   receivedMessages: number;
   detectedSignals: number;
   processedSignals: number;
-
   lastError?: string;
 };
 
@@ -46,14 +41,13 @@ export class TelegramService {
     private readonly configService: ConfigService,
     private readonly prisma: PrismaService,
     private readonly signalsService: SignalsService,
-    private readonly notifier: AdminNotifierService,
+    
   ) {
     const apiId = this.configService.get<string>('TELEGRAM_API_ID');
     const apiHash = this.configService.get<string>('TELEGRAM_API_HASH');
     if (!apiId || !apiHash) {
       throw new Error('TELEGRAM_API_ID and TELEGRAM_API_HASH are required');
     }
-
     this.apiId = Number(apiId);
     this.apiHash = apiHash;
   }
@@ -69,7 +63,6 @@ export class TelegramService {
     }
   >();
   private readonly listenerStops = new Map<string, () => void>();
-
   private readonly recoveryTimers = new Map<string, NodeJS.Timeout>();
   private readonly loginClients = new Map<string, TelegramClient>();
   private async findDialogEntityByChannelId(
@@ -97,7 +90,6 @@ export class TelegramService {
     if (value.startsWith('-')) value = value.slice(1);
     return value;
   }
-
   private async createClientFromStoredSession(telegramAccountId: string) {
     const account = await this.prisma.telegramAccount.findUnique({
       where: { id: telegramAccountId },
@@ -162,7 +154,6 @@ export class TelegramService {
       await client.disconnect();
     }
   }
-
   async startSignalChannelListener(
     telegramAccountId: string,
     channelId: string,
@@ -440,7 +431,6 @@ export class TelegramService {
       throw error;
     }
   }
-
   async checkListenerHealth(telegramAccountId: string) {
     const client = this.listenerClients.get(telegramAccountId);
     const status = this.listenerStatuses.get(telegramAccountId);
@@ -485,13 +475,13 @@ export class TelegramService {
       };
     }
   }
+  
   getAllListenerStatuses() {
     return Array.from(this.listenerStatuses.values()).map((status) => ({
       ...status,
       clientExists: this.listenerClients.has(status.telegramAccountId),
     }));
   }
-
   async stopSignalChannelListener(telegramAccountId: string) {
     const client = this.listenerClients.get(telegramAccountId);
 
@@ -516,7 +506,6 @@ export class TelegramService {
       message: 'Listener stopped successfully',
     };
   }
-
   async getAccountChannels(telegramAccountId: string) {
     const { client } =
       await this.createClientFromStoredSession(telegramAccountId);
@@ -577,7 +566,6 @@ export class TelegramService {
       message: 'Code sent to Telegram',
     };
   }
-
   async completeLogin(params: {
     phoneNumber: string;
     phoneCode: string;
